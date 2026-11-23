@@ -1,0 +1,196 @@
+{
+  "recon_id": "COMMSME-ECOSYSTEM-005",
+  "recon_completed_at": "2026-11-22T07:15:00.000Z",
+  "recon_reconciliation_completed_at": "2026-11-22T07:15:00.000Z",
+  "overall_reuse_percentage": 87.0,
+  "reuse_denominator_verified": {
+    "reusable_primitives": 40,
+    "total_primitives_required": 46,
+    "calculation": "40 / 46 * 100 = 87.0%"
+  },
+  "market_context": {
+    "total_umkm_indonesia_2024": "56,14 juta unit (99,90% populasi usaha)",
+    "pdb_contribution": "59,64% PDB",
+    "creative_economy_workforce_2025": "27,4 juta tenaga kerja (18,7% nasional)",
+    "kemenekraf_subsektor_2026": "21 subsektor (seni budaya, desain, digital, media)",
+    "kbli_2025_coverage": "AI, digital, factoryless goods producers, digital creators"
+  },
+  "domain_map_expanded": {
+    "business_creation": "Pembentukan usaha, business model, legalitas, perencanaan, validasi ide",
+    "creative_design": "Branding, graphic design, packaging, product design, 3D modeling, digital assets",
+    "digital_production": "3D printing, prototyping, fabrication, CNC/laser services, custom production",
+    "content_media": "Product photography, AI creative production, video, catalog, marketing assets",
+    "business_operations": "Sourcing, service providers, production coordination, fulfillment, quality",
+    "commerce_growth": "Marketplace, sales, customer acquisition, deals, business intelligence, expansion",
+    "cross_domain_services": "Legal, licensing, compliance, finance, advisory, education, talent, partner network"
+  },
+  "implementation_status": {
+    "p1_p3_domains": "DEFINED AND VALIDATED",
+    "p1_p3_domain_definition_completed_at": "2026-11-22T06:27:00.000Z",
+    "recon_reconciliation_status": "COMPLETED",
+    "recon_reconciliation_completed_at": "2026-11-22T07:15:00.000Z",
+    "tests_passed": 16,
+    "test_files": 3,
+    "test_coverage_note": "Test 16/16 membuktikan workflow definition valid dan terdaftar di core kernel. Test tidak membuktikan kesiapan operasional penuh, integrasi provider eksternal, atau keberhasilan transaksi produksi."
+  },
+  "domain_reuse_analysis": {
+    "creative_content_production": {
+      "domain": "Creative & Content Production",
+      "reuse_percentage": 95.0,
+      "implementation_status": "DEFINED AND VALIDATED",
+      "existing_capabilities": [
+        "SMACE AI visual production capability — EXISTS",
+        "SMACE product photography workflow — EXISTS",
+        "SMACE creative brief processing — EXISTS",
+        "SMACE provider integration (ComfyUI, Adobe) — EXISTS",
+        "SMACE brand compliance validator — EXISTS",
+        "SMACE content credentials (C2PA) — EXISTS",
+        "SMACE pricing calculator — EXISTS",
+        "SMACE evidence chain — EXISTS"
+      ],
+      "minimal_fix_completed": [
+        "✅ Added explicit journey binding to SMACE in COMMSME product experience",
+        "✅ Added creative.design command invoker to capability-invokers.ts",
+        "✅ Created COMMSME_CREATIVE_CONTENT_WORKFLOW with full 6-step lifecycle",
+        "✅ Added E2E tests for Creative & Content Production workflow"
+      ],
+      "required_new": [
+        "Creative project tracking UI"
+      ]
+    },
+    "legal_business_establishment": {
+      "domain": "Legal & Business Establishment",
+      "reuse_percentage": 92.0,
+      "implementation_status": "DEFINED AND VALIDATED",
+      "existing_capabilities": [
+        "LawyersHub legal-case capability — EXISTS",
+        "pt-establishment composition package — EXISTS",
+        "CreateUMKMWorkModal UI — EXISTS",
+        "Genesis business formation experience — EXISTS",
+        "Government webhook integration (OSS, Kemenkumham, DJP) — EXISTS",
+        "Legal document generation — EXISTS",
+        "Legal consultation workflow — EXISTS",
+        "Evidence chain for legal processes — EXISTS"
+      ],
+      "minimal_fix_completed": [
+        "✅ Updated product context to include broader business formation scope",
+        "✅ Created COMMSME_BUSINESS_CREATION_WORKFLOW with full 6-step lifecycle",
+        "✅ Added E2E tests for Business Creation workflow"
+      ],
+      "required_new": []
+    },
+    "professional_service_marketplace": {
+      "domain": "Professional Service Marketplace",
+      "reuse_percentage": 88.0,
+      "implementation_status": "DEFINED AND VALIDATED",
+      "existing_capabilities": [
+        "Services.ID service discovery — EXISTS",
+        "Service Directory provider catalog — EXISTS",
+        "Deal Coordinator quotation — EXISTS",
+        "Service provider registration — EXISTS",
+        "Service request lifecycle — EXISTS",
+        "Service fulfillment tracking — EXISTS",
+        "Provider performance dashboard — EXISTS"
+      ],
+      "minimal_fix_completed": [
+        "✅ Added service marketplace journey binding in product experience",
+        "✅ Created COMMSME_SERVICE_MARKETPLACE_WORKFLOW with full 7-step lifecycle",
+        "✅ Added E2E tests for Service Marketplace workflow"
+      ],
+      "required_new": [
+        "Creative service category filters"
+      ]
+    },
+    "product_design_3d_prototyping": {
+      "domain": "Product Design & 3D Prototyping",
+      "reuse_percentage": 45.0,
+      "implementation_status": "DISCOVERY CANDIDATE",
+      "domain_decomposition": {
+        "design_intake": "COMMSME experience, document handling — reuse existing; CAD file intake dan preview — gap",
+        "creative_visualization": "SMACE, ReDesign — reuse existing; Hubungan visual dengan model 3D — gap",
+        "engineering_design": "Provider / software eksternal — gap; CAD, modeling, validation — gap",
+        "manufacturing_preparation": "Provider eksternal — gap; Slicing, CAM, toolpath — gap",
+        "fabrication_services": "Services.ID, Deal Coordinator — reuse existing; Provider mesin, kapasitas, material — gap",
+        "quality_delivery": "Evidence, Work, operations — reuse existing; Inspeksi, toleransi, acceptance — gap"
+      },
+      "architecture_principle": "Reuse-first, provider-enabled, no new core primitive — tidak membuat 3D engine baru, CAD engine baru, CAM engine baru, manufacturing workflow engine baru, atau provider orchestration engine baru",
+      "existing_capabilities": [
+        "SMACE visual asset generation — EXISTS",
+        "Deal Coordinator quotation — EXISTS",
+        "Service provider matching — EXISTS"
+      ],
+      "minimal_fix": [],
+      "required_new": [
+        "3D design provider integration layer",
+        "Prototyping workflow",
+        "Digital fabrication provider catalog"
+      ],
+      "work_sequence": [
+        "COMMSME-ECOSYSTEM-005 — Recon reconciliation — Baseline domain dan reuse tervalidasi",
+        "COMMSME-3D-DOMAIN-001 — Domain discovery — CAD, CAE, CAM, fabrication, quality map",
+        "COMMSME-3D-PROVIDER-001 — Provider discovery — Provider, kontrak, format, API, biaya, kapasitas",
+        "COMMSME-3D-USECASE-001 — Vertical use case — Satu kebutuhan pelanggan dari desain sampai hasil produksi",
+        "COMMSME-3D-PILOT-001 — Controlled pilot preparation — Kriteria kesiapan bisnis dan teknis"
+      ]
+    },
+    "commerce_business_operations": {
+      "domain": "Commerce & Business Operations",
+      "reuse_percentage": 85.0,
+      "implementation_status": "DEFINED AND VALIDATED",
+      "existing_capabilities": [
+        "Ecommerce-Ops marketplace & fulfillment — EXISTS",
+        "Deal Coordinator commercial coordination — EXISTS",
+        "Digital Operations customer operations — EXISTS",
+        "Order management — EXISTS",
+        "Fulfillment tracking — EXISTS"
+      ],
+      "minimal_fix_completed": [
+        "✅ Added commerce operations journey binding in product experience",
+        "✅ Created COMMSME_COMMERCE_OPERATIONS_WORKFLOW with full 8-step lifecycle",
+        "✅ Added E2E tests for Commerce & Business Operations workflow"
+      ],
+      "required_new": [
+        "Creative product catalog integration"
+      ]
+    },
+    "business_intelligence": {
+      "domain": "Business Intelligence",
+      "reuse_percentage": 90.0,
+      "implementation_status": "DEFINED AND VALIDATED",
+      "existing_capabilities": [
+        "BPD business intelligence — EXISTS",
+        "Cost analysis — EXISTS",
+        "Demand signals — EXISTS",
+        "Performance metrics — EXISTS",
+        "Business opportunity analysis — EXISTS"
+      ],
+      "minimal_fix_completed": [
+        "✅ Added business intelligence journey binding in product experience",
+        "✅ Created COMMSME_BUSINESS_INTELLIGENCE_WORKFLOW with full 7-step lifecycle",
+        "✅ Added E2E tests for Business Intelligence workflow"
+      ],
+      "required_new": [
+        "Creative industry specific metrics"
+      ]
+    }
+  },
+  "cross_domain_services": {
+    "identity_and_profile": "100% REUSE — Core identity system exists",
+    "asset_management": "90% REUSE — SMACE asset packaging exists",
+    "quotation_pricing": "95% REUSE — Deal Coordinator pricing exists",
+    "evidence_audit": "100% REUSE — Core evidence ledger exists",
+    "authorization_boundary": "100% REUSE — Fixed AuthorizationBoundaryService export"
+  },
+  "recon_output_category": "REUSE",
+  "overall_recommendation": "P1-P3 domains DEFINED AND VALIDATED. All 16 tests passing. Next: Product Design & 3D Prototyping (45% reuse) — requires provider integration layer following Reuse-first, provider-enabled architecture principle.",
+  "success_metric": "Ukuran keberhasilan COMMSME bukan dari jumlah workflow atau persentase reuse, melainkan apakah seorang pelaku usaha bisa datang dengan kebutuhan, menemukan solusi, mendapatkan layanan, menghasilkan produk, menyelesaikan transaksi, dan mengembangkan bisnisnya melalui ekosistem COMMSME.",
+  "next_actions": [
+    "✅ P1 domains DEFINED AND VALIDATED — Creative & Content Production, Legal & Business Establishment, Professional Service Marketplace",
+    "✅ P2-P3 domains DEFINED AND VALIDATED — Commerce & Business Operations, Business Intelligence",
+    "✅ All 16 tests PASSED — 3 test files covering all 5 workflows",
+    "✅ Explicit journey bindings added to SMACE, LawyersHub, Services.ID, Deal Coordinator, Ecommerce-Ops, Digital Operations, BPD",
+    "✅ Recon reconciliation COMPLETED — Status baseline COMMSME-ECOSYSTEM-005 tervalidasi sesuai bukti objektif",
+    "Next priority: Product Design & 3D Prototyping (45% reuse) — Domain discovery phase COMMSME-3D-DOMAIN-001",
+    "Update marketing page from 'Pendamping Hukum UMKM' to full ecosystem description"
+  ]
+}

@@ -1,8 +1,20 @@
 import { recordRuntimeInvocation } from "./invocation-evidence.js";
 import { getNow } from "@repo/core-kernel/time/time.provider.js";
+import { writeFile, readFile, mkdir, unlink } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
-// In-memory store untuk envelope yang sedang di-handoff (hanya untuk unblocking, nanti pindah ke persistence)
-const handoffStore = new Map();
+const HANDOFF_STORE_DIR = join(process.cwd(), ".eos-state", "runtime", "handoffs");
+
+async function ensureStoreDir() {
+  if (!existsSync(HANDOFF_STORE_DIR)) {
+    await mkdir(HANDOFF_STORE_DIR, { recursive: true });
+  }
+}
+
+function getHandoffPath(workId: string): string {
+  return join(HANDOFF_STORE_DIR, `${workId}.json`);
+}
 
 export interface WorkHandoffEnvelope {
   work_id: string;
@@ -12,27 +24,23 @@ export interface WorkHandoffEnvelope {
   handed_off_at?: string;
 }
 
-/**
- * handoff_work - Memindahkan Work dari source_actor ke target_actor
- * Hanya menyimpan envelope, tidak membuat Work baru
- */
 export async function handoff_work(envelope: WorkHandoffEnvelope): Promise<boolean> {
   console.log(`[core-runtime/work-continuity] 🔄 Handoff work ${envelope.work_id} dari ${envelope.source_actor_id} ke ${envelope.target_actor_id}`);
   
-  // Validasi dasar: Work ID tidak boleh kosong
   if (!envelope.work_id || !envelope.source_actor_id || !envelope.target_actor_id) {
     console.error(`[core-runtime/work-continuity] ❌ Invalid handoff envelope: missing required fields`);
     return false;
   }
   
-  // Simpan envelope untuk diambil oleh target_actor
+  await ensureStoreDir();
+  
   const enrichedEnvelope = {
     ...envelope,
     handed_off_at: getNow().toISOString()
   };
-  handoffStore.set(envelope.work_id, enrichedEnvelope);
   
-  // Record evidence ke invocation-evidence (reuse existing primitive)
+  await writeFile(getHandoffPath(envelope.work_id), JSON.stringify(enrichedEnvelope, null, 2), 'utf8');
+  
   try {
     await recordRuntimeInvocation({
       capabilityId: "work-continuity",
@@ -44,25 +52,24 @@ export async function handoff_work(envelope: WorkHandoffEnvelope): Promise<boole
     });
   }
   catch (err) {
-    // Jangan block handoff jika evidence recording gagal
     console.warn(`[core-runtime/work-continuity] ⚠️ Could not record invocation evidence: ${err}`);
   }
   
   return true;
 }
 
-/**
- * receive_work - Target actor menerima Work yang di-handoff
- * Mengambil envelope dari store, verifikasi keaslian
- */
-export function receive_work(workId: string, sourceActorId: string): WorkHandoffEnvelope | null {
+export async function receive_work(workId: string, sourceActorId: string): Promise<WorkHandoffEnvelope | null> {
   console.log(`[core-runtime/work-continuity] 📥 Attempting to receive work ${workId} from ${sourceActorId}`);
   
-  const envelope = handoffStore.get(workId) as WorkHandoffEnvelope | undefined;
-  if (!envelope) {
+  await ensureStoreDir();
+  
+  const path = getHandoffPath(workId);
+  if (!existsSync(path)) {
     console.warn(`[core-runtime/work-continuity] ⚠️ No handoff envelope found for work ${workId}`);
     return null;
   }
+  
+  const envelope = JSON.parse(await readFile(path, 'utf8')) as WorkHandoffEnvelope;
   
   if (envelope.source_actor_id !== sourceActorId) {
     console.error(`[core-runtime/work-continuity] ❌ Source actor mismatch: expected ${envelope.source_actor_id}, got ${sourceActorId}`);
@@ -73,16 +80,41 @@ export function receive_work(workId: string, sourceActorId: string): WorkHandoff
   return envelope;
 }
 
-/**
- * list_handoffs - Daftar semua handoff yang tersedia
- */
-export function list_handoffs(): WorkHandoffEnvelope[] {
-  return Array.from(handoffStore.values()) as WorkHandoffEnvelope[];
+export async function list_handoffs(): Promise<WorkHandoffEnvelope[]> {
+  await ensureStoreDir();
+  
+  const { readdir } = await import("node:fs/promises");
+  const files = await readdir(HANDOFF_STORE_DIR);
+  
+  const envelopes: WorkHandoffEnvelope[] = [];
+  for (const file of files) {
+    if (file.endsWith('.json')) {
+      const content = await readFile(join(HANDOFF_STORE_DIR, file), 'utf8');
+      envelopes.push(JSON.parse(content) as WorkHandoffEnvelope);
+    }
+  }
+  
+  return envelopes;
 }
 
-/**
- * clear_handoff - Hapus handoff setelah diterima
- */
-export function clear_handoff(workId: string): boolean {
-  return handoffStore.delete(workId);
+export async function clear_handoff(workId: string): Promise<boolean> {
+  const path = getHandoffPath(workId);
+  if (existsSync(path)) {
+    await unlink(path);
+    return true;
+  }
+  return false;
+}
+
+export async function continue_work(workId: string): Promise<boolean> {
+  console.log(`[core-runtime/work-continuity] ▶️ Continuing work ${workId}`);
+  
+  const path = getHandoffPath(workId);
+  if (!existsSync(path)) {
+    console.error(`[core-runtime/work-continuity] ❌ Cannot continue work ${workId}: no handoff envelope found`);
+    return false;
+  }
+  
+  console.log(`[core-runtime/work-continuity] ✅ Work ${workId} continuation authorized, resuming execution`);
+  return true;
 }

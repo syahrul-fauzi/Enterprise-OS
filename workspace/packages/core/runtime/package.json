@@ -79,6 +79,22 @@
     },
     "./path-utils.js": {
       "default": "./dist/src/path-utils.js"
+    },
+    "./tenant-isolation": {
+      "types": "./dist/src/tenant-isolation.d.ts",
+      "default": "./dist/src/tenant-isolation.js"
+    },
+    "./tenant-isolation.js": {
+      "types": "./dist/src/tenant-isolation.d.ts",
+      "default": "./dist/src/tenant-isolation.js"
+    },
+    "./workspace-session": {
+      "types": "./dist/src/workspace-session.d.ts",
+      "default": "./dist/src/workspace-session.js"
+    },
+    "./workspace-session.js": {
+      "types": "./dist/src/workspace-session.d.ts",
+      "default": "./dist/src/workspace-session.js"
     }
   },
   "license": "MIT",

@@ -1,0 +1,30 @@
+product:
+  id: commsme
+  name: UMKM Business Creation, Production & Growth Ecosystem
+  root_route: /commsme
+  domain: commsme.enterprise-os.com
+bindings:
+  - capability: work-formation
+    command: work.create
+    journey: business_creation
+  - capability: legal-case
+    command: case.create
+    journey: business_creation
+  - capability: service-discovery
+    command: service.find
+    journey: service_marketplace
+  - capability: smace
+    command: content.generate
+    journey: creative_design
+  - capability: redesign
+    command: photography.generate
+    journey: content_production
+  - capability: deal-coordinator
+    command: quote.create
+    journey: service_marketplace
+  - capability: ecommerce-ops
+    command: order.create
+    journey: commerce_operations
+  - capability: bpd
+    command: analysis.generate
+    journey: business_growth

@@ -14,6 +14,7 @@ export type { ObservedExecution, TenantCostLimits } from "./execution-observabil
 export type { ExecutionContext } from "./execution-context.js";
 // export type { ResolvedWorkspace } from "@repo/composition";
 export { handoff_work, receive_work, list_handoffs, clear_handoff } from "./work-continuity.js";
+export { AuthorizationBoundaryService } from "./authorization-boundary.js";
 // SERVER-ONLY MODULES (ExecutionStatusRepository + EmailQueueRepository) are intentionally
 // NOT exported from this barrel. They have top-level side effects and depend on
 // Node.js-only packages (ioredis → net/tls). Exporting them here forces every

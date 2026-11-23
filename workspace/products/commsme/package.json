@@ -1,0 +1,18 @@
+{
+  "name": "@eos/commsme",
+  "version": "1.0.0",
+  "description": "UMKM Business Creation, Production & Growth Ecosystem",
+  "type": "module",
+  "main": "runtime/product-context-provider.ts",
+  "scripts": {
+    "test": "node --import tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@repo/core-kernel": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "^4.0.0",
+    "vitest": "^2.0.0"
+  }
+}
