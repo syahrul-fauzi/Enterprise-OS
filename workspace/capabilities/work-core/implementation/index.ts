@@ -11,17 +11,19 @@ export {
   createActorId, newActorId, createDeviceId, newDeviceId,
   createTenantId, newTenantId, createWorkspaceId, newWorkspaceId
 } from "@repo/contracts-core";
+import { CompositionId } from "../contracts/work.contracts.js";
+export { CompositionId };
 
 // Re-export semua repository implementations
-export { getWorkRepositoryLazy as getWORK_REPO } from "./commands/work.commands.js";
-export { getWorkRepositoryLazy } from "./commands/work.commands.js";
+export { getWorkRepositoryLazy } from "./repository/work.repository.js";
+export { getWorkRepositoryPostgres } from "./repository/work-postgres.repository.js";
+export { WorkRepositoryInMemory } from "./repository/work-inmemory.repository.js";
+
 // Fix ReferenceError: Hanya ekspor fungsi getWorkRepositoryLazy, jangan panggil di top-level (karena async)
 // Bikin workCore sebagai alias async yang bisa dipanggil oleh caller, bukan inisialisasi top-level
 export async function workCore() {
   return await getWorkRepositoryLazy();
 }
-export { WorkRepositoryInMemory } from "./repository/work-inmemory.repository.js";
-export { getWorkRepositoryPostgres } from "./repository/work-postgres.repository.js";
 
 // Re-export semua utility functions
 export { safeRecordEvidence } from "./utils/evidence.utils.js";

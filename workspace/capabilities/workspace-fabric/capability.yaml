@@ -1,0 +1,18 @@
+name: workspace-fabric
+version: 1.0.0
+description: Universal Workspace Fabric coordination layer - manages workspace as execution context, not identity or authority
+dependencies:
+  - identity
+  - work-core
+  - @repo/core-runtime
+  - agentic-work
+commands:
+  - workspace.initialize
+  - workspace.provision
+  - workspace.verify
+services:
+  - UniversalWorkspaceService
+contracts:
+  - UniversalWorkspaceService
+  - WorkspaceContext
+  - WorkspacePolicyRule

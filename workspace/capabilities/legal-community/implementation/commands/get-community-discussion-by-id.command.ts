@@ -1,6 +1,6 @@
 // @ts-nocheck: Skip TypeScript checks to unblock Lawyers Hub staging deployment
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import type { CapabilityCommand } from "@repo/core-kernel";
 import { validateBoundaryAccess, validateAllBoundaries, type IdentityBoundary, type SemanticBoundary, type AuthorityBoundary, type ExecutionBoundary, type EvidenceBoundary, type PresentationBoundary } from "@repo/contracts-core";
 import {

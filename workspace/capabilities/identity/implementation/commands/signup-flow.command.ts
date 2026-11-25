@@ -13,7 +13,7 @@ import {
   type WorkspaceAggregate,
   type MembershipAggregate,
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import { passwordService, slugifyForTenant } from "../services/password.service.js";
 import {
   getUserRepositoryPostgres,

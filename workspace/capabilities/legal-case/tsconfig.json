@@ -19,6 +19,7 @@
     "moduleResolution": "NodeNext",
     "emitDeclarationOnly": false,
     "allowImportingTsExtensions": true,
+    "noEmit": true,
     "noUncheckedIndexedAccess": true,
     "resolveJsonModule": true,
     "strict": true,

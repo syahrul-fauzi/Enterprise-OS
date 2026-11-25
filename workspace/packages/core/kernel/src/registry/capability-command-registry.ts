@@ -29,10 +29,26 @@ export interface RetryConfig {
   readonly circuit_breaker_threshold: number;
 }
 
-// Dummy capabilityRegistry export for test compatibility
+// Registry untuk menyimpan semua command yang terdaftar
+export const capabilityCommands = new Map();
+
+// Real capabilityRegistry implementation that stores and executes commands
 export const capabilityRegistry = {
-  register: () => {},
-  get: () => undefined,
-  list: () => [],
-  execute: async () => ({ id: randomUUID(), success: true })
+  register: (command) => {
+    const key = `${command.capability}.${command.name}`;
+    capabilityCommands.set(key, command);
+    console.log(`[capabilityRegistry] Registered command: ${key}`);
+  },
+  get: (capability, name) => {
+    const key = `${capability}.${name}`;
+    return capabilityCommands.get(key);
+  },
+  list: () => Array.from(capabilityCommands.keys()),
+  execute: async (capability, name, input, context = {}) => {
+    const key = `${capability}.${name}`;
+    const command = capabilityCommands.get(key);
+    if (!command) throw new Error(`Command not found: ${key}`);
+    console.log(`[capabilityRegistry] Executing command: ${key}`);
+    return command.execute(input, context);
+  }
 };

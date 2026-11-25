@@ -1,6 +1,6 @@
 // @ts-nocheck removed: rootDir issue resolved via tsconfig.json alignment with legal-case slice
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import type { CapabilityCommand } from "@repo/core-kernel";
 import { ServiceRequestRepositoryInMemory, getServiceRequestRepositoryPostgres } from "../repository/index.js";
 import type { ServiceRequestId, ServiceRequestAggregate, ServiceProviderAggregate } from "../contracts/service.contracts.js";

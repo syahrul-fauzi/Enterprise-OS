@@ -2037,6 +2037,14 @@ export class CapabilityResolverService {
   }
 
   /**
+   * Register a new capability in the registry
+   * Wrapper for registry.registerCapability to maintain encapsulation
+   */
+  public registerCapability(capability: ResolvableCapability): void {
+    this.registry.registerCapability(capability);
+  }
+
+  /**
    * Register a new provider for an existing capability
    * Wrapper for registry.registerProvider to maintain encapsulation
    */

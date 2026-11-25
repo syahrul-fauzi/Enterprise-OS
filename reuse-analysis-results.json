@@ -1,0 +1,322 @@
+[
+  {
+    "id": "agent-orchestration",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "api-platform",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "atomic-composition",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "budget-engine",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "business-os",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 5
+  },
+  {
+    "id": "commerce-product",
+    "reuseFound": [
+      "Evidence Registry"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "communication",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "connector-ecosystem",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 6
+  },
+  {
+    "id": "consultation",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "evidence-registry",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "full-platform-integration",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "genesis",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 6
+  },
+  {
+    "id": "governance-evidence",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "governance-read-model",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "identity",
+    "reuseFound": [
+      "Work Core & Work continuity"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "investment-compliance",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "iot-container-tracking",
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "knowledge-graph",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "legal-case",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Evidence Registry"
+    ],
+    "reuseCount": 2
+  },
+  {
+    "id": "legal-community",
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "legal-document",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "observability",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "persistent-companion",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "product-delivery",
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "products",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "reasoning",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "requirement-management",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "requirements-registry",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "requirements-traceability-matrix",
+    "reuseFound": [
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 2
+  },
+  {
+    "id": "retail-inventory",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "security-hardening",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "service-directory",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "services-id",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "shared",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "smace",
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "trust-framework",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "work-core",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "work-inspection",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "workflow-engine",
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  }
+]

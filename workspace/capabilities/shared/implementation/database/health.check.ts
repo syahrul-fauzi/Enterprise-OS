@@ -38,7 +38,7 @@ export const isBuildPhase = process.env.NEXT_PHASE === 'phase-production-build';
 
 // Hapus duplikat safeRecordEvidence - gunakan canonical dari work-core (Gate A requirement: reuse primitive yang sudah ada)
 // Import canonical safeRecordEvidence yang menangani SHA-256, fallback storage, dan semua durability policy
-import { safeRecordEvidence } from "../../../work-core/implementation/utils/evidence.utils.js";
+import { safeRecordEvidence } from "../../../work-core/implementation/utils/evidence.utils.ts";
 
 export interface DatabaseHealthReport {
   database: string;

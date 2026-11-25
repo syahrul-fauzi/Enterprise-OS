@@ -1,8 +1,8 @@
 // @ts-nocheck
 import type { CapabilityRepository } from "@repo/core-kernel";
 import type { EvidenceRecord, EvidenceRecordDetail } from "../contracts/evidence-registry.contracts.js";
-// Perbaikan Gate A requirement: import dari work-core, bukan langsung dari identity
-import { getPool } from "../../../work-core/implementation/repository/work-postgres.repository.js";
+// Import getPool langsung dari identity base.repository.ts (canonical implementation)
+import { getPool } from "../../../identity/implementation/repositories/base.repository.ts";
 
 // Reuse base Pool interface dari identity repository (Rule of Two compliance - sudah dipakai di work-postgres.repository)
 interface Queryable {

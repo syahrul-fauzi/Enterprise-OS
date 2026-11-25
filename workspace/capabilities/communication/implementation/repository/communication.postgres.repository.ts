@@ -15,7 +15,14 @@ if (process.env.NODE_ENV === "production" && !isBuildPhase && !(process.env.POST
 // Shared module-level state for both build and non-build phases
 let migrationsInitialized = false;
 // Create shared mock pool implementation for build phase
-const mockPool = { query: async () => ({ rows: [] }) } as any;
+const mockClient = {
+  query: async () => ({ rows: [] }),
+  release: () => {},
+};
+const mockPool = {
+  query: async () => ({ rows: [] }),
+  connect: async () => mockClient,
+} as any;
 async function mockInitializeDatabase() { return; }
 
 // Initialize real pools only in non-build phase

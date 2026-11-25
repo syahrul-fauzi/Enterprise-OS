@@ -41,6 +41,15 @@ class MockPool implements Queryable {
     }
   }
 
+  // Mock connect method for transaction support - returns mock client with query/release
+  async connect() {
+    const client = {
+      query: async (query?: string, values?: any[]) => this.query(query, values),
+      release: () => {},
+    };
+    return client;
+  }
+
   // Parse SQL query to handle basic INSERT/SELECT/UPDATE operations for testing
   async query(query?: string, values?: any[]): Promise<{ rows: Record<string, any>[] }> {
     await this.acquire();
@@ -73,6 +82,14 @@ class MockPool implements Queryable {
         columns.forEach((col, idx) => {
           record[col] = values[idx];
         });
+        
+        // Auto-generate id and created_at if not provided (like PostgreSQL)
+        if (!record.id) {
+          record.id = crypto.randomUUID();
+        }
+        if (!record.created_at) {
+          record.created_at = new Date().toISOString();
+        }
         
         // Store in table
         if (!this.tables.has(tableName)) {

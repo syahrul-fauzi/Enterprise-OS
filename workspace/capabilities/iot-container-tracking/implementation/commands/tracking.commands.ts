@@ -6,7 +6,7 @@ import {
   UpdateStatusInputSchema,
   type ProvisionContainerInput,
 } from '../contracts/tracking.contracts';
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import { containerTrackingRepository } from '../repository/ContainerTrackingRepositoryInMemory';
 import { safeRecordEvidence } from '@capabilities/work-core/implementation/utils/evidence.utils';
 

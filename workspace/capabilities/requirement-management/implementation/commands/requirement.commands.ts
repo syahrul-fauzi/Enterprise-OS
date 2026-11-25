@@ -19,7 +19,7 @@ import {
   type VerifyRequirementInput,
   type VerifyRequirementOutput,
 } from "../contracts/index.ts";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import {
   defaultRequirementPriority,
   defaultRequirementStatus,

@@ -1,6 +1,6 @@
 // Import capabilityRegistry sebagai global yang sama dengan yang digunakan di registerApiPlatformCapability
 import { capabilityRegistry } from "../../../../packages/core/kernel/src/registry/capability-command-registry.js";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 const capabilityCommands = capabilityRegistry.capabilityCommands;
 // ACaaS-001-PILOT-003: Import dari observability service yang sudah mendukung canonical metering
 import { recordRuntimeInvocation } from "../../../observability/implementation/services/observability.service.js";

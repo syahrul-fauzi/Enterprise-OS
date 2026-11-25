@@ -1,10 +1,41 @@
 import assert from "node:assert";
-import { describe, it } from "node:test";
+import { describe, it, before } from "node:test";
 import { businessIntelligenceCommands } from "../implementation/commands/business-intelligence.commands.js";
 import { commercialPipelineCommands } from "../implementation/commands/commercial-pipeline.commands.js";
+import { newSessionId, SessionRepositoryInMemory } from "../../identity/implementation/repositories/session.inmemory.js";
 
 describe("L5 Business Intelligence — Real System Metrics Dashboard", () => {
-  const context = { tenantId: "test-tenant", userId: "test-user" };
+  let context: {
+    tenant_id: string;
+    workspace_id: string;
+    actor_id: string;
+    session_id: string;
+  };
+
+  before(async () => {
+    const session = await SessionRepositoryInMemory.create({
+      id: newSessionId(),
+      tenantId: "test-tenant",
+      workspaceId: "test-workspace",
+      actorId: "test-actor",
+      actorLabel: "Test User",
+      userId: "user-test-001",
+      productId: "commsme.default",
+      isAgent: false,
+      issuedAt: new Date(),
+      expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
+      revokedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    });
+
+    context = {
+      tenant_id: session.tenantId,
+      workspace_id: session.workspaceId,
+      actor_id: session.actorId,
+      session_id: session.id
+    };
+  });
 
   it("bi.dashboard — generates real-time pipeline metrics from existing system data", async () => {
     await commercialPipelineCommands["pipeline.initiate"]({ demandId: "demand-bi-test-001", customerId: "customer-bi-001" }, context);

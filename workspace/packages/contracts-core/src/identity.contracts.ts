@@ -13,14 +13,18 @@ export function TenantId(value: string): TenantId {
   return value as TenantId;
 }
 export const createTenantId = TenantId;
-export const newTenantId = TenantId;
+export function newTenantId(): TenantId {
+  return TenantId(`tenant-${globalThis.crypto.randomUUID()}`);
+}
 
 export type WorkspaceId = string & { readonly __workspaceId: unique symbol };
 export function WorkspaceId(value: string): WorkspaceId {
   return value as WorkspaceId;
 }
 export const createWorkspaceId = WorkspaceId;
-export const newWorkspaceId = WorkspaceId;
+export function newWorkspaceId(): WorkspaceId {
+  return WorkspaceId(`workspace-${globalThis.crypto.randomUUID()}`);
+}
 
 export type MembershipId = string & { readonly __membershipId: unique symbol };
 export function MembershipId(value: string): MembershipId {
@@ -50,7 +54,9 @@ export function ActorId(value: string): ActorId {
   return value as ActorId;
 }
 export const createActorId = ActorId;
-export const newActorId = ActorId;
+export function newActorId(): ActorId {
+  return ActorId(`actor-${globalThis.crypto.randomUUID()}`);
+}
 
 // Actor Profile Classification - EOS 2027 Actor Assurance Standard
 // Defines 7 standard actor profiles based on functional capability

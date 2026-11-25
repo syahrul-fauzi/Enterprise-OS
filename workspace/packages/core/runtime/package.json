@@ -88,6 +88,14 @@
       "types": "./dist/src/tenant-isolation.d.ts",
       "default": "./dist/src/tenant-isolation.js"
     },
+    "./runtime-isolation": {
+      "types": "./dist/src/runtime-isolation.d.ts",
+      "default": "./dist/src/runtime-isolation.js"
+    },
+    "./runtime-isolation.js": {
+      "types": "./dist/src/runtime-isolation.d.ts",
+      "default": "./dist/src/runtime-isolation.js"
+    },
     "./workspace-session": {
       "types": "./dist/src/workspace-session.d.ts",
       "default": "./dist/src/workspace-session.js"

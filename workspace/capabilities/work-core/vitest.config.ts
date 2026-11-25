@@ -8,13 +8,9 @@ export default defineConfig({
     alias: [
       { find: '@repo/core-kernel', replacement: path.resolve(__dirname, '../../packages/core/kernel/src') },
       { find: '@repo/core-runtime', replacement: path.resolve(__dirname, '../../packages/core/runtime/src') },
-      { find: '@capabilities/identity', replacement: path.resolve(__dirname, '../../capabilities/identity') },
-      { find: '@capabilities/identity', replacement: path.resolve(__dirname, '../../capabilities/identity') },
-      // Maintain base @repo alias for other packages
+      { find: '@repo/contracts-core', replacement: path.resolve(__dirname, '../../packages/contracts-core/src') },
+      { find: '@capabilities/identity', replacement: path.resolve(__dirname, '../../capabilities/identity/implementation') },
       { find: '@repo', replacement: path.resolve(__dirname, '../../packages') },
-      // Explicit alias for contracts-core to fix module not found error
-      { find: '@repo/contracts-core', replacement: path.resolve(__dirname, '../../packages/contracts-core/dist') },
-      // Fix .js extension imports ONLY for capabilities/ source files (exclude dist/ files)
       { find: /^(.*)\.js$/, replacement: (importPath: string) => importPath.includes('/dist/') || importPath.includes('/packages/') ? importPath : importPath.replace('.js', '') },
     ],
   },
@@ -29,10 +25,9 @@ export default defineConfig({
   test: {
     include: ['test/**/*.test.ts'],
     environment: 'node',
-    // Align test module resolution with NodeNext to match production
     server: {
       deps: {
-        inline: ['@capabilities/identity']
+        inline: ['@capabilities/identity', '@repo/contracts-core', '@repo/core-kernel']
       }
     }
   },

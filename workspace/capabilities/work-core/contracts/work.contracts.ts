@@ -55,7 +55,7 @@ export type { WorkId, TenantId, ActorId, WorkspaceId, SessionId, DeviceId, Devic
 
 
 // Import work-specific repositories dan base utilities untuk di-export ulang
-import { getWorkRepositoryPostgres } from "../implementation/repository/work-postgres.repository.js";
+import { getWorkRepositoryPostgres } from "../implementation/repository/work-postgres.repository.ts";
 import { initIdentitySchema, PostgresRepository, getPool } from "@capabilities/identity";
 
 // Re-export SEMUA value/factory functions dan base classes
@@ -453,10 +453,10 @@ export const DOMAIN_AUTHORITY_OWNERSHIP: Record<string, string[]> = {
 // Re-export boundary check types dari utils sebagai bagian dari kontrak canonical work-core
 // Mematuhi EOS-360-004: Core Sovereignty - semantic authority tetap pada EOS Core
 // ==============================================
-export type { AutonomyBoundaryCheck, AutonomyBoundaryResult, DecisionLogEntry } from "../implementation/utils/boundary-checks.types.js";
+export type { AutonomyBoundaryCheck, AutonomyBoundaryResult, DecisionLogEntry } from "../implementation/utils/boundary-checks.types.ts";
 
 // Canonical boundary check function exported from contracts
-export { checkAutonomyBoundary } from "../implementation/utils/boundary-checks.utils.js";
+export { checkAutonomyBoundary } from "../implementation/utils/boundary-checks.utils.ts";
 
 // ==============================================
 // 📊 HIGH-VALUE WORK GRAPH (CORE ARCHITECTURE)

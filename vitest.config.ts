@@ -6,6 +6,8 @@ export default defineConfig({
   plugins: [tsconfigPaths()],
   resolve: {
     alias: [
+      { find: /^#core\/kernel\/timing\/time-provider\.js$/, replacement: path.resolve(__dirname, 'workspace/packages/core/kernel/src/time/time.provider.ts') },
+      { find: /^#core\/kernel\/session\/workspace-session\.js$/, replacement: path.resolve(__dirname, 'workspace/packages/core/kernel/src/session/workspace-session.ts') },
       { find: /^@repo\/capabilities-identity$/, replacement: path.resolve(__dirname, 'workspace/capabilities/identity/implementation/index.ts') },
       { find: /^@repo\/contracts-core$/, replacement: path.resolve(__dirname, 'workspace/packages/contracts-core/src/index.ts') },
       { find: /^@capabilities\/work-core$/, replacement: path.resolve(__dirname, 'workspace/capabilities/work-core') },

@@ -15,6 +15,7 @@
     "@capabilities/work-core": "workspace:*"
   },
   "devDependencies": {
+    "@repo/contracts-core": "workspace:*",
     "@repo/config-typescript": "workspace:*",
     "typescript": "^5.9.2"
   }

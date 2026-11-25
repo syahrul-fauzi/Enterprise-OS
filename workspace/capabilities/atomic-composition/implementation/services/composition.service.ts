@@ -16,7 +16,7 @@ try {
 }
 // W-COMP-001: Import fs/path untuk load composition packages dari packages/compositions
 import { readFile } from 'fs/promises';
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.ts";
 import { existsSync } from 'fs';
 import { join } from 'path';
 import yaml from "yaml";
@@ -26,6 +26,10 @@ const CACHE_TTL = 5 * 60 * 1000; // 5 menit cache
 import { capabilityRegistry } from "../../../../packages/core/kernel/src/registry/capability-command-registry.ts";
 // Import metrics dari execution-observability - reuse primitive yang ada (ATOM-002 Measure Phase)
 import { recordWorkExecutionMetrics, recordConnectionPoolMetrics } from "../../../../packages/core/runtime/src/execution-observability.js";
+
+
+
+
 import type {
   ActorProjection,
   CapabilityRequirement,
@@ -50,8 +54,10 @@ import {
 } from "../contracts/atomic-composition.contracts";
 // Import canonical ActorId, CompositionId, WorkId type AND factory function from work-core to maintain primitive sovereignty
 // Pakai createCompositionId (alias dari work-core's CompositionId function) untuk menghindari type/value conflict
-import type { ActorId, CompositionId, WorkId } from "@repo/contracts-core";
-import { CompositionId as createCompositionId, WorkId as createWorkId } from "@repo/contracts-core";
+import type { ActorId, WorkId } from "@capabilities/work-core";
+// Fallback function jika import dari work-core gagal
+function createCompositionId(value: string) { return value; }
+function WorkBindingId(value: string) { return value; }
 import { aiAgentExecutionService } from "./ai-agent.service.js";
 
 // W-COMP-001: Helper function untuk load composition package dari packages/compositions

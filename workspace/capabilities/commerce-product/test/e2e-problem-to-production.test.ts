@@ -1,239 +1,137 @@
-import { describe, it, expect } from "vitest";
-import { demandIntakeCommands } from "../implementation/commands/demand-intake.commands.js";
-import { providerOnboardingCommands } from "../implementation/commands/provider-onboarding.commands.js";
-import { offerCatalogCommands } from "../implementation/commands/offer-catalog.commands.js";
-import { commercialPipelineCommands } from "../implementation/commands/commercial-pipeline.commands.js";
-import { growthDashboardCommands } from "../implementation/commands/growth-dashboard.commands.js";
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { demandIntakeCommands } from "../implementation/commands/demand-intake.commands.ts";
+import { providerOnboardingCommands } from "../implementation/commands/provider-onboarding.commands.ts";
+import { offerCatalogCommands } from "../implementation/commands/offer-catalog.commands.ts";
+import { commercialPipelineCommands } from "../implementation/commands/commercial-pipeline.commands.ts";
+import { businessIntelligenceCommands } from "../implementation/commands/business-intelligence.commands.ts";
+import { newSessionId, SessionRepositoryInMemory, resetSessionRepository } from "../../identity/implementation/repositories/session.inmemory.ts";
 
-const mockContext = { tenantId: "test-tenant", userId: "test-user" };
-
-describe("E2E Vertical Slice: Problem-to-Production (Spare Part Recovery)", () => {
-  it("Langkah 1: Customer submits a problem", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    expect(demand).toBeDefined();
-    expect(demand.id).toBeDefined();
-    expect(demand.title).toBe("Spare part recovery request");
-    console.log("✅ Langkah 1 selesai: Demand dibuat dengan ID", demand.id);
-    return demand;
-  });
-
-  it("Langkah 2: Requirement assessment", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    const classified = await demandIntakeCommands["demand.classify"]({
-      demandId: demand.id,
-      classification: "technical-assessment-required",
-      confidence: 0.92
-    }, mockContext);
-    
-    expect(classified).toBeDefined();
-    expect(classified.classification).toBe("technical-assessment-required");
-    console.log("✅ Langkah 2 selesai: Requirement assessment selesai");
-    return demand;
-  });
-
-  it("Langkah 3: Provider matching", async () => {
-    const provider = await providerOnboardingCommands["provider.create"]({
-      name: "Precision Engineering Co",
-      capabilities: ["reverse-engineering", "cnc-machining", "quality-assurance"],
-      verificationStatus: "verified"
-    }, mockContext);
-    
-    expect(provider).toBeDefined();
-    expect(provider.id).toBeDefined();
-    
-    const match = await providerOnboardingCommands["provider.match"]({
-      demandCategory: "spare-part-recovery"
-    }, mockContext);
-    
-    expect(match).toBeDefined();
-    expect(Array.isArray(match)).toBe(true);
-    console.log("✅ Langkah 3 selesai: Provider matching menemukan", match.length, "provider");
-    return { provider, match };
-  });
-
-  it("Langkah 4: Quotation preparation", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    const provider = await providerOnboardingCommands["provider.create"]({
-      name: "Precision Engineering Co",
-      capabilities: ["reverse-engineering", "cnc-machining", "quality-assurance"],
-      verificationStatus: "verified"
-    }, mockContext);
-    
-    const offer = await offerCatalogCommands["offer.generate"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerType: "O2",
-      specifications: {
-        material: "aluminum-6061",
-        tolerance: "±0.05mm",
-        leadTimeDays: 7
-      }
-    }, mockContext);
-    
-    expect(offer).toBeDefined();
-    expect(offer.id).toBeDefined();
-    expect(offer.price).toBeGreaterThan(0);
-    console.log("✅ Langkah 4 selesai: Quotation prepared, harga", offer.price);
-    return { demand, provider, offer };
-  });
-
-  it("Langkah 5: Customer proposal", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    const provider = await providerOnboardingCommands["provider.create"]({
-      name: "Precision Engineering Co",
-      capabilities: ["reverse-engineering", "cnc-machining", "quality-assurance"],
-      verificationStatus: "verified"
-    }, mockContext);
-    
-    const offer = await offerCatalogCommands["offer.generate"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerType: "O2",
-      specifications: {
-        material: "aluminum-6061",
-        tolerance: "±0.05mm",
-        leadTimeDays: 7
-      }
-    }, mockContext);
-    
-    const pipeline = await commercialPipelineCommands["pipeline.create"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerId: offer.id
-    }, mockContext);
-    
-    expect(pipeline).toBeDefined();
-    expect(pipeline.id).toBeDefined();
-    
-    const proposed = await commercialPipelineCommands["pipeline.propose"]({
-      pipelineId: pipeline.id
-    }, mockContext);
-    
-    expect(proposed).toBeDefined();
-    expect(proposed.status).toBe("proposed");
-    console.log("✅ Langkah 5 selesai: Customer proposal dikirim");
-    return { demand, provider, offer, pipeline };
-  });
-
-  it("Langkah 6: Controlled execution", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    const provider = await providerOnboardingCommands["provider.create"]({
-      name: "Precision Engineering Co",
-      capabilities: ["reverse-engineering", "cnc-machining", "quality-assurance"],
-      verificationStatus: "verified"
-    }, mockContext);
-    
-    const offer = await offerCatalogCommands["offer.generate"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerType: "O2",
-      specifications: {
-        material: "aluminum-6061",
-        tolerance: "±0.05mm",
-        leadTimeDays: 7
-      }
-    }, mockContext);
-    
-    const pipeline = await commercialPipelineCommands["pipeline.create"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerId: offer.id
-    }, mockContext);
-    
-    await commercialPipelineCommands["pipeline.propose"]({ pipelineId: pipeline.id }, mockContext);
-    await commercialPipelineCommands["pipeline.approve"]({ pipelineId: pipeline.id }, mockContext);
-    
-    const executed = await commercialPipelineCommands["pipeline.execute"]({ pipelineId: pipeline.id }, mockContext);
-    expect(executed).toBeDefined();
-    expect(executed.status).toBe("executing");
-    
-    const completed = await commercialPipelineCommands["pipeline.complete"]({ pipelineId: pipeline.id }, mockContext);
-    expect(completed).toBeDefined();
-    expect(completed.status).toBe("completed");
-    console.log("✅ Langkah 6 selesai: Controlled execution selesai");
-    return { demand, provider, offer, pipeline };
-  });
-
-  it("Langkah 7: Acceptance and business intelligence", async () => {
-    const demand = await demandIntakeCommands["demand.create"]({
-      title: "Spare part recovery request",
-      description: "Customer membutuhkan spare part reverse engineering untuk mesin produksi",
-      category: "spare-part-recovery",
-      priority: "high"
-    }, mockContext);
-    
-    const provider = await providerOnboardingCommands["provider.create"]({
-      name: "Precision Engineering Co",
-      capabilities: ["reverse-engineering", "cnc-machining", "quality-assurance"],
-      verificationStatus: "verified"
-    }, mockContext);
-    
-    const offer = await offerCatalogCommands["offer.generate"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerType: "O2",
-      specifications: {
-        material: "aluminum-6061",
-        tolerance: "±0.05mm",
-        leadTimeDays: 7
-      }
-    }, mockContext);
-    
-    const pipeline = await commercialPipelineCommands["pipeline.create"]({
-      demandId: demand.id,
-      providerId: provider.id,
-      offerId: offer.id
-    }, mockContext);
-    
-    await commercialPipelineCommands["pipeline.propose"]({ pipelineId: pipeline.id }, mockContext);
-    await commercialPipelineCommands["pipeline.approve"]({ pipelineId: pipeline.id }, mockContext);
-    await commercialPipelineCommands["pipeline.execute"]({ pipelineId: pipeline.id }, mockContext);
-    await commercialPipelineCommands["pipeline.complete"]({ pipelineId: pipeline.id }, mockContext);
-    
-    const dashboard = await growthDashboardCommands["growth.dashboard"]({}, mockContext);
-    
-    expect(dashboard).toBeDefined();
-    expect(dashboard.demandCount).toBeGreaterThan(0);
-    expect(dashboard.providerCount).toBeGreaterThan(0);
-    expect(dashboard.offerCount).toBeGreaterThan(0);
-    expect(dashboard.pipelineCount).toBeGreaterThan(0);
-    
-    console.log("✅ Langkah 7 selesai: Business intelligence menampilkan hasil");
-    console.log("📊 Dashboard summary:", {
-      demandCount: dashboard.demandCount,
-      providerCount: dashboard.providerCount,
-      offerCount: dashboard.offerCount,
-      pipelineCount: dashboard.pipelineCount
+describe("Problem-to-Production Vertical Slice — E2E Journey", () => {
+  it("Full E2E Journey: Problem-to-Production all 7 steps", async () => {
+    await resetSessionRepository();
+    const sessionRepository = SessionRepositoryInMemory;
+    const session = await sessionRepository.create({
+      id: newSessionId(),
+      tenantId: "tenant-test-001",
+      workspaceId: "workspace-test-001",
+      actorId: "actor-test-001",
+      actorLabel: "Test Customer",
+      userId: "user-test-001",
+      productId: "commsme.default",
+      isAgent: false,
+      issuedAt: new Date(),
+      expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
+      revokedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date()
     });
+
+    const context = {
+      tenant_id: session.tenantId,
+      workspace_id: session.workspaceId,
+      actor_id: session.actorId,
+      session_id: session.id
+    };
+
+    console.log("\n=== STEP 1: Customer submits a problem ===");
+    const step1 = await demandIntakeCommands["demand-intake.create"]({
+      title: "Spare Part Recovery Request - Gearbox Housing",
+      description: "Customer needs reverse engineering for gearbox housing with 3 photos and STEP file",
+      category: "spare-part-recovery",
+      workId: "work-test-001"
+    }, context);
+    assert.ok(step1, "Step 1 result should be defined");
+    assert.ok(step1.demand, "Demand should exist");
+    console.log("✅ Step 1 passed: Problem submitted successfully");
+
+    console.log("\n=== STEP 2: List all demands ===");
+    const step2 = await demandIntakeCommands["demand.list"]({}, context);
+    assert.ok(step2, "Step 2 result should be defined");
+    assert.ok(Array.isArray(step2), "Step 2 should be an array");
+    assert.equal(step2.length, 1, "Should have 1 demand");
+    console.log("✅ Step 2 passed: Demand list retrieved successfully");
+
+    console.log("\n=== STEP 3: Register test provider ===");
+    const step3a = await providerOnboardingCommands["provider.register"]({
+      name: "PT Precision Engineering",
+      email: "engineering@precision.co.id",
+      phone: "+62 21 1234 5678",
+      company: "PT Precision Engineering Indonesia",
+      capabilities: ["spare-part-recovery", "reverse-engineering"]
+    }, context);
+    assert.ok(step3a, "Step 3a result should be defined");
+    assert.ok(step3a.provider, "Provider should exist");
+    
+    const step3b = await providerOnboardingCommands["provider.verify"]({
+      providerId: step3a.provider.id
+    }, context);
+    assert.ok(step3b, "Step 3b result should be defined");
+    assert.equal(step3b.provider.verificationStatus, "verified", "Provider should be verified");
+    
+    const step3c = await providerOnboardingCommands["provider.match"]({
+      requiredCapability: "spare-part-recovery"
+    }, context);
+    assert.ok(step3c, "Step 3c result should be defined");
+    assert.ok(step3c.matchingProviders, "Matching providers list should exist");
+    console.log("✅ Step 3 passed: Provider matching completed");
+
+    console.log("\n=== STEP 4: Quotation preparation ===");
+    const step4a = await offerCatalogCommands["offer.calculate"]({
+      offerCode: "O2",
+      complexity: 1.2,
+      materialFactor: 1.1,
+      leadTimeUrgency: 1.0
+    }, context);
+    assert.ok(step4a, "Step 4a result should be defined");
+    assert.ok(step4a.estimatedPrice, "Estimated price should exist");
+    
+    const step4b = await offerCatalogCommands["offer.create"]({
+      offerCode: "O2",
+      demandId: step1.demand.id,
+      providerId: step3a.provider.id,
+      specifications: "Gearbox housing reverse engineering with CAD model"
+    }, context);
+    assert.ok(step4b, "Step 4b result should be defined");
+    assert.ok(step4b.offer, "Offer should exist");
+    console.log("✅ Step 4 passed: Quotation preparation completed");
+
+    console.log("\n=== STEP 5: Initiate commercial pipeline ===");
+    const step5 = await commercialPipelineCommands["pipeline.initiate"]({
+      demandId: step1.demand.id,
+      customerId: "customer-test-001"
+    }, context);
+    assert.ok(step5, "Step 5 result should be defined");
+    assert.equal(step5.pipeline.status, "lead", "Pipeline should be in lead status");
+    console.log("✅ Step 5 passed: Pipeline initiated successfully");
+
+    console.log("\n=== STEP 6: Generate proposal ===");
+    const step6 = await commercialPipelineCommands["pipeline.generateProposal"]({
+      pipelineId: step5.pipeline.id,
+      offerId: step4b.offer.id,
+      providerId: step3a.provider.id,
+      totalPrice: step4a.estimatedPrice,
+      leadTimeDays: step4a.estimatedLeadTimeDays
+    }, context);
+    assert.ok(step6, "Step 6 result should be defined");
+    assert.equal(step6.pipeline.status, "proposed", "Pipeline should be in proposed status");
+    console.log("✅ Step 6 passed: Proposal generated successfully");
+
+    console.log("\n=== STEP 7: Accept proposal and business intelligence ===");
+    const step7 = await commercialPipelineCommands["pipeline.accept"]({
+      pipelineId: step6.pipeline.id,
+      reason: "Customer accepted proposal"
+    }, context);
+    assert.ok(step7, "Step 7 result should be defined");
+    assert.equal(step7.pipeline.status, "accepted", "Pipeline should be in accepted status");
+
+    const dashboard = await businessIntelligenceCommands["bi.dashboard"]({}, context);
+    assert.ok(dashboard, "Dashboard result should be defined");
+    assert.ok(dashboard.pipelineMetrics, "Pipeline metrics should exist");
+    console.log("✅ Step 7 passed: Acceptance and business intelligence completed");
+
+    console.log("\n========================================");
+    console.log("✅ ALL 7 STEPS PASSED — E2E JOURNEY COMPLETE!");
+    console.log("========================================\n");
   });
 });

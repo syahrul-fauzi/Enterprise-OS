@@ -1,7 +1,7 @@
 // @ts-nocheck
 // @ts-nocheck
 import type { CapabilityCommand } from "../../../capability-dispatch/contracts/command.contracts.js";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import { z } from "zod";
 import { getNow } from "@repo/core-kernel/time/time.provider.js";
 // Import shared identity types from contracts-core

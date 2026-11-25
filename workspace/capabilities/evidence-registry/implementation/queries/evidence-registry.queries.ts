@@ -14,7 +14,8 @@ import { EvidenceRegistryRepositoryFileSystem, getEvidenceRepositoryPostgres } f
 
 // Conditionally use PostgreSQL repository if database is available, maintain backward compatibility
 let evidenceRepository: any = EvidenceRegistryRepositoryFileSystem;
-if (process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL) {
+const isTestEnvironment = process.env.NODE_ENV === "test" || process.env.VITEST === "true";
+if (process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL || isTestEnvironment) {
   const pgRepo = getEvidenceRepositoryPostgres();
   if (typeof pgRepo.saveEvidence === "function") {
     evidenceRepository = pgRepo;

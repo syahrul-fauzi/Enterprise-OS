@@ -1,9 +1,8 @@
 // @ts-nocheck
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
 import { randomUUID } from "node:crypto";
-import { WORKSPACE_SESSION_COOKIE, encodeWorkspaceSession, type WorkspaceSession } from "@repo/core-kernel";
+import { WORKSPACE_SESSION_COOKIE, encodeWorkspaceSession, type WorkspaceSession, getNow } from "@repo/core-kernel";
 import { slugifyForTenant } from "../services/password.service.js";
 import {
   UserId,

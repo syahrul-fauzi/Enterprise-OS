@@ -1,0 +1,328 @@
+{
+  "timestamp": "2026-11-24T15:14:32.525Z",
+  "workId": "EOS-CAPABILITY-LEVERAGE-001",
+  "phase": "PHASE-5 — NEXT VERTICAL SLICE DECISION",
+  "criteria": {
+    "businessOutcome": {
+      "weight": 0.2,
+      "name": "Business Outcome Konkret"
+    },
+    "realExecution": {
+      "weight": 0.15,
+      "name": "Real Execution (bukan demo)"
+    },
+    "existingFoundation": {
+      "weight": 0.2,
+      "name": "Existing Foundation Readiness"
+    },
+    "faceExperience": {
+      "weight": 0.15,
+      "name": "FACE Experience"
+    },
+    "connectorLeverage": {
+      "weight": 0.1,
+      "name": "Connector Leverage"
+    },
+    "watchdogAssurance": {
+      "weight": 0.1,
+      "name": "Watchdog Assurance"
+    },
+    "operationalRisk": {
+      "weight": 0.1,
+      "name": "Operational Risk"
+    }
+  },
+  "evaluation": {
+    "connector-ecosystem": {
+      "businessOutcome": {
+        "score": 0.95,
+        "reasoning": "Menghasilkan integrasi nyata dengan sistem eksternal (SLF, OSS, Kemenkumham, perbankan) yang dapat diverifikasi secara langsung. Outcome bisnis konkret: data masuk, transaksi tercatat, status sinkron. Tidak memerlukan persetujuan manusia tambahan."
+      },
+      "realExecution": {
+        "score": 1,
+        "reasoning": "Alur eksekusi sudah terdefinisi penuh: discovery → authentication → data mapping → invocation → evidence. Bukan demo, tapi koneksi nyata dengan sistem eksternal yang sudah memiliki kontrak."
+      },
+      "existingFoundation": {
+        "score": 1,
+        "reasoning": "Menggunakan SEMUA 6 kategori fondasi EOS tanpa pengecualian: Work Core, Capability contracts, Executor, Authorization, Evidence Registry, FACE. Reuse count 6/6."
+      },
+      "faceExperience": {
+        "score": 0.9,
+        "reasoning": "Aktor bisnis dapat melihat status konektor, log aktivitas, dan hasil sinkronisasi melalui FACE. Sudah ada komponen UI untuk monitoring integrasi."
+      },
+      "connectorLeverage": {
+        "score": 1,
+        "reasoning": "Ini adalah capability yang secara langsung menggunakan seluruh kekuatan Connector Ecosystem. Tidak perlu menciptakan otoritas baru, hanya menggunakan konektor yang sudah ada."
+      },
+      "watchdogAssurance": {
+        "score": 0.95,
+        "reasoning": "Setiap invokasi konektor menghasilkan bukti di Evidence Registry. Dapat diverifikasi secara independen melalui log, status koneksi, dan data yang masuk."
+      },
+      "operationalRisk": {
+        "score": 0.9,
+        "reasoning": "Risiko terbesar adalah ketersediaan sistem eksternal, namun itu di luar kendali EOS. Semua dependency internal sudah terpenuhi. Tidak ada frozen core changes."
+      }
+    },
+    "business-os": {
+      "businessOutcome": {
+        "score": 0.9,
+        "reasoning": "Menghasilkan pengalaman operasional bisnis yang terintegrasi: dashboard, task list, notifikasi. Outcome bisnis konkret: aktor memiliki tampilan kerja yang terorganisir."
+      },
+      "realExecution": {
+        "score": 0.85,
+        "reasoning": "Alur eksekusi memerlukan sinkronisasi antar beberapa capability. Ada beberapa gap dalam integrasi antar komponen yang perlu diisi."
+      },
+      "existingFoundation": {
+        "score": 0.9,
+        "reasoning": "Menggunakan 5 dari 6 kategori fondasi EOS. Belum ada executor khusus untuk orchestrasi business view. Reuse count 5/6."
+      },
+      "faceExperience": {
+        "score": 1,
+        "reasoning": "Ini adalah capability yang paling terasa oleh aktor bisnis melalui FACE. Semua interaksi pengguna berlangsung di sini."
+      },
+      "connectorLeverage": {
+        "score": 0.8,
+        "reasoning": "Menggunakan konektor untuk data sumber, namun bukan capability utama yang bergantung pada konektor. Integrasi konektor adalah pendukung, bukan inti."
+      },
+      "watchdogAssurance": {
+        "score": 0.85,
+        "reasoning": "Bukti dihasilkan dari aksi pengguna, namun ada beberapa state view yang sulit diverifikasi secara independen tanpa konteks UI."
+      },
+      "operationalRisk": {
+        "score": 0.85,
+        "reasoning": "Risiko terbesar adalah kompleksitas integrasi antar view. Perlu memastikan tidak ada state yang tidak konsisten antar komponen."
+      }
+    },
+    "genesis": {
+      "businessOutcome": {
+        "score": 0.85,
+        "reasoning": "Menghasilkan konteks operasional baru: kasus baru, proyek baru, kesepakatan baru. Outcome bisnis konkret: konteks kerja baru terbentuk dengan benar."
+      },
+      "realExecution": {
+        "score": 0.9,
+        "reasoning": "Alur eksekusi sudah terdefinisi: inisiasi → parameterisasi → otorisasi → pembuatan konteks → bukti. Bisa dijalankan tanpa intervensi manusia tambahan."
+      },
+      "existingFoundation": {
+        "score": 1,
+        "reasoning": "Menggunakan SEMUA 6 kategori fondasi EOS tanpa pengecualian. Reuse count 6/6 sama seperti connector-ecosystem."
+      },
+      "faceExperience": {
+        "score": 0.8,
+        "reasoning": "Aktor bisnis dapat melihat form inisiasi konteks baru, namun pengalaman FACE untuk alur genesis masih terbatas dibandingkan business-os."
+      },
+      "connectorLeverage": {
+        "score": 0.85,
+        "reasoning": "Menggunakan konektor untuk validasi data eksternal saat inisiasi, namun itu bukan bagian inti dari alur genesis."
+      },
+      "watchdogAssurance": {
+        "score": 0.9,
+        "reasoning": "Setiap pembuatan konteks menghasilkan bukti lengkap di Evidence Registry. Dapat diverifikasi secara independen melalui Work Core."
+      },
+      "operationalRisk": {
+        "score": 0.85,
+        "reasoning": "Risiko terbesar adalah kesalahan parameter inisiasi konteks. Perlu memastikan otorisasi dan validasi berjalan dengan benar."
+      }
+    }
+  },
+  "results": {
+    "candidates": {
+      "connector-ecosystem": {
+        "finalScore": 0.96,
+        "breakdown": {
+          "businessOutcome": {
+            "name": "Business Outcome Konkret",
+            "rawScore": 0.95,
+            "weight": 0.2,
+            "weightedScore": 0.19,
+            "reasoning": "Menghasilkan integrasi nyata dengan sistem eksternal (SLF, OSS, Kemenkumham, perbankan) yang dapat diverifikasi secara langsung. Outcome bisnis konkret: data masuk, transaksi tercatat, status sinkron. Tidak memerlukan persetujuan manusia tambahan."
+          },
+          "realExecution": {
+            "name": "Real Execution (bukan demo)",
+            "rawScore": 1,
+            "weight": 0.15,
+            "weightedScore": 0.15,
+            "reasoning": "Alur eksekusi sudah terdefinisi penuh: discovery → authentication → data mapping → invocation → evidence. Bukan demo, tapi koneksi nyata dengan sistem eksternal yang sudah memiliki kontrak."
+          },
+          "existingFoundation": {
+            "name": "Existing Foundation Readiness",
+            "rawScore": 1,
+            "weight": 0.2,
+            "weightedScore": 0.2,
+            "reasoning": "Menggunakan SEMUA 6 kategori fondasi EOS tanpa pengecualian: Work Core, Capability contracts, Executor, Authorization, Evidence Registry, FACE. Reuse count 6/6."
+          },
+          "faceExperience": {
+            "name": "FACE Experience",
+            "rawScore": 0.9,
+            "weight": 0.15,
+            "weightedScore": 0.135,
+            "reasoning": "Aktor bisnis dapat melihat status konektor, log aktivitas, dan hasil sinkronisasi melalui FACE. Sudah ada komponen UI untuk monitoring integrasi."
+          },
+          "connectorLeverage": {
+            "name": "Connector Leverage",
+            "rawScore": 1,
+            "weight": 0.1,
+            "weightedScore": 0.1,
+            "reasoning": "Ini adalah capability yang secara langsung menggunakan seluruh kekuatan Connector Ecosystem. Tidak perlu menciptakan otoritas baru, hanya menggunakan konektor yang sudah ada."
+          },
+          "watchdogAssurance": {
+            "name": "Watchdog Assurance",
+            "rawScore": 0.95,
+            "weight": 0.1,
+            "weightedScore": 0.095,
+            "reasoning": "Setiap invokasi konektor menghasilkan bukti di Evidence Registry. Dapat diverifikasi secara independen melalui log, status koneksi, dan data yang masuk."
+          },
+          "operationalRisk": {
+            "name": "Operational Risk",
+            "rawScore": 0.9,
+            "weight": 0.1,
+            "weightedScore": 0.09000000000000001,
+            "reasoning": "Risiko terbesar adalah ketersediaan sistem eksternal, namun itu di luar kendali EOS. Semua dependency internal sudah terpenuhi. Tidak ada frozen core changes."
+          }
+        }
+      },
+      "business-os": {
+        "finalScore": 0.8875,
+        "breakdown": {
+          "businessOutcome": {
+            "name": "Business Outcome Konkret",
+            "rawScore": 0.9,
+            "weight": 0.2,
+            "weightedScore": 0.18000000000000002,
+            "reasoning": "Menghasilkan pengalaman operasional bisnis yang terintegrasi: dashboard, task list, notifikasi. Outcome bisnis konkret: aktor memiliki tampilan kerja yang terorganisir."
+          },
+          "realExecution": {
+            "name": "Real Execution (bukan demo)",
+            "rawScore": 0.85,
+            "weight": 0.15,
+            "weightedScore": 0.1275,
+            "reasoning": "Alur eksekusi memerlukan sinkronisasi antar beberapa capability. Ada beberapa gap dalam integrasi antar komponen yang perlu diisi."
+          },
+          "existingFoundation": {
+            "name": "Existing Foundation Readiness",
+            "rawScore": 0.9,
+            "weight": 0.2,
+            "weightedScore": 0.18000000000000002,
+            "reasoning": "Menggunakan 5 dari 6 kategori fondasi EOS. Belum ada executor khusus untuk orchestrasi business view. Reuse count 5/6."
+          },
+          "faceExperience": {
+            "name": "FACE Experience",
+            "rawScore": 1,
+            "weight": 0.15,
+            "weightedScore": 0.15,
+            "reasoning": "Ini adalah capability yang paling terasa oleh aktor bisnis melalui FACE. Semua interaksi pengguna berlangsung di sini."
+          },
+          "connectorLeverage": {
+            "name": "Connector Leverage",
+            "rawScore": 0.8,
+            "weight": 0.1,
+            "weightedScore": 0.08000000000000002,
+            "reasoning": "Menggunakan konektor untuk data sumber, namun bukan capability utama yang bergantung pada konektor. Integrasi konektor adalah pendukung, bukan inti."
+          },
+          "watchdogAssurance": {
+            "name": "Watchdog Assurance",
+            "rawScore": 0.85,
+            "weight": 0.1,
+            "weightedScore": 0.085,
+            "reasoning": "Bukti dihasilkan dari aksi pengguna, namun ada beberapa state view yang sulit diverifikasi secara independen tanpa konteks UI."
+          },
+          "operationalRisk": {
+            "name": "Operational Risk",
+            "rawScore": 0.85,
+            "weight": 0.1,
+            "weightedScore": 0.085,
+            "reasoning": "Risiko terbesar adalah kompleksitas integrasi antar view. Perlu memastikan tidak ada state yang tidak konsisten antar komponen."
+          }
+        }
+      },
+      "genesis": {
+        "finalScore": 0.885,
+        "breakdown": {
+          "businessOutcome": {
+            "name": "Business Outcome Konkret",
+            "rawScore": 0.85,
+            "weight": 0.2,
+            "weightedScore": 0.17,
+            "reasoning": "Menghasilkan konteks operasional baru: kasus baru, proyek baru, kesepakatan baru. Outcome bisnis konkret: konteks kerja baru terbentuk dengan benar."
+          },
+          "realExecution": {
+            "name": "Real Execution (bukan demo)",
+            "rawScore": 0.9,
+            "weight": 0.15,
+            "weightedScore": 0.135,
+            "reasoning": "Alur eksekusi sudah terdefinisi: inisiasi → parameterisasi → otorisasi → pembuatan konteks → bukti. Bisa dijalankan tanpa intervensi manusia tambahan."
+          },
+          "existingFoundation": {
+            "name": "Existing Foundation Readiness",
+            "rawScore": 1,
+            "weight": 0.2,
+            "weightedScore": 0.2,
+            "reasoning": "Menggunakan SEMUA 6 kategori fondasi EOS tanpa pengecualian. Reuse count 6/6 sama seperti connector-ecosystem."
+          },
+          "faceExperience": {
+            "name": "FACE Experience",
+            "rawScore": 0.8,
+            "weight": 0.15,
+            "weightedScore": 0.12,
+            "reasoning": "Aktor bisnis dapat melihat form inisiasi konteks baru, namun pengalaman FACE untuk alur genesis masih terbatas dibandingkan business-os."
+          },
+          "connectorLeverage": {
+            "name": "Connector Leverage",
+            "rawScore": 0.85,
+            "weight": 0.1,
+            "weightedScore": 0.085,
+            "reasoning": "Menggunakan konektor untuk validasi data eksternal saat inisiasi, namun itu bukan bagian inti dari alur genesis."
+          },
+          "watchdogAssurance": {
+            "name": "Watchdog Assurance",
+            "rawScore": 0.9,
+            "weight": 0.1,
+            "weightedScore": 0.09000000000000001,
+            "reasoning": "Setiap pembuatan konteks menghasilkan bukti lengkap di Evidence Registry. Dapat diverifikasi secara independen melalui Work Core."
+          },
+          "operationalRisk": {
+            "name": "Operational Risk",
+            "rawScore": 0.85,
+            "weight": 0.1,
+            "weightedScore": 0.085,
+            "reasoning": "Risiko terbesar adalah kesalahan parameter inisiasi konteks. Perlu memastikan otorisasi dan validasi berjalan dengan benar."
+          }
+        }
+      }
+    },
+    "sorted": [
+      "connector-ecosystem",
+      "business-os",
+      "genesis"
+    ],
+    "criteria": {
+      "businessOutcome": {
+        "weight": 0.2,
+        "name": "Business Outcome Konkret"
+      },
+      "realExecution": {
+        "weight": 0.15,
+        "name": "Real Execution (bukan demo)"
+      },
+      "existingFoundation": {
+        "weight": 0.2,
+        "name": "Existing Foundation Readiness"
+      },
+      "faceExperience": {
+        "weight": 0.15,
+        "name": "FACE Experience"
+      },
+      "connectorLeverage": {
+        "weight": 0.1,
+        "name": "Connector Leverage"
+      },
+      "watchdogAssurance": {
+        "weight": 0.1,
+        "name": "Watchdog Assurance"
+      },
+      "operationalRisk": {
+        "weight": 0.1,
+        "name": "Operational Risk"
+      }
+    }
+  }
+}

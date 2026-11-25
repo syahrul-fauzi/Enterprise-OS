@@ -108,4 +108,16 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
   );
 });
 
+export function CardHeader({ className = "", children, ...rest }: { className?: string; children: ReactNode }) {
+  return <div className={["flex items-start justify-between gap-3 border-b border-surface-divider px-5 py-4", className].join(" ")} {...rest}>{children}</div>;
+}
+
+export function CardTitle({ className = "", children, ...rest }: { className?: string; children: ReactNode }) {
+  return <h3 className={["text-base font-semibold text-text-primary leading-tight m-0", className].join(" ")} {...rest}>{children}</h3>;
+}
+
+export function CardContent({ className = "", children, ...rest }: { className?: string; children: ReactNode }) {
+  return <div className={["px-5 py-4", className].join(" ")} {...rest}>{children}</div>;
+}
+
 export default Card;

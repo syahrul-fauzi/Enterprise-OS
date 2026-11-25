@@ -1,8 +1,7 @@
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
-import type { CapabilityCommand } from "../../../../packages/core/kernel/src/index.js";
-import { CaseRepositoryInMemory, CaseRepositoryPostgres } from "../repository/index.js";
+import { getNow } from "@repo/core-kernel/time/time.provider";
+import type { CapabilityCommand } from "@repo/core-kernel";
 import { getSessionRepositoryPostgres, initIdentitySchema } from "../../../work-core/index.js";
 import { validateBoundaryAccess, validateAllBoundaries, type IdentityBoundary, type SemanticBoundary, type AuthorityBoundary, type ExecutionBoundary, type EvidenceBoundary, type PresentationBoundary } from "@repo/contracts-core";
 import type { CaseId, CaseAggregate } from "../../contracts/index.js";
@@ -26,12 +25,38 @@ async function getSessionRepositoryLazy() {
   return _sessionRepo;
 }
 
-// FORCE IN-MEMORY FOR DEVELOPMENT - ignore DATABASE_URL to fix "Work not found" errors
-// Only use Postgres in NODE_ENV=production
-// Export repositories for test access to ensure same instance
-export const caseRepository = process.env.NODE_ENV === "production" && (process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL)
-  ? CaseRepositoryPostgres 
-  : CaseRepositoryInMemory;
+// Lazy initialize case repository - gunakan pola sama seperti case.commands.ts untuk menghindari instance mismatch
+let _caseRepo: any = undefined;
+async function getCaseRepositoryLazy() {
+  const isTestEnvironment = process.env.NODE_ENV === 'test' || (globalThis as any)._forceMockPool === true;
+  const hasConnectionString = process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL;
+  
+  if (isTestEnvironment && !hasConnectionString) {
+    // Test environment: GUNAKAN SINGLETON IN-MEMORY REPOSITORY untuk menghindari instance mismatch
+    if (!_caseRepo) {
+      const { getCaseRepositoryInMemory } = await import("../repository/index.js");
+      _caseRepo = getCaseRepositoryInMemory();
+      console.log("[legal-case][getCaseById] 🔧 TEST ENV: Created SINGLETON in-memory case repository instance");
+    }
+    return _caseRepo;
+  }
+  
+  // Production/Dev: gunakan singleton seperti biasa
+  if (!_caseRepo) {
+    const { getCaseRepositoryPostgres } = await import("../repository/index.js");
+    if (process.env.NODE_ENV === "development" && !hasConnectionString) {
+      const { getCaseRepositoryInMemory } = await import("../repository/index.js");
+      _caseRepo = getCaseRepositoryInMemory();
+      console.log("[legal-case][getCaseById] 🧪 Using in-memory case repository for development");
+    } else {
+      _caseRepo = getCaseRepositoryPostgres();
+      console.log("[legal-case][getCaseById] 🐘 Using POSTGRESQL case repository");
+    }
+  }
+  return _caseRepo;
+}
+
+// GetCaseByIdInputSchema dan lainnya tetap sama
 
 export const GetCaseByIdInputSchema = z.object({
   caseId: z.string().min(1).startsWith("case-"),
@@ -175,6 +200,8 @@ export const getCaseByIdCommand: CapabilityCommand<GetCaseByIdInput, Promise<Get
     // End of boundary validation
 
     console.log("[getCaseByIdCommand] Looking for case:", caseId, "with context:", { tenantId, workspaceId });
+    // Gunakan repository instance yang sama dengan case.commands.ts untuk menghindari instance mismatch
+    const caseRepository = await getCaseRepositoryLazy();
     // CORE-001: Fetch cases via work-centric query - listByWorkspace is deprecated (workspace is execution boundary only)
     // In production, we would fetch workIds from session and use listByWorkIds(workIds)
     const allCases = await caseRepository.list();
@@ -197,6 +224,7 @@ export const getCaseByIdCommand: CapabilityCommand<GetCaseByIdInput, Promise<Get
           type: "lawyershub.case",
           id: caseId,
           workId: c.workId,
+          title: c.title, // Tambahkan field title untuk kompatibilitas test
           displayTitle: c.title,
           displaySubtitle: c.description ?? "Legal Matter",
           rawStatus: c.status,

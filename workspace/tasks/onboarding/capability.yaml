@@ -1,0 +1,14 @@
+manifest_version: 1
+id: task-onboarding
+name: Tenant Onboarding Task Package
+version: 0.1.0
+status: DRAFT
+owner: eos-master-agent
+purpose: Portable execution context for tenant onboarding workflow
+provides:
+  - task_context
+  - acceptance_criteria
+  - evidence_requirements
+depends_on:
+  - contracts-core
+  - governance-evidence

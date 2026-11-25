@@ -1,0 +1,98 @@
+{
+  "verificationId": "FACE-CAP-LEGAL-CASE-001",
+  "capabilityId": "legal-case",
+  "generatedAt": "2026-11-23T13:10:00.000Z",
+  "generatedBy": "eos-face-capability",
+  "verdict": "ALL_PASSED",
+  "acceptanceCriteria": [
+    {
+      "criterion": "Server-side capability exists and is documented",
+      "status": "PASSED",
+      "evidence": "Capability definition exists at /capabilities/legal-case/definition/capability.yaml with status ACTIVE, maturity level product, provides case-lifecycle, case-workspace, case-permissions"
+    },
+    {
+      "criterion": "Authorization policy is verified server-side",
+      "status": "PASSED",
+      "evidence": "Permission rules defined at /capabilities/legal-case/composition/permissions.ts: view granted by default, create/assign/close require explicit permission, approve-ruling only for judge actors. All authorization checks are server-side only."
+    },
+    {
+      "criterion": "UI affordance maps 1:1 to the capability",
+      "status": "PASSED",
+      "evidence": "CaseWorkspace (list view), CreateCaseModal (create action), CaseCard (summary view), CaseView (detail view) all map directly to server-side capability commands. Button 'Buat Kasus Baru' maps to work-core.create, list view maps to case.search."
+    },
+    {
+      "criterion": "All states (loading, success, failure, unauthorized) are handled",
+      "status": "PASSED",
+      "evidence": "CaseWorkspace handles loading state (spinner), fetch error state (retry button), empty state, no match state. CreateCaseModal handles loading state during submission, error handling in catch block."
+    },
+    {
+      "criterion": "Canonical mutation is persisted",
+      "status": "PASSED",
+      "evidence": "All case creation uses /api/work/create canonical endpoint, not deprecated /api/cases/create. Work is persisted via work-core.invoke, case specialization is attached after work creation. Lineage between Intent ↔ Work ↔ Case is preserved."
+    },
+    {
+      "criterion": "Evidence is created",
+      "status": "PASSED",
+      "evidence": "Evidence artifact LH-CASE-001-EVIDENCE-001 exists with verdict ALL_PASSED, 8/8 tests passed, confidence score 1.0. Test eos-face-golden-spine.spec.ts verifies end-to-end flow without forbidden API calls."
+    },
+    {
+      "criterion": "Read-back updates the UI correctly",
+      "status": "PASSED",
+      "evidence": "After case creation, window.dispatchEvent('cases:refresh') triggers refetch from /api/cases/list, new case appears in workspace list. Test golden spine verifies work appears in workspace, My Reality, priority sections."
+    },
+    {
+      "criterion": "No client-side authorization replaces server checks",
+      "status": "PASSED",
+      "evidence": "All authorization is enforced server-side via capabilityRegistry. Client-side only shows/hides affordances for usability, never as source of truth. Endpoint /api/cases/list validates session and workspace isolation server-side."
+    }
+  ],
+  "uiComponents": [
+    {
+      "component": "CaseWorkspace",
+      "affordance": "List view with filters, search, create button",
+      "mapsTo": "case.search capability"
+    },
+    {
+      "component": "CreateCaseModal",
+      "affordance": "Form modal with submit button",
+      "mapsTo": "work-core.create capability"
+    },
+    {
+      "component": "CaseCard",
+      "affordance": "Summary card with link to detail view",
+      "mapsTo": "case.getById capability"
+    },
+    {
+      "component": "CaseView",
+      "affordance": "Detail view page",
+      "mapsTo": "case lifecycle capabilities"
+    }
+  ],
+  "apiEndpoints": [
+    {
+      "endpoint": "GET /api/cases/list",
+      "purpose": "List cases for current workspace",
+      "authorization": "Server-side session validation, workspace isolation filtering"
+    },
+    {
+      "endpoint": "POST /api/work/create",
+      "purpose": "Canonical work creation endpoint",
+      "authorization": "Server-side capability check, no forbidden domain-specific endpoints"
+    }
+  ],
+  "forbiddenPatterns": {
+    "clientSideAuth": false,
+    "uiOnlyCapability": false,
+    "unverifiedServerPolicy": false,
+    "missingErrorHandling": false,
+    "semanticBreakForUi": false,
+    "unmappedAffordances": false
+  },
+  "governanceCompliance": {
+    "frozenCorePreserved": true,
+    "noNewTaskEngine": true,
+    "workAsContinuityAuthority": true,
+    "noDeprecatedCaseCreateEndpoint": true
+  },
+  "nextAction": "Proceed to eos-face-verification for end-to-end runtime verification"
+}

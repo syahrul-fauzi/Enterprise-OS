@@ -1,0 +1,23 @@
+Capability yang tidak terdaftar di registry kanonik:
+1. budget-engine
+2. commerce-product
+3. full-platform-integration
+4. genesis
+5. investment-compliance
+6. iot-container-tracking
+7. knowledge-graph
+8. legal-community
+9. legal-document
+10. persistent-companion
+11. product-delivery
+12. products
+13. reasoning
+14. requirements-registry
+15. retail-inventory
+16. service-directory
+17. services-id
+18. shared
+19. smace
+20. work-inspection
+
+Total: 20 capability tidak terdaftar di registry kanonik

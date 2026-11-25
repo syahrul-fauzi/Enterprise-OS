@@ -14,7 +14,6 @@ import {
   type EvidenceBoundary,
   type PresentationBoundary
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
 import type { SessionAggregate } from "@repo/contracts-core";
 
 // Lazy load repository untuk menghindari module cycle dan mematuhi 6-boundary compliance

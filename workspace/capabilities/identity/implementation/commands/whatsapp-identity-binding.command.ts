@@ -1,7 +1,7 @@
 // @ts-nocheck
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import { validateBoundaryAccess } from "@repo/contracts-core";
 import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import { WORKSPACE_SESSION_COOKIE, encodeWorkspaceSession, type WorkspaceSession } from "@repo/core-kernel";

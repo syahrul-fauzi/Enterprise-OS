@@ -1,14 +1,33 @@
 // @ts-nocheck
 import assert from "node:assert/strict";
 import { offerCatalogCommands, OfferRepository, OFFER_TEMPLATES } from "../implementation/commands/offer-catalog.commands.ts";
+import { SessionRepositoryInMemory } from "../../identity/implementation/repositories/session.inmemory.js";
+import { SessionId } from "@repo/contracts-core";
 
 async function runOfferCatalogTest() {
   console.log("[COMMSME L3 TEST] Starting offer catalog test...");
   
+  const session = await SessionRepositoryInMemory.create({
+    id: SessionId("session-test-l3-001"),
+    tenantId: "tenant-test-001",
+    workspaceId: "workspace-test-001",
+    actorId: "actor-test-001",
+    actorLabel: "Test User",
+    userId: "user-test-001",
+    productId: "commsme.default",
+    isAgent: false,
+    issuedAt: new Date(),
+    expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
+    revokedAt: null,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  });
+
   const context = {
-    tenant_id: "tenant-test-001",
-    workspace_id: "workspace-test-001",
-    actor_id: "actor-test-001"
+    tenant_id: session.tenantId,
+    workspace_id: session.workspaceId,
+    actor_id: session.actorId,
+    session_id: session.id
   };
 
   console.log("[COMMSME L3 TEST] Step 1: Verify all 4 offer templates exist...");

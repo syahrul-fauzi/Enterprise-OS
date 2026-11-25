@@ -14,7 +14,7 @@ import {
   type EvidenceBoundary, 
   type PresentationBoundary 
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import {
   TenantId,
   type CreateTenantInput,

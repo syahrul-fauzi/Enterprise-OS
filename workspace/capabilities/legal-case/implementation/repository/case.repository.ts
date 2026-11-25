@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { recordRuntimeInvocation } from "@repo/core-runtime";
+import { getNow } from "@repo/core-kernel/time/time.provider";
 import { CaseId, type CaseRepository, type CaseAggregate, type CaseId as CaseIdType, CaseStatus, CasePriority } from "../../contracts/index.js";
 // Import canonical Work repository dari work-core (CORE-001: satu-satunya sumber truth boundary metadata)
 import { getWorkRepositoryPostgres } from "@capabilities/work-core/repository/work-postgres.repository";

@@ -1,0 +1,1629 @@
+[
+  {
+    "id": "business-os",
+    "rankScore": 0.955,
+    "priority": "HIGH PRIORITY",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Connector ecosystem reach"
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "Fully defined + implemented; Reuse count 5 (excellent); Executor package exists; FACE exposure exists"
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "5 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.7999999999999999,
+        "status": "FACE exposure potential confirmed; Connector ecosystem reach; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.9999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ],
+    "reuseCount": 5,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ]
+  },
+  {
+    "id": "connector-ecosystem",
+    "rankScore": 0.955,
+    "priority": "HIGH PRIORITY",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Connector ecosystem reach"
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "Fully defined + implemented; Reuse count 6 (excellent); Executor package exists; FACE exposure exists"
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "All 6 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.7999999999999999,
+        "status": "FACE exposure potential confirmed; Connector ecosystem reach; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.9999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ],
+    "reuseCount": 6,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ]
+  },
+  {
+    "id": "genesis",
+    "rankScore": 0.945,
+    "priority": "HIGH PRIORITY",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Agent-assisted"
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "Fully defined + implemented; Reuse count 6 (excellent); Executor package exists; FACE exposure exists"
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "All 6 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.7000000000000001,
+        "status": "FACE exposure potential confirmed; Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.9999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ],
+    "reuseCount": 6,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ]
+  },
+  {
+    "id": "communication",
+    "rankScore": 0.86,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 1,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Agent-assisted; Connector ecosystem reach"
+      },
+      "executionReadiness": {
+        "score": 0.7999999999999999,
+        "status": "Fully defined + implemented; Reuse count 4 (good); FACE exposure exists"
+      },
+      "reuseLeverage": {
+        "score": 0.75,
+        "status": "4 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.9999999999999999,
+        "status": "FACE exposure potential confirmed; Connector ecosystem reach; Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.5,
+        "status": "High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive",
+      "Agent-assisted",
+      "External-system-dependent"
+    ],
+    "reuseCount": 4,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ]
+  },
+  {
+    "id": "reasoning",
+    "rankScore": 0.775,
+    "priority": "CONDITIONAL",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Agent-assisted"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 4 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.7,
+        "status": "4 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.30000000000000004,
+        "status": "Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.8999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Human-approval-intensive",
+      "Agent-assisted"
+    ],
+    "reuseCount": 4,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "security-hardening",
+    "rankScore": 0.77,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7999999999999999,
+        "status": "Fully defined + implemented; Reuse count 4 (good); FACE exposure exists"
+      },
+      "reuseLeverage": {
+        "score": 0.75,
+        "status": "4 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.5,
+        "status": "FACE exposure potential confirmed; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 4,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ]
+  },
+  {
+    "id": "budget-engine",
+    "rankScore": 0.74,
+    "priority": "CONDITIONAL",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 4 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.7,
+        "status": "4 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.9999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 4,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "work-core",
+    "rankScore": 0.74,
+    "priority": "CONDITIONAL",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 4 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.7,
+        "status": "4 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.9999999999999999,
+        "status": "Authorization & tenant boundaries exist; High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": false
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 4,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "agent-orchestration",
+    "rankScore": 0.685,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Agent-assisted"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.30000000000000004,
+        "status": "Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "atomic-composition",
+    "rankScore": 0.685,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.9,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive; Agent-assisted"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.30000000000000004,
+        "status": "Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "evidence-registry",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "knowledge-graph",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "legal-document",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "observability",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "requirement-management",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "service-directory",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "workflow-engine",
+    "rankScore": 0.64,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "consultation",
+    "rankScore": 0.63,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.5,
+        "status": "High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "governance-evidence",
+    "rankScore": 0.63,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.5,
+        "status": "High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "governance-read-model",
+    "rankScore": 0.63,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.5,
+        "status": "High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "services-id",
+    "rankScore": 0.63,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.5,
+        "status": "High reuse reduces implementation risk; No new primitive required; Human approval dependency present",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "api-platform",
+    "rankScore": 0.605,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.6,
+        "status": "Definition + Implementation exists; Evidence-intensive; Connector ecosystem reach"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.8999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0.4,
+        "status": "Connector ecosystem reach; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "work-inspection",
+    "rankScore": 0.595,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.6,
+        "status": "Definition + Implementation exists; Evidence-intensive; Agent-assisted"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.8999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0.30000000000000004,
+        "status": "Agent adoption potential; Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Evidence-intensive",
+      "Agent-assisted"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "legal-case",
+    "rankScore": 0.59,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.6000000000000001,
+        "status": "Fully defined + implemented; Reuse count 2 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "2 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.30000000000000004,
+        "status": "No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 2,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "requirements-traceability-matrix",
+    "rankScore": 0.57,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.8,
+        "status": "Definition + Implementation exists; Domain Capability archetype; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.6000000000000001,
+        "status": "Fully defined + implemented; Reuse count 2 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0.3,
+        "status": "2 foundation categories reused"
+      },
+      "evidenceReadiness": {
+        "score": 0.9999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation; Domain capability has evidence contract"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.30000000000000004,
+        "status": "No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 2,
+    "reuseFound": [
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "trust-framework",
+    "rankScore": 0.55,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.5,
+        "status": "Definition + Implementation exists; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.7,
+        "status": "Fully defined + implemented; Reuse count 3 (good)"
+      },
+      "reuseLeverage": {
+        "score": 0.4,
+        "status": "3 foundation categories reused; Systemic reuse of core engines"
+      },
+      "evidenceReadiness": {
+        "score": 0.8999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0.1,
+        "status": "Capability definition exists for documentation"
+      },
+      "riskCost": {
+        "score": 0.6,
+        "status": "High reuse reduces implementation risk; No new primitive required; No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 3,
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "commerce-product",
+    "rankScore": 0.313,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.35,
+        "status": "Implementation exists only; Evidence-intensive"
+      },
+      "executionReadiness": {
+        "score": 0.4,
+        "status": "Partially implemented; Reuse count 1 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.8999999999999999,
+        "status": "Evidence-intensive archetype; Evidence Registry integration exists; Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive"
+    ],
+    "reuseCount": 1,
+    "reuseFound": [
+      "Evidence Registry"
+    ]
+  },
+  {
+    "id": "identity",
+    "rankScore": 0.158,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.4,
+        "status": "Partially implemented; Reuse count 1 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 1,
+    "reuseFound": [
+      "Work Core & Work continuity"
+    ]
+  },
+  {
+    "id": "iot-container-tracking",
+    "rankScore": 0.158,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.4,
+        "status": "Partially implemented; Reuse count 1 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 1,
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ]
+  },
+  {
+    "id": "legal-community",
+    "rankScore": 0.158,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.4,
+        "status": "Partially implemented; Reuse count 1 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 1,
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ]
+  },
+  {
+    "id": "product-delivery",
+    "rankScore": 0.158,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.4,
+        "status": "Partially implemented; Reuse count 1 (partial)"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 1,
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ]
+  },
+  {
+    "id": "full-platform-integration",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "investment-compliance",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "persistent-companion",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Unclassified"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "retail-inventory",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Execution-intensive"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "shared",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Unclassified"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "smace",
+    "rankScore": 0.118,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0.15,
+        "status": "Implementation exists only"
+      },
+      "executionReadiness": {
+        "score": 0.2,
+        "status": "Partially implemented"
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0.2,
+        "status": "Implementation exists for test generation"
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Unclassified"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "products",
+    "rankScore": 0.01,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0,
+        "status": ""
+      },
+      "executionReadiness": {
+        "score": 0,
+        "status": ""
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0,
+        "status": ""
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Unclassified"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  },
+  {
+    "id": "requirements-registry",
+    "rankScore": 0.01,
+    "priority": "BLOCKED",
+    "dimensions": {
+      "businessValue": {
+        "score": 0,
+        "status": ""
+      },
+      "executionReadiness": {
+        "score": 0,
+        "status": ""
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": ""
+      },
+      "evidenceReadiness": {
+        "score": 0,
+        "status": ""
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": ""
+      },
+      "riskCost": {
+        "score": 0.1,
+        "status": "No mandatory human approval dependency",
+        "isHighRisk": true
+      }
+    },
+    "archetypes": [
+      "Unclassified"
+    ],
+    "reuseCount": 0,
+    "reuseFound": []
+  }
+]

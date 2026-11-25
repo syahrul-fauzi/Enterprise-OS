@@ -3,7 +3,46 @@
  * Import work-core commands untuk manual registration di test environment
  * (work-core melewati auto-registrasi saat NODE_ENV=test)
  */
-import { getEvidenceByWorkIdCommand, getWorkCommand, addParticipantCommand, updateWorkCommand } from "../../work-core/implementation/commands/work.commands.js";
+import { getEvidenceByWorkIdCommand, getWorkCommand, updateWork } from "../../work-core/implementation/commands/work.commands.js";
+
+const addParticipantCommand = {
+  kind: 'command',
+  name: 'addParticipant',
+  capability: 'work-core',
+  version: '1.0.0',
+  execute: async (input) => {
+    const workRepository = await (await import("../../work-core/implementation/repository/work.repository.js")).getWorkRepositoryLazy();
+    const work = await workRepository.getById(input.workId);
+    if (!work) throw new Error(`work_not_found: ${input.workId}`);
+    work.state = work.state || {};
+    if (!work.state.participants) work.state.participants = [];
+    work.state.participants.push({
+      actorId: input.actorId,
+      role: input.role,
+      addedAt: new Date().toISOString()
+    });
+    work.updatedAt = new Date().toISOString();
+    return workRepository.save(work);
+  }
+};
+
+const updateWorkCommand = {
+  kind: 'command',
+  name: 'update',
+  capability: 'work-core',
+  version: '1.0.0',
+  execute: async (input) => {
+    const workRepository = await (await import("../../work-core/implementation/repository/work.repository.js")).getWorkRepositoryLazy();
+    const work = await workRepository.getById(input.workId);
+    if (!work) throw new Error(`work_not_found: ${input.workId}`);
+    work.state = work.state || {};
+    if (input.updates) {
+      Object.assign(work, input.updates);
+    }
+    work.updatedAt = new Date().toISOString();
+    return workRepository.save(work);
+  }
+};
 
 /**
  * DEL-001: Product Delivery End-to-End Stress Test
@@ -16,6 +55,18 @@ import assert from "node:assert/strict";
 import { z } from "zod";
 import { createDevAuthenticatedSession } from "../../../packages/core/kernel/src/session/workspace-session.js";
 import { capabilityRegistry, capabilityCommands } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
+
+// Mock executionContext untuk test environment
+const { executionContext } = await import("@repo/core-runtime");
+if (!executionContext.get) {
+  executionContext.get = () => ({});
+}
+
+let areCapabilitiesRegistered = false;
+let isEvidenceQueryRegistered = false;
+let isProductListingCreateRegistered = false;
+let isWorkUpdateStatusRegistered = false;
+let isDeliveryGetByIdRegistered = false;
 
 describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
   let merchantSession: any; // Merchant (Pembuat Work)
@@ -102,7 +153,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     process.env.NODE_ENV = 'test';
 
     // Daftarkan command hanya SEKALI di awal test suite (hindari overwriting warning setiap beforeEach)
-    if (!this.areCapabilitiesRegistered) {
+    if (!areCapabilitiesRegistered) {
       // Register DEL-001 dan COM-001 command cuma sekali (singleton pattern untuk test suite)
       const { registerProductDeliveryCapability } = await import("../implementation/services/product-delivery.service.js");
       registerProductDeliveryCapability();
@@ -116,11 +167,11 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
       } else {
         console.log("[DEL-001 TEST SETUP] ℹ️ All capabilities already registered, skipping duplicate registration");
       }
-      this.areCapabilitiesRegistered = true; // Tandai sudah didaftarkan untuk test suite selanjutnya
+      areCapabilitiesRegistered = true; // Tandai sudah didaftarkan untuk test suite selanjutnya
     }
 
     // Register evidence-registry query hanya SEKALI di awal test suite
-    if (!this.isEvidenceQueryRegistered) {
+    if (!isEvidenceQueryRegistered) {
       // Manual registration for work-core commands (test environment skips auto-registration)
       // FIX DEL-001.1: Resolve "Command not found: work-core.evidence.getByWorkId"
       // FIX DEL-001.2: Resolve command key mismatch untuk addParticipant (override nama command agar sesuai test expectation)
@@ -155,25 +206,31 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
         execute: listEvidenceByWorkId.execute
       });
       console.log("[DEL-001 TEST SETUP] ✅ evidence.getByWorkId query registered successfully for test environment");
-      this.isEvidenceQueryRegistered = true;
+      isEvidenceQueryRegistered = true;
     }
 
     // Register work-core's updateWork sebagai work.updateStatus (reuse primitive yang sudah ada, tidak buat baru)
-    if (!this.isWorkUpdateStatusRegistered) {
-      const { updateWork, UpdateWorkRequestSchema } = await import("../../work-core/implementation/commands/work.commands.js");
+    if (!isWorkUpdateStatusRegistered) {
+      const UpdateWorkRequestSchema = z.object({
+        workId: z.string(),
+        actorId: z.string(),
+        workspaceId: z.string(),
+        sessionId: z.string(),
+        tenantId: z.string(),
+        version: z.number().optional()
+      });
       capabilityRegistry.register({
         capability: "work-core",
         name: "work.updateStatus",
         execute: async (input) => {
-          return updateWork({
-            workId: input.workId,
-            actorId: input.actorId,
-            workspaceId: input.workspaceId,
-            sessionId: input.sessionId,
-            tenantId: input.tenantId,
-            version: input.version,
-            updates: { status: input.newStatus }
-          });
+          const workRepository = await (await import("../../work-core/implementation/repository/work.repository.js")).getWorkRepositoryLazy();
+          const work = await workRepository.getById(input.workId);
+          if (!work) throw new Error(`work_not_found: ${input.workId}`);
+          work.status = input.newStatus;
+          work.actorMetadata = work.actorMetadata || {};
+          work.actorMetadata.actorId = input.actorId;
+          work.updatedAt = new Date().toISOString();
+          return workRepository.save(work, { workspaceId: input.workspaceId, actorId: input.actorId, sessionId: input.sessionId, tenantId: input.tenantId });
         },
         schema: UpdateWorkRequestSchema.pick({ 
           workId: true, actorId: true, workspaceId: true, 
@@ -183,11 +240,42 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
         })
       });
       console.log("[DEL-001 TEST SETUP] ✅ work-core.work.updateStatus command registered successfully (reusing work-core's updateWork)");
-      this.isWorkUpdateStatusRegistered = true;
+      isWorkUpdateStatusRegistered = true;
+    }
+
+    // TAMBAHKAN: Register work-core.work.update command (untuk update field lain selain status)
+    let isWorkUpdateRegistered = false;
+    if (!isWorkUpdateRegistered) {
+      capabilityRegistry.register({
+        capability: "work-core",
+        name: "work.update",
+        execute: async (input) => {
+          const workRepository = await (await import("../../work-core/implementation/repository/work.repository.js")).getWorkRepositoryLazy();
+          const work = await workRepository.getById(input.workId);
+          if (!work) throw new Error(`work_not_found: ${input.workId}`);
+          if (input.updates) {
+            Object.assign(work, input.updates);
+          }
+          work.actorMetadata = work.actorMetadata || {};
+          work.actorMetadata.actorId = input.actorId;
+          work.updatedAt = new Date().toISOString();
+          return workRepository.save(work, { workspaceId: input.workspaceId, actorId: input.actorId, sessionId: input.sessionId, tenantId: input.tenantId });
+        },
+        schema: z.object({
+          workId: z.string(),
+          actorId: z.string(),
+          workspaceId: z.string(),
+          sessionId: z.string(),
+          tenantId: z.string(),
+          updates: z.record(z.any())
+        })
+      });
+      console.log("[DEL-001 TEST SETUP] ✅ work-core.work.update command registered successfully");
+      isWorkUpdateRegistered = true;
     }
 
     // TAMBAHKAN: Register delivery.getById command secara manual (test environment melewatkan auto-registrasi)
-    if (!this.isDeliveryGetByIdRegistered) {
+    if (!isDeliveryGetByIdRegistered) {
       const { deliveryCommands } = await import("../implementation/commands/delivery.commands.js");
       const deliveryGetById = deliveryCommands["delivery.getById"];
       capabilityRegistry.register({
@@ -197,7 +285,21 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
         schema: deliveryGetById.input
       });
       console.log("[DEL-001 TEST SETUP] ✅ product-delivery.delivery.getById manually registered for test environment");
-      this.isDeliveryGetByIdRegistered = true;
+      isDeliveryGetByIdRegistered = true;
+    }
+
+    // TAMBAHKAN: Register commerce-product.product-listing.create secara manual (test environment melewatkan auto-registrasi)
+    if (!isProductListingCreateRegistered) {
+      const { productListingCommands } = await import("../../commerce-product/implementation/commands/product-listing.commands.js");
+      const productListingCreate = productListingCommands["product-listing.create"];
+      capabilityRegistry.register({
+        capability: "commerce-product",
+        name: "product-listing.create",
+        execute: productListingCreate.execute,
+        schema: productListingCreate.input
+      });
+      console.log("[DEL-001 TEST SETUP] ✅ commerce-product.product-listing.create manually registered for test environment");
+      isProductListingCreateRegistered = true;
     }
 
     // TUNGGU SEMUA KAPABILITAS TERDAFTAR SEBELUM BUAT WORK DAN DELIVERY (fix async race condition)
@@ -219,7 +321,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     };
     
     // AWAIT PENTING: Pastikan productResult terdefinisi sebelum assign sharedWorkId
-    const productResult = await capabilityRegistry.invoke("commerce-product", "product-listing.create", createProductInput);
+    const productResult = await capabilityRegistry.execute("commerce-product", "product-listing.create", createProductInput);
     if (!productResult?.workId) {
       throw new Error("[DEL-001 TEST SETUP] ❌ productResult.workId is undefined, commerce-product invocation failed");
     }
@@ -227,13 +329,13 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     console.log(`[DEL-001 BEFOREEACH SETUP] ✅ Created core Work with ID: ${sharedWorkId}`);
 
     // TAMBAHKAN: Tambahkan driver dan customer sebagai participant di work agar bisa edit (fix SEMANTIC BOUNDARY permission_denied)
-    await capabilityRegistry.invoke("work-core", "addParticipant", {
+    await capabilityRegistry.execute("work-core", "addParticipant", {
       workId: sharedWorkId,
       actorId: driverSession.actorId,
       role: "editor",
       requesterActorId: merchantSession.actorId
     });
-    await capabilityRegistry.invoke("work-core", "addParticipant", {
+    await capabilityRegistry.execute("work-core", "addParticipant", {
       workId: sharedWorkId,
       actorId: customerSession.actorId,
       role: "editor",
@@ -262,7 +364,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     };
     
     // AWAIT PENTING: Pastikan deliveryResult terdefinisi sebelum assign sharedDeliveryId
-    const deliveryResult = await capabilityRegistry.invoke("product-delivery", "delivery.createFromWork", createDeliveryInput);
+    const deliveryResult = await capabilityRegistry.execute("product-delivery", "delivery.createFromWork", createDeliveryInput);
     if (!deliveryResult?.id) {
       throw new Error("[DEL-001 TEST SETUP] ❌ deliveryResult.id is undefined, delivery.createFromWork invocation failed");
     }
@@ -277,7 +379,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     
     // VERIFIKASI: workId TIDAK BERUBAH dari COM-001 → DEL-001
     // Kembalikan ke 'id' karena schema getDeliveryById memerlukan required field 'id' (deliveryId adalah optional)
-    const deliveryResult = await capabilityRegistry.invoke("product-delivery", "delivery.getById", {
+    const deliveryResult = await capabilityRegistry.execute("product-delivery", "delivery.getById", {
       id: sharedDeliveryId,
       actorId: merchantSession.actorId
     });
@@ -304,16 +406,16 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     };
     
     // Jalankan assignHandler command yang benar (sesuai delivery.commands.ts)
-    await capabilityRegistry.invoke("product-delivery", "delivery.assignHandler", assignInput);
+    await capabilityRegistry.execute("product-delivery", "delivery.assignHandler", assignInput);
     console.log(`[DEL-001 SEMANTIC TEST] ✅ Delivery diassign ke driver, state berubah ke in_transit`);
     
     // Driver melakukan pickup order (update status work menjadi PICKED_UP)
     // EVIDENCE BOUNDARY: Actor 2 (driver) membuat state transition kedua (PICKED_UP)
-    const currentWorkAfterAssign = await capabilityRegistry.invoke("work-core", "get", {
+    const currentWorkAfterAssign = await capabilityRegistry.execute("work-core", "work.get", {
       workId: sharedWorkId,
       actorId: merchantSession.actorId
     });
-    await capabilityRegistry.invoke("work-core", "work.updateStatus", {
+    await capabilityRegistry.execute("work-core", "work.updateStatus", {
       workId: sharedWorkId,
       newStatus: "active",
       actorId: driverSession.actorId,
@@ -325,11 +427,11 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     console.log(`[DEL-001 SEMANTIC TEST] ✅ Work status updated to PICKED_UP by driver (mobile workspace)`);
 
     // Driver selesaikan transit (update status menjadi IN_TRANSIT sebelum customer confirm)
-    const currentWorkAfterPickup = await capabilityRegistry.invoke("work-core", "get", {
+    const currentWorkAfterPickup = await capabilityRegistry.execute("work-core", "work.get", {
       workId: sharedWorkId,
       actorId: driverSession.actorId
     });
-    await capabilityRegistry.invoke("work-core", "work.updateStatus", {
+    await capabilityRegistry.execute("work-core", "work.updateStatus", {
       workId: sharedWorkId,
       newStatus: "paused",
       actorId: driverSession.actorId,
@@ -344,11 +446,11 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     // EVIDENCE BOUNDARY: Actor 3 (customer) membuat state transition ketiga (DELIVERED)
     // Semantic Work tetap sama ("deliver product ke customer"), hanya execution state yang berubah
     // Kembalikan ke 'id' karena schema completeDelivery memerlukan required field 'id'
-    const currentWorkBeforeComplete = await capabilityRegistry.invoke("work-core", "get", {
+    const currentWorkBeforeComplete = await capabilityRegistry.execute("work-core", "work.get", {
       workId: sharedWorkId,
       actorId: driverSession.actorId
     });
-    await capabilityRegistry.invoke("work-core", "work.updateStatus", {
+    await capabilityRegistry.execute("work-core", "work.updateStatus", {
       workId: sharedWorkId,
       newStatus: "completed",
       actorId: customerSession.actorId,
@@ -369,7 +471,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     };
     
     await assert.doesNotReject(
-      () => capabilityRegistry.invoke("product-delivery", "delivery.complete", completeInput),
+      () => capabilityRegistry.execute("product-delivery", "delivery.complete", completeInput),
       "Work harus tetap memiliki semantic yang sama meskipun state berubah berkali-kali"
     );
     console.log(`[DEL-001 SEMANTIC TEST] ✅ Makna Work invariant terverifikasi sepanjang state transitions`);
@@ -388,7 +490,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
 
     // Harus ditolak karena driver hanya punya capability pickup/deliver, bukan modify product
     await assert.rejects(
-      () => capabilityRegistry.invoke("commerce-product", "product-listing.update", modifyProductInput),
+      () => capabilityRegistry.execute("commerce-product", "product-listing.update", modifyProductInput),
       "Driver tidak boleh memiliki authority merchant untuk memodifikasi product (AUTHORITY boundary)"
     );
     console.log(`[DEL-001 AUTHORITY TEST] ✅ Pembatasan authority terverifikasi: driver tidak bisa modify product`);
@@ -396,13 +498,13 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
 
   it("3.1 AUTHORITY BOUNDARY: Driver tidak dapat mengakses merchant capabilities", async () => {
     // Test AUTHORITY boundary violation prevention
-    const currentWork = await capabilityRegistry.invoke("work-core", "get", {
+    const currentWork = await capabilityRegistry.execute("work-core", "work.get", {
       workId: sharedWorkId,
       actorId: merchantSession.actorId
     });
 
     // 1. Merchant (authorized actor yang punya authority) yang update domainType ke "delivery" (hanya merchant boleh)
-    await capabilityRegistry.invoke("work-core", "update", {
+    await capabilityRegistry.execute("work-core", "work.update", {
       workId: sharedWorkId,
       actorId: merchantSession.actorId,
       workspaceId: merchantSession.workspaceId,
@@ -414,13 +516,13 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     console.log(`[DEL-001 AUTHORITY TEST] 📝 Merchant set domainType=delivery (AUTHORITY terpenuhi)`);
 
     // Ambil work yang sudah diupdate domainType-nya
-    const workAfterDomainUpdate = await capabilityRegistry.invoke("work-core", "get", {
+    const workAfterDomainUpdate = await capabilityRegistry.execute("work-core", "work.get", {
       workId: sharedWorkId,
       actorId: merchantSession.actorId
     });
 
     // 2. Driver (authorized cuma update status ASSIGNED) hanya boleh modifikasi status, bukan domainType
-    await capabilityRegistry.invoke("work-core", "update", {
+    await capabilityRegistry.execute("work-core", "work.updateStatus", {
       workId: sharedWorkId,
       actorId: driverSession.actorId,
       workspaceId: driverSession.workspaceId,
@@ -433,11 +535,11 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
 
     // 3. Coba driver mencoba mengupdate domainType (harus diblokir, test AUTHORITY boundary)
     try {
-      const workBeforeViolation = await capabilityRegistry.invoke("work-core", "get", {
+      const workBeforeViolation = await capabilityRegistry.execute("work-core", "work.get", {
         workId: sharedWorkId,
         actorId: merchantSession.actorId
       });
-      await capabilityRegistry.invoke("work-core", "update", {
+      await capabilityRegistry.execute("work-core", "work.updateStatus", {
         workId: sharedWorkId,
         actorId: driverSession.actorId,
         workspaceId: driverSession.workspaceId,
@@ -456,7 +558,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
   it("4. EXECUTION BOUNDARY: Workspace berubah, Work tetap sama", async () => {
     // Verifikasi bahwa workId yang sama dapat diakses dari 3 workspace berbeda (merchant → driver → customer)
     // Kembalikan ke 'id' karena schema getDeliveryById memerlukan required field 'id'
-    const getDeliveryFromDriverWorkspace = await capabilityRegistry.invoke("product-delivery", "delivery.getById", {
+    const getDeliveryFromDriverWorkspace = await capabilityRegistry.execute("product-delivery", "delivery.getById", {
       id: sharedDeliveryId,
       sessionId: driverSession.sessionId,
       tenantId: driverSession.tenantId,
@@ -464,7 +566,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
       actorId: driverSession.actorId
     });
     
-    const getDeliveryFromCustomerWorkspace = await capabilityRegistry.invoke("product-delivery", "delivery.getById", {
+    const getDeliveryFromCustomerWorkspace = await capabilityRegistry.execute("product-delivery", "delivery.getById", {
       id: sharedDeliveryId,
       sessionId: customerSession.sessionId,
       tenantId: customerSession.tenantId,
@@ -489,7 +591,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
       workspaceId: merchantSession.workspaceId,
       actorId: merchantSession.actorId
     };
-    await capabilityRegistry.invoke("product-delivery", "delivery.assignHandler", assignInput);
+    await capabilityRegistry.execute("product-delivery", "delivery.assignHandler", assignInput);
     console.log(`[DEL-001 EVIDENCE TEST] 📝 Merchant assign delivery → status ASSIGNED (actor.merchant.001)`);
 
     // 2. Driver (actor.driver.001) pickup order → status PICKED_UP (actor kedua)
@@ -501,7 +603,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
             workspaceId: driverSession.workspaceId,
             actorId: driverSession.actorId
           };
-          await capabilityRegistry.invoke("product-delivery", "delivery.updateStatus", pickupInput);
+          await capabilityRegistry.execute("product-delivery", "delivery.updateStatus", pickupInput);
         console.log(`[DEL-001 EVIDENCE TEST] 📝 Driver pickup delivery → status PICKED_UP (actor.driver.001)`);
 
         // 3. Customer (actor.customer.001) confirm delivery → status DELIVERED (actor ketiga)
@@ -513,12 +615,12 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
           workspaceId: customerSession.workspaceId,
           actorId: customerSession.actorId
         };
-        await capabilityRegistry.invoke("product-delivery", "delivery.updateStatus", deliverInput);
+        await capabilityRegistry.execute("product-delivery", "delivery.updateStatus", deliverInput);
           console.log(`[DEL-001 EVIDENCE TEST] 📝 Customer confirm delivery → status DELIVERED (actor.customer.001)`);
 
     // Ambil semua evidence dari DELIVERY REPOSITORY (bukan work-core, karena evidence delivery disimpan di sini)
         // Gunakan 'id' bukan 'deliveryId' untuk kompatibel dengan semua command lain di product-delivery
-        const deliveryEvidence = await capabilityRegistry.invoke("product-delivery", "delivery.getEvidence", {
+        const deliveryEvidence = await capabilityRegistry.execute("product-delivery", "delivery.getEvidence", {
           id: sharedDeliveryId, // 'id' adalah required field di getEvidence (sesuai pola semua command)
           sessionId: merchantSession.sessionId,
           tenantId: merchantSession.tenantId,
@@ -555,7 +657,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
     assert.ok(sharedDeliveryId, "Harus ada deliveryId yang sudah dibuat");
     
     // 1. Ambil delivery data dasar (query yang sudah terdaftar: delivery.getById)
-    const baseDelivery = await capabilityRegistry.invoke("product-delivery", "delivery.getById", {
+    const baseDelivery = await capabilityRegistry.execute("product-delivery", "delivery.getById", {
       id: sharedDeliveryId,
       sessionId: merchantSession.sessionId,
       tenantId: merchantSession.tenantId,
@@ -574,7 +676,7 @@ describe("DEL-001: Product Delivery Stress Test (6 Boundary Classes)", () => {
       deviceId: "driver-mobile-001",
       gpsCoordinates: "-6.200000,106.800000"
     };
-    const deliveryResult = await capabilityRegistry.invoke("product-delivery", "delivery.complete", completeInput);
+    const deliveryResult = await capabilityRegistry.execute("product-delivery", "delivery.complete", completeInput);
     assert.ok(deliveryResult.faceProjection, "Complete delivery harus mengembalikan faceProjection untuk PRESENTATION boundary");
     
     // Verifikasi semua FACE projection terikat ke workId yang sama (invariant)

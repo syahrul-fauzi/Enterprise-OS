@@ -1,5 +1,4 @@
 // @ts-nocheck
-// @ts-nocheck
 import type { CapabilityCommand } from "@repo/core-kernel";
 import { z } from "zod";
 import * as crypto from "node:crypto";
@@ -9,11 +8,10 @@ import {
   type WorkspaceId,
   ActorId,
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import { randomUUID } from "node:crypto";
 // Import 6-boundary validation function dari package kanonis
 import { validateBoundaryAccess } from "@repo/contracts-core";
-import { getNow } from "@repo/core-kernel/time/time.provider.js";
 
 // Lazy load repositories untuk menghindari module cycle dan mematuhi 6-boundary compliance
 async function getUserRepositoryLazy() {

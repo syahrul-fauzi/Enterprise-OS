@@ -1,0 +1,373 @@
+[
+  {
+    "id": "agent-orchestration",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ]
+  },
+  {
+    "id": "api-platform",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ]
+  },
+  {
+    "id": "atomic-composition",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ]
+  },
+  {
+    "id": "budget-engine",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "business-os",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ]
+  },
+  {
+    "id": "commerce-product",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "communication",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive",
+      "Agent-assisted",
+      "External-system-dependent"
+    ]
+  },
+  {
+    "id": "connector-ecosystem",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "External-system-dependent"
+    ]
+  },
+  {
+    "id": "consultation",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ]
+  },
+  {
+    "id": "evidence-registry",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "full-platform-integration",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "genesis",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Agent-assisted"
+    ]
+  },
+  {
+    "id": "governance-evidence",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ]
+  },
+  {
+    "id": "governance-read-model",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ]
+  },
+  {
+    "id": "identity",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "investment-compliance",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "iot-container-tracking",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "knowledge-graph",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "legal-case",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "legal-community",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "legal-document",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "observability",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "persistent-companion",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Unclassified"
+    ]
+  },
+  {
+    "id": "product-delivery",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "products",
+    "hasDefinition": false,
+    "hasImplementation": false,
+    "archetypes": [
+      "Unclassified"
+    ]
+  },
+  {
+    "id": "reasoning",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive",
+      "Human-approval-intensive",
+      "Agent-assisted"
+    ]
+  },
+  {
+    "id": "requirement-management",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "requirements-registry",
+    "hasDefinition": false,
+    "hasImplementation": false,
+    "archetypes": [
+      "Unclassified"
+    ]
+  },
+  {
+    "id": "requirements-traceability-matrix",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "retail-inventory",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive"
+    ]
+  },
+  {
+    "id": "security-hardening",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "service-directory",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "services-id",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive",
+      "Human-approval-intensive"
+    ]
+  },
+  {
+    "id": "shared",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Unclassified"
+    ]
+  },
+  {
+    "id": "smace",
+    "hasDefinition": false,
+    "hasImplementation": true,
+    "archetypes": [
+      "Unclassified"
+    ]
+  },
+  {
+    "id": "trust-framework",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "work-core",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Execution-intensive",
+      "Evidence-intensive"
+    ]
+  },
+  {
+    "id": "work-inspection",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Evidence-intensive",
+      "Agent-assisted"
+    ]
+  },
+  {
+    "id": "workflow-engine",
+    "hasDefinition": true,
+    "hasImplementation": true,
+    "archetypes": [
+      "Domain Capability",
+      "Evidence-intensive"
+    ]
+  }
+]

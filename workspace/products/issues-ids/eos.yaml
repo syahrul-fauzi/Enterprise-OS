@@ -4,7 +4,7 @@ workspace:
   display_name: Issues & IDS
   description: Kategori pekerjaan universal untuk pelaporan issue, triase, deteksi insiden, dan resolusi insiden operasional
 lifecycle:
-  phase: D.1
+  phase: D.2
   status: ACTIVE
   contract:
     stages:

@@ -76,7 +76,7 @@ export function ProductListingCreateForm({
     try {
       // COM-001: Invoke command product-listing.create dari capability registry
       // Semua context (tenant, workspace, actor) dikirim sebagai parameter, bukan menjadi parent di database
-      await capabilityRegistry.invokeAsync("commerce-product", "product-listing.create", {
+      await capabilityRegistry.execute("commerce-product", "product-listing.create", {
         title,
         description,
         price: parseFloat(price),
@@ -111,7 +111,7 @@ export function ProductListingCreateForm({
   if (!localIsOpen) return null;
 
   // Disable submit jika field mandatory belum terisi
-  const isSubmitDisabled = loading || !title.trim() || !price.trim() || !sku.trim() || skuError;
+  const isSubmitDisabled = Boolean(loading || !title.trim() || !price.trim() || !sku.trim() || skuError);
   const submitLabel = loading ? "Memproses..." : "Tambah Produk";
 
   return (

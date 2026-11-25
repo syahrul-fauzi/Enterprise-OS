@@ -9,7 +9,7 @@ import {
   UserId,
   type TenantAggregate,
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 // Import 6-boundary contracts untuk compliance (canonical path untuk work-core)
 import { 
   validateBoundaryAccess,

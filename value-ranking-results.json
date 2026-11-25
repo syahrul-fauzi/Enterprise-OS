@@ -1,0 +1,2128 @@
+[
+  {
+    "id": "communication",
+    "rankScore": 0.96,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 1,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas",
+          "External system integration - nilai konektivitas",
+          "Agent-assisted - potensi otomatisasi",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.8,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 4 kategori fondasi",
+          "Menggunakan FACE & Connector Ecosystem - eksposur langsung"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 1,
+        "status": "HIGH_ADOPTION",
+        "evidence": [
+          "FACE exposure - dapat langsung digunakan oleh pengguna",
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain",
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "genesis",
+    "rankScore": 0.938,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.7500000000000001,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas",
+          "Agent-assisted - potensi otomatisasi"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 6 kategori fondasi",
+          "Menggunakan Executor & Task Package - leverage terbesar",
+          "Menggunakan FACE & Connector Ecosystem - eksposur langsung",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 1,
+        "status": "HIGH_ADOPTION",
+        "evidence": [
+          "FACE exposure - dapat langsung digunakan oleh pengguna",
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain",
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 6
+  },
+  {
+    "id": "business-os",
+    "rankScore": 0.935,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.8214285714285714,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas",
+          "External system integration - nilai konektivitas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 5 kategori fondasi",
+          "Menggunakan Executor & Task Package - leverage terbesar",
+          "Menggunakan FACE & Connector Ecosystem - eksposur langsung",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.8,
+        "status": "HIGH_ADOPTION",
+        "evidence": [
+          "FACE exposure - dapat langsung digunakan oleh pengguna",
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 5
+  },
+  {
+    "id": "connector-ecosystem",
+    "rankScore": 0.935,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.8214285714285714,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas",
+          "External system integration - nilai konektivitas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 1,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 6 kategori fondasi",
+          "Menggunakan Executor & Task Package - leverage terbesar",
+          "Menggunakan FACE & Connector Ecosystem - eksposur langsung",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.8,
+        "status": "HIGH_ADOPTION",
+        "evidence": [
+          "FACE exposure - dapat langsung digunakan oleh pengguna",
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Existing executor & Task Package",
+      "Authorization & tenant boundaries",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 6
+  },
+  {
+    "id": "reasoning",
+    "rankScore": 0.855,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.8214285714285716,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas",
+          "Agent-assisted - potensi otomatisasi",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.75,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 4 kategori fondasi",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.5,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain",
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "security-hardening",
+    "rankScore": 0.851,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.6428571428571429,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.8,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 4 kategori fondasi",
+          "Menggunakan FACE & Connector Ecosystem - eksposur langsung"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.8,
+        "status": "HIGH_ADOPTION",
+        "evidence": [
+          "FACE exposure - dapat langsung digunakan oleh pengguna",
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry",
+      "FACE & connector ecosystem"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "budget-engine",
+    "rankScore": 0.791,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.6428571428571429,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.75,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 4 kategori fondasi",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.3,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "work-core",
+    "rankScore": 0.791,
+    "priority": "HIGH PRIORITY",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.6428571428571429,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Reuse count tinggi - dampak sistemik luas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.75,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 4 kategori fondasi",
+          "Menggunakan Authorization & Tenant Boundaries - tidak perlu bangun security"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.3,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Reuse tinggi - dapat diadopsi oleh banyak capability lain"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Authorization & tenant boundaries",
+      "Evidence Registry"
+    ],
+    "reuseCount": 4
+  },
+  {
+    "id": "agent-orchestration",
+    "rankScore": 0.676,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.46428571428571436,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Agent-assisted - potensi otomatisasi"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.2,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "atomic-composition",
+    "rankScore": 0.676,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.46428571428571436,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Agent-assisted - potensi otomatisasi"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.2,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "consultation",
+    "rankScore": 0.647,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.4285714285714286,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "governance-evidence",
+    "rankScore": 0.647,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.4285714285714286,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "governance-read-model",
+    "rankScore": 0.647,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.4285714285714286,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "services-id",
+    "rankScore": 0.647,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.4285714285714286,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti",
+          "Human approval - alur kerja nyata"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "evidence-registry",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "knowledge-graph",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "legal-document",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "observability",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "requirement-management",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "service-directory",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "workflow-engine",
+    "rankScore": 0.629,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "work-inspection",
+    "rankScore": 0.587,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.10714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Agent-assisted - potensi otomatisasi"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0.2,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": [
+          "Agent-assisted - dapat dieksekusi oleh runtime agent"
+        ]
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "api-platform",
+    "rankScore": 0.585,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.17857142857142858,
+        "status": "EVIDENCED",
+        "evidence": [
+          "External system integration - nilai konektivitas"
+        ]
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "legal-case",
+    "rankScore": 0.559,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 0.8,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.3,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 2 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Evidence Registry"
+    ],
+    "reuseCount": 2
+  },
+  {
+    "id": "requirements-traceability-matrix",
+    "rankScore": 0.559,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0.35714285714285715,
+        "status": "EVIDENCED",
+        "evidence": [
+          "Domain Capability archetype - nilai bisnis inti"
+        ]
+      },
+      "executionReadiness": {
+        "score": 0.8,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.3,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 2 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 2
+  },
+  {
+    "id": "trust-framework",
+    "rankScore": 0.54,
+    "priority": "CONDITIONAL",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "EVIDENCED",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 1,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada",
+          "Definition sudah terdefinisi",
+          "Reuse fondasi >=3 kategori - kesiapan tinggi"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.44999999999999996,
+        "status": "HIGH_LEVERAGE",
+        "evidence": [
+          "Reuse count: 3 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 1,
+        "status": "LOW_RISK",
+        "evidence": []
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity",
+      "Capability contracts & existing implementations",
+      "Evidence Registry"
+    ],
+    "reuseCount": 3
+  },
+  {
+    "id": "commerce-product",
+    "rankScore": 0.35,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.15,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 1 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 1,
+        "status": "ASSURED",
+        "evidence": [
+          "Evidence-intensive archetype - sudah dirancang untuk assurance",
+          "Menggunakan Evidence Registry - assurance terintegrasi",
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.7,
+        "status": "MEDIUM_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep"
+        ]
+      }
+    },
+    "reuseFound": [
+      "Evidence Registry"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "identity",
+    "rankScore": 0.237,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.15,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 1 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.7,
+        "status": "MEDIUM_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep"
+        ]
+      }
+    },
+    "reuseFound": [
+      "Work Core & Work continuity"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "iot-container-tracking",
+    "rankScore": 0.237,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.15,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 1 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.7,
+        "status": "MEDIUM_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep"
+        ]
+      }
+    },
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "legal-community",
+    "rankScore": 0.237,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.15,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 1 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.7,
+        "status": "MEDIUM_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep"
+        ]
+      }
+    },
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "product-delivery",
+    "rankScore": 0.237,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0.15,
+        "status": "MEDIUM_LEVERAGE",
+        "evidence": [
+          "Reuse count: 1 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.7,
+        "status": "MEDIUM_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep"
+        ]
+      }
+    },
+    "reuseFound": [
+      "Capability contracts & existing implementations"
+    ],
+    "reuseCount": 1
+  },
+  {
+    "id": "full-platform-integration",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "investment-compliance",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "persistent-companion",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "retail-inventory",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "shared",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "smace",
+    "rankScore": 0.168,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0.5,
+        "status": "READY",
+        "evidence": [
+          "Implementation sudah ada"
+        ]
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0.25,
+        "status": "PARTIAL",
+        "evidence": [
+          "Implementation ada - bukti runtime tersedia"
+        ]
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "products",
+    "rankScore": 0.03,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0,
+        "status": "NOT_READY",
+        "evidence": []
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0,
+        "status": "PARTIAL",
+        "evidence": []
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  },
+  {
+    "id": "requirements-registry",
+    "rankScore": 0.03,
+    "priority": "BLOCKED",
+    "dimensionScores": {
+      "businessValue": {
+        "score": 0,
+        "status": "UNKNOWN",
+        "evidence": []
+      },
+      "executionReadiness": {
+        "score": 0,
+        "status": "NOT_READY",
+        "evidence": []
+      },
+      "reuseLeverage": {
+        "score": 0,
+        "status": "LOW_LEVERAGE",
+        "evidence": [
+          "Reuse count: 0 kategori fondasi"
+        ]
+      },
+      "evidenceReadiness": {
+        "score": 0,
+        "status": "PARTIAL",
+        "evidence": []
+      },
+      "adoptionPotential": {
+        "score": 0,
+        "status": "MEDIUM_ADOPTION",
+        "evidence": []
+      },
+      "riskCost": {
+        "score": 0.29999999999999993,
+        "status": "HIGH_RISK",
+        "evidence": [
+          "Definition belum ada - risiko scope creep",
+          "Tidak ada reuse - biaya implementasi tinggi"
+        ]
+      }
+    },
+    "reuseFound": [],
+    "reuseCount": 0
+  }
+]

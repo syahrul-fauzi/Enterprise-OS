@@ -4,15 +4,44 @@ import { growthDashboardCommands } from "../implementation/commands/growth-dashb
 import { commercialPipelineCommands } from "../implementation/commands/commercial-pipeline.commands.js";
 import { demandIntakeCommands } from "../implementation/commands/demand-intake.commands.js";
 import { providerOnboardingCommands } from "../implementation/commands/provider-onboarding.commands.js";
+import { SessionRepositoryInMemory } from "../../identity/implementation/repositories/session.inmemory.js";
+import { SessionId } from "@repo/contracts-core";
 
 describe("L5 Growth Dashboard — Full System Summary", () => {
-  const context = { tenantId: "test-tenant", userId: "test-user" };
+  let context;
+
+  it("setup — create test session", async () => {
+    const sessionRepository = SessionRepositoryInMemory;
+    const session = await sessionRepository.create({
+      id: SessionId("session-growth-test-001"),
+      tenantId: "tenant-test-001",
+      workspaceId: "workspace-test-001",
+      actorId: "actor-test-001",
+      actorLabel: "Test Customer",
+      userId: "user-test-001",
+      productId: "commsme.default",
+      isAgent: false,
+      issuedAt: new Date(),
+      expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
+      revokedAt: null,
+      createdAt: new Date(),
+      updatedAt: new Date()
+    });
+
+    context = {
+      tenant_id: session.tenantId,
+      workspace_id: session.workspaceId,
+      actor_id: session.actorId,
+      session_id: session.id
+    };
+  });
 
   it("growth.dashboard — generates full system summary from L1-L4 data", async () => {
     await demandIntakeCommands["demand-intake.create"]({
-      customerId: "customer-growth-001",
-      problemDescription: "Test demand for growth dashboard",
-      category: "reverse-engineering"
+      title: "Test demand for growth dashboard",
+      description: "Problem description: reverse engineering test part",
+      category: "reverse-engineering",
+      sessionId: "session-growth-test-001"
     }, context);
     
     await providerOnboardingCommands["provider.register"]({

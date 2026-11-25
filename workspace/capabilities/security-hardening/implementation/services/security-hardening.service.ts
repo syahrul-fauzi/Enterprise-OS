@@ -59,6 +59,12 @@ export class SecurityHardeningService {
     return undefined;
   }
 
+  validateAuthorization({ capabilityId, workId, scope }: { capabilityId: string; workId: string; scope: string | string[] }): boolean {
+    const allowedScopes = new Set(this.getConfigSummary().scopes);
+    const scopeArray = Array.isArray(scope) ? scope : [scope];
+    return scopeArray.every(s => allowedScopes.has(s as EosScope));
+  }
+
   authorize(request: Request, scope: EosScope, session?: { tenantId: string; actorId: string; sessionId: string; revokedAt?: Date | null }): AuthorizationDecision {
     const expected = this.getExpectedApiKey();
     const input = {

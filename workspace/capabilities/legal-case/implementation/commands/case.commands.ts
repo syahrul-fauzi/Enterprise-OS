@@ -1,8 +1,8 @@
 // @ts-nocheck
 import { z } from "zod";
-import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry.js";
-import type { CapabilityCommand } from "../../../../packages/core/kernel/src/index.js";
-import { getNow } from "@repo/core-kernel/time/time.provider.js";
+import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry";
+import type { CapabilityCommand } from "@repo/core-kernel";
+import { getNow } from "@repo/core-kernel/time/time.provider";
 import { getCaseByIdCommand } from "./get-case-by-id.command.js";
 import {
   getCaseRepositoryInMemory,
@@ -11,7 +11,7 @@ import {
   defaultCasePriority,
   defaultCaseStatus,
 } from "../repository/index.js";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+
 import { caseQueries } from "../queries/case.queries.js";
 import {
   // Import canonical shared utilities from Work Continuity Substrate (Rule of Two compliance)import {
@@ -34,6 +34,7 @@ import {
 // Semua CMBCD core types (ActorMetadata, AuthorizationScope, ContextMetadata, RiskAssessment, WorkFaceProjection, WorkStatusEnum)
 // didefinisikan sekali di work-core untuk menghindari duplikasi antar vertical slices (Rule of Two compliance)
 import { getWorkRepositoryPostgres } from "../../../work-core/implementation/repository/work-postgres.repository.js";
+import { WorkRepositoryInMemory } from "../../../work-core/implementation/repository/work-inmemory.repository.js";
 import { WorkStatusEnum } from "@repo/contracts-core";
 import { SessionRepositoryInMemory, getSessionRepositoryPostgres, initIdentitySchema } from "../../../identity/implementation/repositories/index.js";
 import { type ProductNode, type HighValueWorkGraphQuery } from "@repo/contracts-core";
@@ -105,6 +106,34 @@ async function getSessionRepositoryLazy() {
     console.log("[legal-case] 🐘 Using POSTGRESQL session repository");
   }
   return _sessionRepo;
+}
+
+// Lazy initialize work repository - gunakan in-memory saat test (mirip pola case repository)
+let _workRepo: any = undefined;
+async function getWorkRepositoryLazy() {
+  const isTestEnvironment = process.env.NODE_ENV === 'test' || (globalThis as any)._forceMockPool === true;
+  const hasConnectionString = process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL;
+  
+  if (isTestEnvironment && !hasConnectionString) {
+    // Test environment: GUNAKAN SINGLETON IN-MEMORY REPOSITORY untuk menghindari instance mismatch
+    if (!_workRepo) {
+      _workRepo = WorkRepositoryInMemory;
+      console.log("[legal-case] 🔧 TEST ENV: Created SINGLETON in-memory work repository instance");
+    }
+    return _workRepo;
+  }
+  
+  // Production/Dev: gunakan singleton seperti biasa
+  if (!_workRepo) {
+    if (process.env.NODE_ENV === "development" && !hasConnectionString) {
+      _workRepo = WorkRepositoryInMemory;
+      console.log("[legal-case] 🧪 Using in-memory work repository for development");
+    } else {
+      _workRepo = getWorkRepositoryPostgres();
+      console.log("[legal-case] 🐘 Using POSTGRESQL work repository");
+    }
+  }
+  return _workRepo;
 }
 
 // PROD-002-10: Full CMBCD schema support untuk inisialisasi case
@@ -319,7 +348,7 @@ const createCase: CapabilityCommand<
 		}
 
 		// LH-LEGAL-003: INTEGRATE HIGH-VALUE WORK GRAPH TRAVERSAL (mirror ILC-003 pattern, Rule of Two compliance)
-		const workRepository = getWorkRepositoryPostgres();
+		const workRepository = await getWorkRepositoryLazy();
 		const linkedProduct: ProductNode | undefined = coreWorkResult?.workId 
 			? await workRepository.getProductForWork(coreWorkResult.workId as WorkId)
 			: undefined;
@@ -407,27 +436,31 @@ const createCase: CapabilityCommand<
 		const caseRepository = await getCaseRepositoryLazy();
 		await caseRepository.save(newCase);
 
+		let finalCase = newCase;
 		// LAYER 7: State Transition - draft → open (kasus siap diproses setelah dibuat)
-		if (coreWorkResult && capabilityRegistry?.invoke) {
-			try {
-				// Invoke work-core command untuk update status Work menjadi "open"
+		try {
+			// Update status case aggregate menjadi open - ini selalu berjalan meskipun core Work tidak tersedia
+			const updatedCase: CaseAggregate = {
+				...newCase,
+				status: "open",
+				updatedAt: getNow()
+			};
+			await caseRepository.save(updatedCase);
+			finalCase = updatedCase;
+			console.log(`[LH-LEGAL-001] ✅ State transition: draft → open for caseId: ${newCase.id}`);
+			
+			// Hanya coba update core Work jika tersedia
+			if (coreWorkResult && capabilityRegistry?.invoke) {
 				await capabilityRegistry.invoke("work-core", "work.update-status", {
 					workId: coreWorkResult.workId,
 					newStatus: "open",
 					sessionId,
 					actorId: sessionActorId
 				});
-				// Update status case aggregate juga - buat object baru untuk menghindari read-only error
-				const updatedCase: CaseAggregate = {
-					...newCase,
-					status: "open",
-					updatedAt: getNow()
-				};
-				await caseRepository.save(updatedCase);
-				console.log(`[LH-LEGAL-001] ✅ State transition: draft → open for workId: ${coreWorkResult.workId}`);
-			} catch (stateError) {
-				console.error("[LH-LEGAL-001] State transition failed:", stateError);
+				console.log(`[LH-LEGAL-001] ✅ Core Work status updated: draft → open for workId: ${coreWorkResult.workId}`);
 			}
+		} catch (stateError) {
+			console.error("[LH-LEGAL-001] State transition failed:", stateError);
 		}
 
 		// LAYER 8: Record evidence untuk linkage antara core Work dan legal case (AttributionLedger)
@@ -454,7 +487,7 @@ const createCase: CapabilityCommand<
 
 		// Return final case aggregate with all CMBCD fields + workId + faceProjection (Work Continuity Substrate compliance)
 		return {
-			...newCase,
+			...finalCase,
 			faceProjection
 		};
 	},
@@ -648,6 +681,7 @@ const assignLawyerToCase: CapabilityCommand<
 		});
 
 		console.log(`[LH-LEGAL-001] ✅ Lawyer ${lawyerId} assigned to case ${caseId} (work: ${caseExists.workId})`);
+		return updatedCase;
 	},
 };
 
@@ -750,7 +784,7 @@ const reviewCase: CapabilityCommand<z.infer<typeof ReviewCaseSchema>> = {
 		const caseRepository = await getCaseRepositoryLazy();
 		const caseExists = await caseRepository.byId(CaseId(caseId));
 		if (!caseExists) throw new Error("Case not found");
-		if (caseExists.status !== "under_review") throw new Error("Only under review cases can be reviewed");
+		if (caseExists.status !== "submitted") throw new Error("Only submitted cases can be reviewed");
 
 		// CORE-001: Hanya fetch core Work di production (bypass untuk in-memory test/development)
 		let coreWork: any = { tenantId: session.tenantId, workspaceId: session.workspaceId };
@@ -1034,7 +1068,7 @@ const closeCase: CapabilityCommand<z.infer<typeof CloseCaseSchema>> = {
 		console.log("[close-case] Current case status:", caseExists.status);
 
 		// Idempotent check - prevent duplicate closure
-		if (caseExists.status === "settled") {
+		if (caseExists.status === "closed") {
 			console.log(`[LH-LEGAL-001] ✅ Case ${caseId} already closed (work: ${caseExists.workId})`);
 			return { ...caseExists };
 		}
@@ -1069,11 +1103,11 @@ const closeCase: CapabilityCommand<z.infer<typeof CloseCaseSchema>> = {
 			throw new Error("[legal-case.close-case] Cross-tenant access blocked - authority boundary violation");
 		}
 
-		// Update case status menjadi settled
+		// Update case status menjadi closed
 		const closedAt = getNow();
 		const updatedCase = {
 			...caseExists,
-			status: "settled" as const,
+			status: "closed" as const,
 			closedAt,
 			updatedAt: closedAt
 		};

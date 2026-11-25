@@ -1,7 +1,7 @@
 // @ts-nocheck
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import type { CapabilityCommand } from "@repo/core-kernel";
 import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import { UserRepositoryPostgres } from "../repositories/index.js";

@@ -10,7 +10,7 @@ import {
   ActorId,
   SessionId,
 } from "@repo/contracts-core";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 // Import 6-boundary types and canonical validation function dari package yang benar
 import {
   validateBoundaryAccess,

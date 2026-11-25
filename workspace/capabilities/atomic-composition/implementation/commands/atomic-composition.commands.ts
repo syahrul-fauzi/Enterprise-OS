@@ -1,11 +1,10 @@
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.ts";
 import { createTenantId, createWorkspaceId, createActorId } from "../../../../packages/contracts-core/dist/index.js";
 import { safeRecordEvidence } from "../../../work-core/implementation/utils/evidence.utils.js";
 import { ExecutionStatusRepository } from "../../../../packages/core/runtime/src/execution-status.ts";
-import { registerSeatCompanion, RegisterSeatCompanionInputSchema } from "./register-seat-companion.command.js";
-import { updateActorLifecycle, UpdateActorLifecycleInputSchema } from "./update-actor-lifecycle.command.js";
+
 
 // Schema untuk input billing.generate
 const BillingGenerateSchema = z.object({

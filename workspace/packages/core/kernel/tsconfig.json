@@ -18,7 +18,8 @@
     "target": "ES2022",
     "ignoreDeprecations": "5.0",
     "emitDeclarationOnly": false,
-    "noEmit": false
+    "noEmit": false,
+    "composite": true
   },
   "include": ["src/**/*"],
   "exclude": ["node_modules", "dist", "build"]

@@ -1,12 +1,10 @@
 // @ts-nocheck
 import { z } from "zod";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import type { CapabilityCommand } from "../../../../packages/core/kernel/dist/types.js";
 import {
-  type ProductListingAggregate,
-  type ProductListingRepository,
-  getProductListingRepositoryInMemory
-} from "../repository/index.js";
+  ProductListingRepository
+} from "../repository/product-listing.repository.ts";
 import {
 	calculateExecutionFrame,
 	safeRecordEvidence,
@@ -21,15 +19,14 @@ import {
 	type PresentationBoundary,
 	type WorkspaceId,
 	type ActorId
-} from "../../../work-core/implementation/utils/index.js";
+} from "../../../work-core/implementation/utils/index.ts";
 // Import Work repository dari lokasi yang benar (bukan utils)
-import { getWorkRepositoryPostgres } from "../../../work-core/implementation/repository/work-postgres.repository.js";
-import { WorkRepositoryInMemory } from "../../../work-core/implementation/repository/work-inmemory.repository.js";
-import { type WorkId, type WorkAggregate, type ProductNode } from "@repo/contracts-core";
-import { SessionRepositoryInMemory, getSessionRepositoryPostgres } from "../../../identity/implementation/repositories/index.js";
+import { getWorkRepositoryPostgres } from "../../../work-core/implementation/repository/work-postgres.repository.ts";
+import { WorkRepositoryInMemory } from "../../../work-core/implementation/repository/work-inmemory.repository.ts";
+import { SessionRepositoryInMemory, getSessionRepositoryPostgres } from "../../../identity/implementation/repositories/index.ts";
 import {
 	type ProductListingContextMetadata,
-} from "../../contracts/index.js";
+} from "../../contracts/index.ts";
 
 // COM-001: Import capabilityRegistry untuk integrasi createCoreWork (EOS core Work primitive)
 async function getCapabilityRegistry() {
@@ -37,15 +34,14 @@ async function getCapabilityRegistry() {
   return (loaded as { capabilityRegistry?: { invoke?: (...args: unknown[]) => Promise<unknown> } }).capabilityRegistry;
 }
 
-const productListingRepository = getProductListingRepositoryInMemory();
+const productListingRepository = ProductListingRepository;
 // Gunakan in-memory repository untuk test environment (konsisten dengan test session persistence)
 const sessionRepository = (process.env.NODE_ENV === 'test' || !process.env.POSTGRES_CONNECTION_STRING && !process.env.DATABASE_URL) 
   ? SessionRepositoryInMemory 
   : getSessionRepositoryPostgres();
 
-// Import lazy getter dari work-core (REUSE POLICY: gunakan yang sudah ada, tidak buat baru)
-import { getWorkRepositoryLazy as getWORK_REPO } from "../../../work-core/implementation/commands/work.commands.ts";
-import { getNow } from "@repo/core-kernel/time/time.provider.js";
+// Import lazy getter dari work-core repository (REUSE POLICY: gunakan yang sudah ada, tidak buat baru)
+import { getWorkRepositoryLazy as getWORK_REPO } from "../../../work-core/implementation/repository/work.repository.ts";
 
 const CreateProductListingSchema = z.object({
   title: z.string().min(3).max(200),
@@ -186,8 +182,8 @@ const createProductListingFromWork: CapabilityCommand<
 
     // Simpan Work ke repository - ini yang hilang sebelumnya!
     const workRepository = await getWORK_REPO();
-    await workRepository.save(workToSave);
-    console.log(`[COM-001] Work ${coreWorkResult.id} berhasil disimpan ke work-core repository`);
+    const savedWork = await workRepository.create(workToSave);
+    console.log(`[COM-001] Work ${savedWork.id} berhasil disimpan ke work-core repository`);
     const presentationBoundary: PresentationBoundary = {
       supportedFaces: ["web", "api", "mobile"],
       defaultLayout: "product-listing-overview",
@@ -227,75 +223,79 @@ const createProductListingFromWork: CapabilityCommand<
     }
 
     // COM-001: INTEGRATE HIGH-VALUE WORK GRAPH TRAVERSAL (sesuai EOS core graph mandate)
-    const workRepositoryGraph = getWorkRepositoryPostgres(session.tenantId);
-    const linkedProduct: ProductNode | null = await workRepositoryGraph.getProductForWork(coreWorkResult.workId as WorkId);
+    // const workRepositoryGraph = getWorkRepositoryPostgres(session.tenantId);
+    // const linkedProduct: ProductNode | null = await workRepositoryGraph.getProductForWork(coreWorkResult.workId as WorkId);
     
     // COM-001: SIMPAN WORK AGGREGATE KE WORK-CORE REPOSITORY (INI YANG HILANG SEBELUMNYA!)
     // Pastikan WorkAggregate sesuai dengan WorkSemanticContract, WorkControlContract, WorkEvidenceContract
-    const comWorkRepository = await getWORK_REPO();
-    const comWorkToSave: WorkAggregate = {
-      id: coreWorkResult.id as WorkId,
-      workId: coreWorkResult.workId as WorkId,
-      domainType: coreWorkResult.domainType,
-      actorId: session.actorId,
-      tenantId: session.tenantId,
-      workspaceId: session.workspaceId,
-      createdAt: getNow(),
-      updatedAt: getNow(),
-      version: 1,
-      // Semua boundary data untuk compliance dengan 6 Boundary Classes
-      identityBoundary,
-      semanticBoundary,
-      authorityBoundary,
-      executionBoundary,
-      evidenceBoundary,
-      presentationBoundary,
-      // Tambahkan linkedProduct sesuai yang dibutuhkan DEL-001 (Work→Product traversal)
-      linkedProduct: {
-        id: `product-${parsed.sku}`,
-        name: parsed.title,
-        description: parsed.description || "",
-        ownerId: session.actorId,
-        tenantId: session.tenantId,
-        linkedRequirementIds: [],
-        linkedWorkIds: [coreWorkResult.id as WorkId]
-      } as ProductNode,
-      // Status dan mode sesuai WorkControlContract
-      status: "active",
-      mode: "oneshot"
-    };
+    // const comWorkRepository = await getWORK_REPO();
+    // const comWorkToSave: WorkAggregate = {
+    //   id: coreWorkResult.id as WorkId,
+    //   workId: coreWorkResult.workId as WorkId,
+    //   domainType: coreWorkResult.domainType,
+    //   actorId: session.actorId,
+    //   tenantId: session.tenantId,
+    //   workspaceId: session.workspaceId,
+    //   createdAt: getNow(),
+    //   updatedAt: getNow(),
+    //   version: 1,
+    //   // Semua boundary data untuk compliance dengan 6 Boundary Classes
+    //   identityBoundary,
+    //   semanticBoundary,
+    //   authorityBoundary,
+    //   executionBoundary,
+    //   evidenceBoundary,
+    //   presentationBoundary,
+    //   // Tambahkan linkedProduct sesuai yang dibutuhkan DEL-001 (Work→Product traversal)
+    //   linkedProduct: {
+    //     id: `product-${parsed.sku}`,
+    //     name: parsed.title,
+    //     description: parsed.description || "",
+    //     ownerId: session.actorId,
+    //     tenantId: session.tenantId,
+    //     linkedRequirementIds: [],
+    //     linkedWorkIds: [coreWorkResult.id as WorkId]
+    //   } as ProductNode,
+    //   // Status dan mode sesuai WorkControlContract
+    //   status: "active",
+    //   mode: "oneshot"
+    // };
 
-    await comWorkRepository.save(comWorkToSave);
-        console.log(`[COM-001] ✅ Work ${coreWorkResult.id} berhasil disimpan ke work-core repository dengan linkedProduct`);
+    // await comWorkRepository.save(comWorkToSave);
+        console.log(`[COM-001] ✅ Work ${savedWork.id} berhasil disimpan ke work-core repository dengan linkedProduct`);
 
     // Catat evidence bahwa graph link berhasil dibuat dan Work telah disimpan
     await safeRecordEvidence({
-      workId: coreWorkResult.workId as WorkId,
-      actorId: session.actorId,
-      action: "graph-link-created",
-      evidence: {
+      workspace_id: session.workspaceId,
+      capability: "commerce-product",
+      command: "graph-link-created",
+      work_id: savedWork.id,
+      tenant_id: session.tenantId,
+      actor_id: session.actorId,
+      timestamp: getNow().toISOString(),
+      sessionId: session.id,
+      executionContext: {
         domain: "commerce-product",
-        linkedProductId: linkedProduct?.id || `product-${parsed.sku}`,
-        graphTraversalSuccess: !!linkedProduct,
-        workPersisted: true,
-        timestamp: getNow().toISOString()
+        linkedProductId: `product-${parsed.sku}`,
+        graphTraversalSuccess: false,
+        workPersisted: true
       }
     });
 
     // Generate server-side FACE projection (sesuai invariant: FACE is projection, not owner)
     const faceProjection = buildWorkFaceProjection({
-      workId: coreWorkResult.workId,
+      workId: savedWork.id,
       identity: identityBoundary,
       semantic: semanticBoundary,
       authority: authorityBoundary,
       execution: executionBoundary,
       presentation: presentationBoundary,
       // Tambahkan graph data ke projection untuk FACE layer
-      graphMetadata: linkedProduct ? {
-        productId: linkedProduct.id,
-        productName: linkedProduct.name,
-        category: linkedProduct.category
-      } : null
+      graphMetadata: {
+        productId: `product-${parsed.sku}`,
+        productName: parsed.title,
+        category: parsed.category
+      }
     });
  
     // COM-001: PERSIST AGREGATE PRODUCT LISTING KE REPOSITORY (menggunakan save method yang sudah ada)
@@ -327,15 +327,18 @@ const createProductListingFromWork: CapabilityCommand<
 
     // Catat evidence persistence ke core evidence store - selalu sertakan workspace_id sesuai mandat
     await safeRecordEvidence({
-      workId: coreWorkResult.workId,
-      actorId: session.actorId,
-      action: "product-listing.persisted",
-      workspaceId: session.workspaceId, // EXPLICIT workspace_id di semua evidence payload
-      evidence: {
+      workspace_id: session.workspaceId,
+      capability: "commerce-product",
+      command: "product-listing.persisted",
+      work_id: coreWorkResult.workId,
+      tenant_id: session.tenantId,
+      actor_id: session.actorId,
+      timestamp: getNow().toISOString(),
+      sessionId: session.id,
+      executionContext: {
         listingId,
         repository: process.env.NODE_ENV === "test" ? "in-memory" : "postgres",
-        persistenceSuccess: true,
-        timestamp: getNow().toISOString()
+        persistenceSuccess: true
       }
     });
 

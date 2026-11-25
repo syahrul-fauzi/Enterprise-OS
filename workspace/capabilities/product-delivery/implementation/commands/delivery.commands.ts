@@ -1,18 +1,18 @@
 // @ts-nocheck
-import type { CapabilityCommand } from "../../../../packages/core/kernel/src/index.ts";
-import { executionContext } from "../../../../packages/core/runtime/src/execution-context.ts";
+import type { CapabilityCommand } from "@repo/core-kernel";
+import { executionContext } from "@repo/core-runtime";
 import {
   DeliveryAggregate as Delivery,
   DeliveryStatus,
   newDeliveryId,
 } from "../contracts/index.ts";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "@repo/core-kernel";
 import {
   getDeliveryRepositoryPostgres,
 } from "../repository/index.ts";
 import { DeliveryRepositoryInMemory } from "../repository/delivery-inmemory.repository.ts";
 import {
-  getWORK_REPO,
+  getWorkRepositoryLazy,
   WorkId,
   safeRecordEvidence,
 } from "../../../work-core/implementation/index.ts";
@@ -27,11 +27,11 @@ async function invokeCapability<Output = unknown>(
   input: unknown,
 ): Promise<Output> {
   const loaded = await import("../../../../packages/core/kernel/src/registry/capability-command-registry.js");
-  const reg = (loaded as { capabilityRegistry?: { invoke?: (...args: unknown[]) => Promise<Output> } }).capabilityRegistry;
-  if (typeof reg?.invoke !== "function") {
-    throw new Error(`[DEL-001] capabilityRegistry.invoke unavailable for ${capability}.${commandName}`);
+  const reg = (loaded as { capabilityRegistry?: { execute?: (...args: unknown[]) => Promise<Output> } }).capabilityRegistry;
+  if (typeof reg?.execute !== "function") {
+    throw new Error(`[DEL-001] capabilityRegistry.execute unavailable for ${capability}.${commandName}`);
   }
-  const res = await reg.invoke(capability, commandName, input as never);
+  const res = await reg.execute(capability, commandName, input as never);
   return res;
 }
 
@@ -55,7 +55,7 @@ async function getDELIVERY_REPO() {
   return _deliveryRepo;
 }
 
-// getWORK_REPO() dan getDELIVERY_REPO() adalah async lazy loader, tidak bisa diinisialisasi sebagai konstanta
+// getWorkRepositoryLazy() dan getDELIVERY_REPO() adalah async lazy loader, tidak bisa diinisialisasi sebagai konstanta
 
 // --- Command Definitions ---
 
@@ -217,8 +217,8 @@ const createDeliveryFromWork: CapabilityCommand = {
      const finalActorId = ctx?.actor_id || actorId;
      const finalSessionId = sessionId; // sessionId selalu dari input sesuai work-core pattern
 
-    // Panggil getWORK_REPO() di dalam async execute (karena lazy loader membutuhkan await)
-    const workRepository = await getWORK_REPO();
+    // Panggil getWorkRepositoryLazy() di dalam async execute (karena lazy loader membutuhkan await)
+    const workRepository = await getWorkRepositoryLazy();
     // Coba dulu byId (Postgres), jika tidak ada coba getById (in-memory) untuk kompatibilitas test environment
     let work = await workRepository.byId?.(workId as WorkId);
     if (!work && workRepository.getById) {

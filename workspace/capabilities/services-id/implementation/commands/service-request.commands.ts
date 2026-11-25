@@ -1,7 +1,7 @@
 // @ts-nocheck
 import { z } from "zod";
 import { getNow } from "#core/kernel/timing/time-provider.js";
-import { getNow } from "../../../../packages/core/kernel/src/utils/time-provider.js";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import {
   CreateServiceRequestOutput,
   ServiceRequestId,

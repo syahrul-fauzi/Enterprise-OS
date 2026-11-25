@@ -2,9 +2,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { securityHardeningService } from "../implementation/service.js";
-import { GET as getPlatform } from "../../../apps/lawyershub/app/api/platform/route.js";
-import { GET as getObservabilityLogs } from "../../../apps/lawyershub/app/api/observability/logs/route.js";
-import { GET as getConstitutionClaims } from "../../../apps/lawyershub/app/api/constitution/claims/route.js";
+import { GET as getPlatform } from "../../../apps/api/app/api/platform/route.ts";
+import { GET as getObservabilityLogs } from "../../../apps/api/app/api/observability/logs/route.ts";
+import { GET as getConstitutionClaims } from "../../../apps/api/app/api/constitution/claims/route.ts";
 
 test("security hardening reports missing secret in strict mode", () => {
   const previousStrict = process.env.EOS_STRICT_AUTH;

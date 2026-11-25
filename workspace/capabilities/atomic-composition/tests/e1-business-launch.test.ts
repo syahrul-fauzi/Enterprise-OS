@@ -1,4 +1,5 @@
 // @ts-nocheck
+import { describe, it, expect } from "vitest";
 import { AtomicCompositionService } from "../implementation/services/composition.service.js";
 import type {
   Actor,
@@ -11,26 +12,8 @@ import {
 } from "../implementation/contracts/atomic-composition.contracts.js";
 import { createWorkId, createActorId, type WorkId, type ActorId } from "@repo/contracts-core";
 
-/**
- * E1 GOLDEN PROOF: Launch a Business - Multi-Provider Type Test
- * 
- * This test validates the E1 Capability Provider Economy Audit:
- * Work: "Launch an online business from scratch"
- * Tests ALL THREE provider types in ONE composition:
- * 1. Human Professional Providers
- * 2. AI Agent Providers  
- * 3. External Service/API Providers
- * 
- * Architectural Compliance:
- * - NO core changes required
- * - Team remains ephemeral projection
- * - No duplicate identity/actor semantics
- * - Uses canonical WorkBinding for all assignments
- * - compositionId as sole canonical link from Work to Composition
- */
-async function main() {
-  console.log("E1 GOLDEN PROOF: Starting 'Launch an Online Business' multi-provider composition");
-    console.log("=".repeat(100));
+describe("E1 GOLDEN PROOF: Launch a Business - Multi-Provider Type Test", () => {
+  it("should successfully compose all three provider types without mocks", async () => {
     console.log("E1 GOLDEN PROOF: Starting 'Launch an Online Business' multi-provider composition");
     console.log("=".repeat(100));
 
@@ -357,30 +340,24 @@ async function main() {
 
     // Calculate total expected assignments by summing all requirement quantities
     const totalExpectedAssignments = requirements.reduce((sum, req) => sum + req.quantity, 0);
-    // Final assertions
-    const success = result.success === true;
-    const allAssigned = result.assignments.length === totalExpectedAssignments;
-    const allResolved = result.unresolvedRequirements.length === 0;
-    const humansAssigned = assignmentsByType.human === 4;
-    const aiAssigned = assignmentsByType["ai-agent"] === 2;
-    const servicesAssigned = assignmentsByType["external-service"] === 2;
+    
+    // Vitest assertions - all acceptance criteria
+    expect(result.success).toBe(true);
+    expect(result.assignments.length).toBe(totalExpectedAssignments);
+    expect(result.unresolvedRequirements.length).toBe(0);
+    expect(assignmentsByType.human).toBe(4);
+    expect(assignmentsByType["ai-agent"]).toBe(2);
+    expect(assignmentsByType["external-service"]).toBe(2);
 
     console.log("\n📋 Final Verification:");
-    console.log(`   ✅ Composition success: ${success}`);
-    console.log(`   ✅ All requirements fulfilled: ${allAssigned}`);
-    console.log(`   ✅ All requirements resolved: ${allResolved}`);
-    console.log(`   ✅ All humans assigned: ${humansAssigned}`);
-    console.log(`   ✅ All AI agents assigned: ${aiAssigned}`);
-    console.log(`   ✅ All services assigned: ${servicesAssigned}`);
+    console.log(`   ✅ Composition success: ${result.success === true}`);
+    console.log(`   ✅ All requirements fulfilled: ${result.assignments.length === totalExpectedAssignments}`);
+    console.log(`   ✅ All requirements resolved: ${result.unresolvedRequirements.length === 0}`);
+    console.log(`   ✅ All humans assigned: ${assignmentsByType.human === 4}`);
+    console.log(`   ✅ All AI agents assigned: ${assignmentsByType["ai-agent"] === 2}`);
+    console.log(`   ✅ All services assigned: ${assignmentsByType["external-service"] === 2}`);
 
-    const allTestsPassed = success && allAssigned && allResolved && humansAssigned && aiAssigned && servicesAssigned;
-    if (allTestsPassed) {
-      console.log("\n🎉 E1 GOLDEN PROOF COMPLETE! Atomic Work Composition is universally compatible with all provider types.");
-      console.log("=".repeat(100));
-    } else {
-      console.error("\n❌ E1 GOLDEN PROOF FAILED - some checks didn't pass");
-      process.exit(1);
-    }
-  }
-
-main().catch(console.error);
+    console.log("\n🎉 E1 GOLDEN PROOF COMPLETE! Atomic Work Composition is universally compatible with all provider types.");
+    console.log("=".repeat(100));
+  });
+});

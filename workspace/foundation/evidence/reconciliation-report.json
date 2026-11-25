@@ -1,0 +1,391 @@
+{
+  "reconciliation_completed_at": "2026-11-24T00:00:00Z",
+  "reconciliation_scope": "Phase 1 - Portfolio Reconciliation",
+  "total_capabilities_found": 39,
+  "capabilities_with_manifest": 28,
+  "capabilities_in_registry": 24,
+  "capabilities_with_evidence": 8,
+  "capabilities_verified_all_passed": 3,
+  "capability_inventory": [
+    {
+      "id": "agent-orchestration",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "api-platform",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "atomic-composition",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "budget-engine",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "PARTIAL"
+    },
+    {
+      "id": "business-os",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "PARTIAL"
+    },
+    {
+      "id": "commerce-product",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": true,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "PARTIAL"
+    },
+    {
+      "id": "communication",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "connector-ecosystem",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "consultation",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "evidence-registry",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "full-platform-integration",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "PARTIAL"
+    },
+    {
+      "id": "genesis",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "governance-evidence",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": true,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "governance-read-model",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": true,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "identity",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "investment-compliance",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "iot-container-tracking",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "knowledge-graph",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "legal-case",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": true,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED_ALL_PASSED"
+    },
+    {
+      "id": "legal-community",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "legal-document",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "observability",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": true,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "persistent-companion",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "product-delivery",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "products",
+      "has_manifest": false,
+      "has_implementation": false,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "reasoning",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "requirement-management",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "requirements-registry",
+      "has_manifest": false,
+      "has_implementation": false,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "requirements-traceability-matrix",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": true,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "retail-inventory",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "security-hardening",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "service-directory",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "services-id",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "shared",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "smace",
+      "has_manifest": false,
+      "has_implementation": true,
+      "has_tests": false,
+      "has_evidence": false,
+      "registry_status": "NOT_IN_REGISTRY",
+      "reconciliation_status": "GAP"
+    },
+    {
+      "id": "trust-framework",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "work-core",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "work-inspection",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    },
+    {
+      "id": "workflow-engine",
+      "has_manifest": true,
+      "has_implementation": true,
+      "has_tests": true,
+      "has_evidence": false,
+      "registry_status": "VALID",
+      "reconciliation_status": "VERIFIED"
+    }
+  ],
+  "reconciliation_summary": {
+    "verified_all_passed": 1,
+    "verified": 23,
+    "partial": 4,
+    "gap": 11,
+    "unknown": 0
+  },
+  "acceptance_gates": {
+    "G1_Inventory_Integrity": "PARTIAL",
+    "G2_Source_Traceability": "PARTIAL",
+    "G3_Capability_Responsibility_Validity": "PARTIAL",
+    "G4_Evidence_backed_Assessment": "PARTIAL",
+    "G5_Authorization_Tenant_Safety": "UNKNOWN",
+    "G6_Work_Continuity": "UNKNOWN",
+    "G7_Evidence_Registry_Watchdog_Integrity": "PARTIAL",
+    "G8_Frozen_Core_Preservation": "UNKNOWN",
+    "G9_Zero_New_Primitive_Duplicate_Engine": "UNKNOWN",
+    "G10_Business_Value_Evidence": "PARTIAL",
+    "G11_Gap_Risk_Transparency": "PARTIAL",
+    "G12_Independent_Verification": "UNKNOWN"
+  },
+  "gaps": [
+    "15 capabilities tidak terdaftar di laporan registry",
+    "11 capabilities tidak memiliki file capability.yaml",
+    "31 capabilities tidak memiliki bukti verifikasi eksplisit",
+    "11 capabilities tidak memiliki test",
+    "1 capability (commerce-product) memiliki implementasi lengkap dan evidence tetapi tidak memiliki manifest",
+    "2 capabilities (products, requirements-registry) hanya memiliki direktori kosong"
+  ]
+}

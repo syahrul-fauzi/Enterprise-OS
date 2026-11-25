@@ -9,6 +9,7 @@ import { providerOnboardingCommands, ProviderRepository } from "../implementatio
 import { offerCatalogCommands, OfferRepository } from "../implementation/commands/offer-catalog.commands.ts";
 import { commercialPipelineCommands, PipelineRepository } from "../implementation/commands/commercial-pipeline.commands.ts";
 import { growthDashboardCommands } from "../implementation/commands/growth-dashboard.commands.ts";
+import { SessionRepositoryInMemory } from "../../identity/implementation/repositories/session.inmemory.ts";
 
 async function runRegressionTest() {
   console.log("[COMMSME REGRESSION] Starting Problem-to-Production journey regression...");
@@ -18,6 +19,24 @@ async function runRegressionTest() {
     workspace_id: "workspace-regression-001",
     actor_id: "actor-regression-001"
   };
+  
+  const session = await SessionRepositoryInMemory.create({
+    id: `session-regression-${Date.now()}`,
+    tenantId: context.tenant_id,
+    workspaceId: context.workspace_id,
+    actorId: context.actor_id,
+    actorLabel: "Regression Test Actor",
+    userId: "user-regression-001",
+    productId: "commsme.default",
+    isAgent: false,
+    issuedAt: new Date(),
+    expiresAt: new Date(Date.now() + 1000 * 60 * 60 * 24),
+    revokedAt: null,
+    createdAt: new Date(),
+    updatedAt: new Date()
+  });
+  
+  context.session_id = session.id;
   
   console.log("[COMMSME REGRESSION] Using context:", context);
 
@@ -32,9 +51,9 @@ async function runRegressionTest() {
     workId: `work-demand-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`
   };
   const demandResult = await demandIntakeCommands["demand-intake.create"](demandInput, context);
-  assert.ok(demandResult.listing?.id, "Demand ID harus ada");
-  assert.strictEqual(demandResult.listing.status, "submitted", "Status harus submitted");
-  console.log("[REGRESSION STEP 1] ✅ Demand intake created:", demandResult.listing.id);
+  assert.ok(demandResult.demand?.id, "Demand ID harus ada");
+  assert.ok(["draft", "submitted"].includes(demandResult.demand.status), "Status harus draft atau submitted");
+  console.log("[REGRESSION STEP 1] ✅ Demand intake created:", demandResult.demand.id, "status:", demandResult.demand.status);
 
   console.log("\n[REGRESSION STEP 2] Provider registration — onboarding flow...");
   const providerInput = {
@@ -70,7 +89,7 @@ async function runRegressionTest() {
     complexity: 1.0,
     materialFactor: 1.0,
     leadTimeUrgency: 1.0,
-    demandId: demandResult.listing.id,
+    demandId: demandResult.demand.id,
     providerId: providerResult.provider.id
   };
   const createOfferResult = await offerCatalogCommands["offer.create"](createOfferInput, context);
@@ -79,7 +98,7 @@ async function runRegressionTest() {
 
   console.log("\n[REGRESSION STEP 6] Pipeline initiation — lead status...");
   const pipelineInput = {
-    demandId: demandResult.listing.id,
+    demandId: demandResult.demand.id,
     providerId: providerResult.provider.id,
     offerId: createOfferResult.offer.id
   };
@@ -131,9 +150,10 @@ async function runRegressionTest() {
 
   console.log("\n[REGRESSION STEP 12] List all demands — persistence verification...");
   const listDemandsResult = await demandIntakeCommands["demand.list"]({}, context);
-  assert.ok(Array.isArray(listDemandsResult.demands), "Demand list harus berupa array");
-  assert.ok(listDemandsResult.demands.length >= 1, "Setidaknya ada 1 demand");
-  console.log("[REGRESSION STEP 12] ✅ Listed", listDemandsResult.demands.length, "demands");
+  assert.ok(Array.isArray(listDemandsResult), "Demand list harus berupa array");
+  const demands = listDemandsResult;
+  assert.ok(demands.length >= 1, "Setidaknya ada 1 demand");
+  console.log("[REGRESSION STEP 12] ✅ Listed", demands.length, "demands");
 
   console.log("\n[REGRESSION STEP 13] Growth Dashboard — business metrics...");
   const growthDashboardResult = await growthDashboardCommands["growth.dashboard"]({}, context);

@@ -21,6 +21,7 @@
     "strict": true,
     "target": "ES2022",
     "baseUrl": "../..",
+    "ignoreDeprecations": "6.0",
     "paths": {
       "@repo/core-kernel": ["packages/core/kernel/dist/src/index.d.ts"],
       "@repo/core-kernel/*": ["packages/core/kernel/dist/src/*"],
