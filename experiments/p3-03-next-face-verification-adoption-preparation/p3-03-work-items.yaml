@@ -1,0 +1,117 @@
+# P3-03 Work Items — Next FACE Verification Adoption Preparation
+
+work_items:
+  - id: WI-P3-03-001
+    name: FACE Surface Target Validation
+    description: Memvalidasi pemilihan target FACE surface Services.ID, membandingkan kompleksitas dengan COMMSME, mengkonfirmasi ketersediaan di development environment
+    owner: Recon Agent
+    inputs:
+      - FACE map lock v1.0.0
+      - Evidence P3-01 COMMSME
+    outputs:
+      - Validasi target FACE surface
+      - Perbandingan kompleksitas Services.ID vs COMMSME
+    acceptance:
+      - Services.ID terdaftar di FACE map
+      - Kompleksitas UI sebanding dengan COMMSME (± 20%)
+      - Services.ID tersedia di development environment
+    dependencies: []
+    status: PENDING
+
+  - id: WI-P3-03-002
+    name: P3-01 Scenario Reuse Mapping
+    description: Memetakan reuse setiap skenario P3-01 untuk Services.ID, mengidentifikasi skenario yang dapat digunakan langsung, perlu penyesuaian, atau tidak berlaku
+    owner: Verification Agent
+    inputs:
+      - 29 skenario verifikasi P3-01
+      - FACE surface Services.ID structure
+    outputs:
+      - Daftar reuse skenario per kategori
+      - Estimasi persentase reuse aktual
+      - Daftar skenario yang perlu penyesuaian
+    acceptance:
+      - Setiap skenario P3-01 memiliki status reuse yang jelas
+      - Total reuse percentage dihitung dengan akurat
+      - Skenario yang perlu penyesuaian memiliki alasan yang terdokumentasi
+    dependencies: [WI-P3-03-001]
+    status: PENDING
+
+  - id: WI-P3-03-003
+    name: Baseline Metrics Calibration
+    description: Mengkalibrasi baseline waktu verifikasi manual untuk Services.ID, menetapkan target waktu dan risk coverage yang realistis
+    owner: Evidence Agent
+    inputs:
+      - Baseline verifikasi manual P3-01
+      - Kompleksitas Services.ID
+    outputs:
+      - Baseline waktu terkalibrasi
+      - Target waktu verifikasi yang realistis
+      - Target risk coverage yang realistis
+    acceptance:
+      - Baseline waktu disesuaikan dengan kompleksitas Services.ID
+      - Target waktu minimal 30% lebih cepat dari baseline manual
+      - Target risk coverage minimal 90%
+    dependencies: [WI-P3-03-001]
+    status: PENDING
+
+  - id: WI-P3-03-004
+    name: Acceptance & Stop Criteria Finalization
+    description: Menyempurnakan acceptance criteria dan stop criteria P3-03 berdasarkan hasil validasi target dan reuse mapping
+    owner: Command Center
+    inputs:
+      - Hasil validasi target FACE
+      - Hasil reuse mapping
+      - Hasil kalibrasi baseline
+    outputs:
+      - Acceptance criteria final
+      - Stop criteria final
+      - Kriteria keberhasilan P3-03
+    acceptance:
+      - Acceptance criteria terukur dan dapat diverifikasi
+      - Stop criteria jelas dengan threshold yang spesifik
+      - Semua kriteria sesuai dengan Rule of Two
+    dependencies: [WI-P3-03-002, WI-P3-03-003]
+    status: PENDING
+
+  - id: WI-P3-03-005
+    name: Independent Assurance Plan
+    description: Menyusun rencana independent assurance untuk memverifikasi hasil P3-03 sebelum proposal otorisasi P3-04
+    owner: Independent Verification Agent
+    inputs:
+      - Acceptance criteria P3-03
+      - Evidence P3-01
+    outputs:
+      - Rencana independent assurance
+      - Daftar pemeriksaan independent
+      - Timeline assurance
+    acceptance:
+      - Rencana mencakup semua acceptance criteria P3-03
+      - Pemeriksaan independent tidak bergantung pada tim eksekusi
+      - Timeline selesai sebelum proposal P3-04
+    dependencies: [WI-P3-03-004]
+    status: PENDING
+
+  - id: WI-P3-03-006
+    name: P3-03 Authorization Proposal
+    description: Menyusun proposal otorisasi eksekusi P3-03 yang lengkap dengan semua evidence yang diperlukan
+    owner: Command Center
+    inputs:
+      - Hasil semua work item sebelumnya
+      - Proposal P3-03 awal
+    outputs:
+      - Proposal otorisasi eksekusi P3-03 final
+      - Semua evidence pendukung
+    acceptance:
+      - Proposal berisi semua informasi yang diperlukan untuk keputusan
+      - Semua evidence terlampir lengkap
+      - Proposal sesuai dengan frozen boundaries
+    dependencies: [WI-P3-03-002, WI-P3-03-003, WI-P3-03-004, WI-P3-03-005]
+    status: PENDING
+
+dependencies_summary:
+  critical_path:
+    - WI-P3-03-001 → WI-P3-03-002 → WI-P3-03-004 → WI-P3-03-006
+  parallel_work:
+    - WI-P3-03-002 dan WI-P3-03-003 dapat berjalan paralel setelah WI-P3-03-001 selesai
+
+estimated_duration: 4-6 jam (total semua work item)

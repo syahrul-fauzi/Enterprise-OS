@@ -1,0 +1,38 @@
+# P3-10 Decision Log — War Room Authorizations
+
+decisions:
+  - id: DEC-P3-08
+    experiment: P3-08
+    decision: GO — Fourth Face Verification
+    timestamp: 2026-11-25
+    scope: Verification on Regulations.ID FACE surface
+    constraints:
+      - No new primitives
+      - No production changes
+      - Architecture delta LOW
+    status: APPROVED — P3-08 CLOSED
+
+  - id: DEC-P3-09
+    experiment: P3-09
+    decision: GO — Fifth Face Verification
+    timestamp: 2026-11-25
+    scope: Verification on fifth independent FACE surface
+    constraints:
+      - No new primitives
+      - No production changes
+      - Architecture delta LOW
+    status: APPROVED — P3-09 CLOSED
+
+  - id: DEC-P3-10
+    experiment: P3-10
+    decision: GO — Cross-FACE Capability Institutionalization
+    timestamp: 2026-11-25
+    scope: Evidence reconciliation, measurement validation, standardization planning
+    constraints:
+      - No new FACE surfaces
+      - No new verification orchestrators
+      - No new EOS primitives
+      - No EOS Core/runtime changes
+      - No .eos-state mutation
+      - No production integration/deployment
+    status: APPROVED — P3-10 CLOSED

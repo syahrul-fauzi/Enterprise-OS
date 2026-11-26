@@ -16,6 +16,8 @@ capabilities:
     alias: strategic.intelligence
   - id: decision-intelligence
     alias: decision.intelligence
+  - id: knowledge-graph
+    alias: knowledge.graph
 workflow:
   definition: runtime/workflow-definition.ts
 context:

@@ -1,66 +1,66 @@
 {
-  "view_id": "governance-view:claims:51b70578d901f565",
-  "view_digest": "51b70578d901f56539b4b1980acf297fe921cff1a5381ed715975120808fdce7",
+  "view_id": "governance-view:claims:2d66da2eb0591adb",
+  "view_digest": "2d66da2eb0591adb14a9eb1dcc1047cb529d455b543f57d33bf64777121501ea",
   "view_kind": "claims",
-  "source_session_id": "governance-session:f7bdbdd2174ecc70",
-  "source_session_digest": "f7bdbdd2174ecc70abf8a2918d8dad9a6e076f075aeeaed6337c88112ab62135",
-  "source_session_lineage_digest": "a2356b016565508db2c1b6bb72ea9f1f00f87995c431fc197b2f2d5d7f0db1e8",
-  "source_claims_digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0",
+  "source_session_id": "governance-session:ae0763dccd0ea5f7",
+  "source_session_digest": "ae0763dccd0ea5f71af7c57e6836a4076c053a9da5f87784f8c1182f9e51a0b3",
+  "source_session_lineage_digest": "221e797fbfa8e4d3fac5e10bcb49fd0bae41491115490b2c9ff47b465777e08b",
+  "source_claims_digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d",
   "status": "PASS",
   "claim_count": 8,
   "violated_law_count": 0,
   "laws_passed": 8,
   "laws_failed": 0,
-  "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+  "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
   "proof_strength": "proof-centric",
   "claims": [
     {
-      "id": "certificate:evidence-package:GraphPurityLaw:4174df50c43831bb:5be2dbdb2423958f",
+      "id": "certificate:evidence-package:GraphPurityLaw:334933feda539955:0c336c96be9aaff6",
       "title": "Observed graph topology must be projected only from execution chain facts, and declared topology must remain registry-derived.",
       "status": "PASS",
-      "digest": "5be2dbdb2423958fe8d91671da2808a942ac64bc372badc9852b987f82dce10d"
+      "digest": "0c336c96be9aaff67cf01cb57534a219e2660207a7fe78b8ecf5b669f3121f47"
     },
     {
-      "id": "certificate:evidence-package:DigestLaw:c467c7a1eaf8de7e:70e1636d9f5faa0b",
+      "id": "certificate:evidence-package:DigestLaw:29de84ec34b74ea7:5053fd949d1297d1",
       "title": "Projection digest must remain content-addressed and match canonical projection content.",
       "status": "PASS",
-      "digest": "70e1636d9f5faa0bf6bfdf82faa351b3d502e65187b2f64d6a244e242209406d"
+      "digest": "5053fd949d1297d152b63d03d74d464796e2362c098c8c55d6f7fd797591b61b"
     },
     {
-      "id": "certificate:evidence-package:SerializerTransparencyLaw:40456743695abe5e:ffd8cac5950927da",
+      "id": "certificate:evidence-package:SerializerTransparencyLaw:154977e130f8607f:87f07bee3004ab86",
       "title": "Serializer round-trip must preserve projection digest and domain identity.",
       "status": "PASS",
-      "digest": "ffd8cac5950927da7581cc11004a67aec8adbf590a8829b6301591e5ecd4f2db"
+      "digest": "87f07bee3004ab861d64a5029e6456aed7af185c0120f6c5fe4a31cc0ac34304"
     },
     {
-      "id": "certificate:evidence-package:StorageTransparencyLaw:02e4306a1bd4ba42:943ca685bc78f101",
+      "id": "certificate:evidence-package:StorageTransparencyLaw:f4092c697727488b:2984bb8741267de0",
       "title": "Projection identity must remain unchanged across equivalent storage representations and locations.",
       "status": "PASS",
-      "digest": "943ca685bc78f101c94582298842fcdad0b0a5fbfec8b2a5fafc217b60757b16"
+      "digest": "2984bb8741267de03141f72a1876c3552b891f26a3e9e174d704c9e6f70bb7f4"
     },
     {
-      "id": "certificate:evidence-package:ReplayLaw:4dee47bb9185cc14:78f8c6e62e9b7e5b",
+      "id": "certificate:evidence-package:ReplayLaw:46dc794236a09fdb:213d964385e1ae53",
       "title": "Replay evidence must pass and remain causally aligned with the materialized ExecutionPlanProjection.",
       "status": "PASS",
-      "digest": "78f8c6e62e9b7e5bc9d03e794bea6904d7af78ac8e6f5392999fef8f148077af"
+      "digest": "213d964385e1ae53a51bc0dc5e3ba38c94d173e5f5a7047f0391c08c149cdb12"
     },
     {
-      "id": "certificate:evidence-package:ProjectionDeterminismLaw:e8ae6a8c2df77170:4976566faeddf0ef",
+      "id": "certificate:evidence-package:ProjectionDeterminismLaw:866ce86e3ffd78c9:75179b2ac4ed5979",
       "title": "Projection digest must remain repeatable across recomputation, serializer round-trip, key-order variation, and generated_at mutation.",
       "status": "PASS",
-      "digest": "4976566faeddf0ef413eefd152d9709257239a58cb8f75acb5defc6d260b2222"
+      "digest": "75179b2ac4ed59796c727a8de9e504bc4578553bd0aa0bae9307ccb48756f2fd"
     },
     {
-      "id": "certificate:evidence-package:DependencyBoundaryLaw:ceffec4d06747a74:be121afe3ebfd67c",
+      "id": "certificate:evidence-package:DependencyBoundaryLaw:164f11bc3e77fe19:b5d32f6c0a0ffb37",
       "title": "Governed modules must respect constitutional dependency boundaries and repeatable repository discovery.",
       "status": "PASS",
-      "digest": "be121afe3ebfd67c7e1db93d8e8e92598e3acce20417989613ce8aa027e0953f"
+      "digest": "b5d32f6c0a0ffb37381853cefe750643f1b3914edf5e7bbefa28b65e8b7f1358"
     },
     {
-      "id": "certificate:evidence-package:DeterminismLaw:9bd506815f0c4f48:d45dcdc738f696bd",
+      "id": "certificate:evidence-package:DeterminismLaw:2faaabfe58db4e18:5fc5c27def6bcda7",
       "title": "Constitution proof digest must remain identical across repeated evaluations for the same canonical input.",
       "status": "PASS",
-      "digest": "d45dcdc738f696bd155b8746d787329410f76f7a40e4ae37f3ffcc211ec24ac2"
+      "digest": "5fc5c27def6bcda7a07e7092896a75c85f97895fdb1cc69c11eef9f7cd20cd08"
     }
   ],
   "view_boundary": "Governance claims view is the application-facing projection of digest-addressed constitutional claims. It remains safe for reporting and dashboard consumers."

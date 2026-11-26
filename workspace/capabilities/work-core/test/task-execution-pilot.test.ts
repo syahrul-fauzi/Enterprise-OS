@@ -4,7 +4,7 @@ process.env.NODE_ENV = 'test';
 
 import { describe, it, expect, beforeEach } from "vitest";
 import { randomUUID } from "crypto";
-import { WorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
+import { WorkRepositoryInMemory, resetWorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
 import { validateTaskPackageBinding } from "../implementation/utils/task-package-binding.utils.js";
 import { safeRecordEvidence } from "../implementation/utils/evidence.utils.js";
 
@@ -25,7 +25,7 @@ describe("G3 — Controlled Task Execution Pilot", () => {
   let testWorkVersion: number;
 
   beforeEach(async () => {
-    await WorkRepositoryInMemory.reset();
+    resetWorkRepositoryInMemory();
     testTenantId = newTenantId();
     testActorId = newActorId();
     testExecutionId = randomUUID();

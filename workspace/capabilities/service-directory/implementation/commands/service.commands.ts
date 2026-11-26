@@ -489,9 +489,10 @@ const ProviderDecisionWithContextSchema = z.object({
 
 type ProviderDecisionCommand = CapabilityCommand<ProviderDecisionWithContextInput, Promise<ProviderDecisionWithContextOutput>>;
 
-export const providerDecisionServiceRequest: ProviderDecisionCommand = {
+export const providerDecisionServiceRequest: ProviderDecisionServiceRequestCommand = {
   kind: "command",
-  name: "service-directory.providerDecisionServiceRequest",
+  capability: "service-directory",
+  name: "providerDecisionServiceRequest",
   version: "2.0.0",
   async execute(input: ProviderDecisionWithContextInput) {
     const parsed = ProviderDecisionWithContextSchema.parse(input);
@@ -582,7 +583,8 @@ export const providerDecisionServiceRequest: ProviderDecisionCommand = {
 // Maintain backward compatibility for existing acceptServiceRequest calls
 export const acceptServiceRequest: AcceptServiceRequestCommand = {
   kind: "command",
-  name: "service-directory.acceptServiceRequest",
+  capability: "service-directory",
+  name: "acceptServiceRequest",
   version: "2.0.0",
   async execute(input: AcceptServiceRequestWithContextInput) {
     // Delegate to new providerDecision command for backward compatibility
@@ -644,7 +646,8 @@ async function switchExecutionFrameForActor(actorId: string, currentFrame?: stri
 
 export const markServiceDelivered: MarkServiceDeliveredCommand = {
   kind: "command",
-  name: "service-directory.markServiceDelivered",
+  capability: "service-directory",
+  name: "markServiceDelivered",
   version: "2.0.0",
   async execute(input: MarkServiceDeliveredWithContextInput) {
     const parsed = MarkServiceDeliveredWithContextSchema.parse(input);
@@ -762,7 +765,8 @@ export const markServiceDelivered: MarkServiceDeliveredCommand = {
 
 export const markServiceVerified: MarkServiceVerifiedCommand = {
   kind: "command",
-  name: "service-directory.markServiceVerified",
+  capability: "service-directory",
+  name: "markServiceVerified",
   version: "2.0.0",
   async execute(input: MarkServiceVerifiedWithContextInput) {
     const parsed = MarkServiceVerifiedWithContextSchema.parse(input);
@@ -882,9 +886,16 @@ export const markServiceVerified: MarkServiceVerifiedCommand = {
   },
 };
 
+export const qualityReviewApprove = {
+  ...markServiceVerified,
+  capability: "quality-review",
+  name: "approve",
+};
+
 export const listServiceRequestsByWorkspace: ListServiceRequestsCommand = {
   kind: "command",
-  name: "service-directory.listByWorkspace",
+  capability: "service-directory",
+  name: "listByWorkspace",
   version: "2.0.0",
   async execute(input: ListServiceRequestsWithContextInput) {
     const parsed = ListServiceRequestsWithContextSchema.parse(input);
@@ -993,7 +1004,8 @@ export const listServiceRequestsByWorkspace: ListServiceRequestsCommand = {
 // W-SVC-002: Work-centric list command (MIGRATION 014 requirement - workId > workspaceId precedence)
 const listServiceRequestsByWork: ListServiceRequestsCommand = {
   kind: "command",
-  name: "service-directory.listByWork",
+  capability: "service-directory",
+  name: "listByWork",
   version: "2.0.0",
   async execute(input: ListServiceRequestsWithContextInput) {
     const parsed = ListServiceRequestsWithContextSchema.parse(input);
@@ -1068,8 +1080,8 @@ type FindServiceRequestByExternalIdOutput = {
 
 export const findServiceRequestByExternalId: CapabilityCommand<FindServiceRequestByExternalIdInput, Promise<FindServiceRequestByExternalIdOutput>> = {
   kind: "command",
-  name: "serviceRequest.findByExternalId",
   capability: "service-directory",
+  name: "serviceRequest.findByExternalId",
   version: "1.0.0",
   async execute(input: FindServiceRequestByExternalIdInput) {
     const { externalId, tenantId, workspaceId, sessionId } = input;
@@ -1172,9 +1184,10 @@ const CustomerAcceptPriceWithContextSchema = z.object({
 
 type CustomerAcceptPriceCommand = CapabilityCommand<CustomerAcceptPriceWithContextInput, Promise<CustomerAcceptPriceWithContextOutput>>;
 
-export const customerAcceptPriceServiceRequest: CustomerAcceptPriceCommand = {
+export const customerAcceptPriceServiceRequest = {
   kind: "command",
-  name: "service-directory.customerAcceptPriceServiceRequest",
+  capability: "service-directory",
+  name: "customerAcceptPriceServiceRequest",
   version: "2.0.0",
   async execute(input: CustomerAcceptPriceWithContextInput) {
     const parsed = CustomerAcceptPriceWithContextSchema.parse(input);
@@ -1246,9 +1259,10 @@ const UpdatePaymentStatusWithContextSchema = z.object({
 
 type UpdatePaymentStatusCommand = CapabilityCommand<UpdatePaymentStatusWithContextInput, Promise<UpdatePaymentStatusWithContextOutput>>;
 
-export const updatePaymentStatusServiceRequest: UpdatePaymentStatusCommand = {
+export const updatePaymentStatusServiceRequest = {
   kind: "command",
-  name: "service-directory.updatePaymentStatusServiceRequest",
+  capability: "service-directory",
+  name: "updatePaymentStatusServiceRequest",
   version: "2.0.0",
   async execute(input: UpdatePaymentStatusWithContextInput) {
     // AC-PILOT-001: Cek status kill switch sebelum memproses pembayaran dan memulai eksekusi
@@ -1344,7 +1358,8 @@ type SettleServiceRequestCommand = CapabilityCommand<SettleServiceRequestWithCon
 
 export const settleServiceRequest: SettleServiceRequestCommand = {
   kind: "command",
-  name: "service-directory.settleServiceRequest",
+  capability: "service-directory",
+  name: "settleServiceRequest",
   version: "2.0.0",
   async execute(input: SettleServiceRequestWithContextInput) {
     const parsed = SettleServiceRequestWithContextSchema.parse(input);
@@ -1868,9 +1883,9 @@ const addServiceToCatalog: CapabilityCommand<{
   workId: string;
 }, { success: boolean; serviceId: string }> = {
   kind: "command",
-  name: "service-catalog.add",
-  capability: "service-directory",
-  version: "1.0.0",
+  name: "add",
+  capability: "service-catalog",
+  version: "2.0.0",
   execute: async (input) => {
     const registry = await getCapabilityRegistry();
     if (!registry?.invoke) throw new Error("[service-catalog.add] Capability registry not available");
@@ -1887,9 +1902,9 @@ const listServiceCatalog: CapabilityCommand<{
   sessionId: string;
 }, { success: boolean; services: any[] }> = {
   kind: "command",
-  name: "service-catalog.list",
-  capability: "service-directory",
-  version: "1.0.0",
+  name: "list",
+  capability: "service-catalog",
+  version: "2.0.0",
   execute: async (input) => {
     // Reuse product-listing repository dari commerce-product yang sudah ada
     const { getProductListingRepositoryInMemory } = await import("../../../commerce-product/implementation/repository/index.js");
@@ -1912,9 +1927,9 @@ const updateServiceInCatalog: CapabilityCommand<{
   workId: string;
 }, { success: boolean; serviceId: string }> = {
   kind: "command",
-  name: "service-catalog.update",
-  capability: "service-directory",
-  version: "1.0.0",
+  name: "update",
+  capability: "service-catalog",
+  version: "2.0.0",
   execute: async (input) => {
     const { getProductListingRepositoryInMemory } = await import("../../../commerce-product/implementation/repository/index.js");
     const productRepo = getProductListingRepositoryInMemory();
@@ -1948,9 +1963,9 @@ const deleteServiceFromCatalog: CapabilityCommand<{
   sessionId: string;
 }, { success: boolean }> = {
   kind: "command",
-  name: "service-catalog.delete",
-  capability: "service-directory",
-  version: "1.0.0",
+  name: "delete",
+  capability: "service-catalog",
+  version: "2.0.0",
   execute: async (input) => {
     const { getProductListingRepositoryInMemory } = await import("../../../commerce-product/implementation/repository/index.js");
     const productRepo = getProductListingRepositoryInMemory();
@@ -1973,7 +1988,7 @@ export const serviceDirectoryCommands: Readonly<Record<string, CapabilityCommand
   "service-directory.acceptServiceRequest": acceptServiceRequest,
   "service-directory.markServiceDelivered": markServiceDelivered,
   "service-directory.markServiceVerified": markServiceVerified, // W-SVC-001: Verification command before settlement
-  "quality-review.approve": markServiceVerified, // MINIMAL FIX: Alias for SMACE-BUSINESS-001 quality review approval
+  "quality-review.approve": qualityReviewApprove, // MINIMAL FIX: Alias for SMACE-BUSINESS-001 quality review approval
   "service-directory.listByWorkspace": listServiceRequestsByWorkspace,
   "service-directory.listByWork": listServiceRequestsByWork,
   "service-directory.getById": getServiceRequestByIdCommand,

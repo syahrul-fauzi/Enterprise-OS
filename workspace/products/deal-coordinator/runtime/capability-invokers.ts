@@ -4,11 +4,15 @@ import {
   mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
+import { registerServiceDiscoveryCommands } from "../../../capabilities/service-discovery/implementation/commands/service-discovery.commands.js";
 
 // Register investment-compliance capability into Deal Coordinator product context
 Object.values(complianceCaseCommands).forEach(command => {
   capabilityRegistry.register(command);
 });
+
+// Register service-discovery capability into Deal Coordinator product context
+registerServiceDiscoveryCommands().catch(console.error);
 
 // Re-export standard Genesis function for backward compatibility
 export const mapMcpPayloadToExecutionEnvelope = mapMcpPayloadToExecutionEnvelopeStandar;

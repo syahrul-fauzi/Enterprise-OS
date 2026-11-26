@@ -2,6 +2,9 @@
 // @ts-nocheck
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry";
+import { registerApiPlatformCapability } from "../implementation/commands/index.js";
+
+registerApiPlatformCapability();
 
 vi.mock('@repo/core-runtime', () => ({
   recordRuntimeInvocation: vi.fn().mockResolvedValue(true),

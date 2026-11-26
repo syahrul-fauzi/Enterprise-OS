@@ -1,12 +1,12 @@
 {
   "report_version": "1.0.0",
-  "report_digest": "a9b1acac37852d24cf855551eb01830adbf9a02d7a174ace51b0fcf6e69f4bf7",
-  "execution_scope": "verify-foundation",
+  "report_digest": "e8edd9bde5c2213f775d5f88508ea7b19f214fbc3b5794fb5ea759c3bad0e9ce",
+  "execution_scope": "verify-constitution",
   "planner_status": "APPLIED",
   "delta_basis": {
     "basis_version": "1.0.0",
-    "previous_source_session_digest": "b5230c1993cbf4021af771fa840197bfc43ffbf96aaf3095c2bb8ee2bdce5436",
-    "previous_source_session_lineage_digest": "a2356b016565508db2c1b6bb72ea9f1f00f87995c431fc197b2f2d5d7f0db1e8",
+    "previous_source_session_digest": "a3249a281f0507c4d5943c50ccb575020b3a537348fe743d4b06d57c71dc1676",
+    "previous_source_session_lineage_digest": "221e797fbfa8e4d3fac5e10bcb49fd0bae41491115490b2c9ff47b465777e08b",
     "source_session_digest_changed": true,
     "source_session_lineage_changed": false,
     "delta_scope_status": "METADATA_ONLY"
@@ -30,41 +30,41 @@
     {
       "node_id": "summary_view",
       "action": "REUSE",
-      "lineage_digest": "d6b2e5402942820a70c8d9ce65dcba168fc628769696cc13694cbb21883c3c4a",
-      "previous_output_digest": "226fb55a9e2e3b4e4462fba28074859dca9342bc9aefbc239c6fe9ee235fe54b",
-      "current_output_digest": "4eb69eea3b47f509630d3100cb33ab7f28c3e94766ae3e27cd453020f895e1fc",
+      "lineage_digest": "c53bfaa40abb3b2326517a5bec476ca28822add301a1fd8a656e07e19b337dff",
+      "previous_output_digest": "3acd8c64ec6b63d5db391a155cb99537c999c3a72cda86431e8d374e06d8b257",
+      "current_output_digest": "d85fe1d272d341d66ab78cb972ebc7163ab19e118900f587bf9ba6416b1d28f5",
       "reason": "Summary view lineage is unchanged and the session delta is metadata-only, so the prior projection is rebound without semantic rematerialization."
     },
     {
       "node_id": "claims_view",
       "action": "REUSE",
-      "lineage_digest": "f5d65003d984fbc2a21ed9bb8c210ede288ec535a72ebb82a1d2a56c58265ae0",
-      "previous_output_digest": "85b1955fbfcaa189e8f054c489137297ddddf91d745f3079578ef8cc8b8cf4fe",
-      "current_output_digest": "51b70578d901f56539b4b1980acf297fe921cff1a5381ed715975120808fdce7",
+      "lineage_digest": "14b931a9fd710167565842d64480646c42bae3d7388bfa251fdfca057d207359",
+      "previous_output_digest": "32d0b1a0bcf5cab7ab4fec2a8c826c214a9b3bc7dc973e500858453e65d72a51",
+      "current_output_digest": "2d66da2eb0591adb14a9eb1dcc1047cb529d455b543f57d33bf64777121501ea",
       "reason": "Claims view lineage is unchanged and the session delta is metadata-only, so the prior projection is rebound without semantic rematerialization."
     },
     {
       "node_id": "health_view",
       "action": "REUSE",
-      "lineage_digest": "bc6ff44cd63448f48aff684fa2641303cf7af08ce8e2bdb7cb0d84c0ea8bacb7",
-      "previous_output_digest": "ebe1773706846c857837a2e93c52a53be2fa22c8e292d0585a7476d6424be5d4",
-      "current_output_digest": "9b9e53d132fb9a8dc4ea7933d48b922a8c8a7c378993a5ab8ad785ea4d5390fc",
+      "lineage_digest": "de8668a57ea637d7c0a249af4998c4d5bc2ae7fec197ed97b8ac42b9f01f32a8",
+      "previous_output_digest": "f3e4521bca750313429d348cadca3e9047b0b7fd494fac42b5fb2062edfe81ea",
+      "current_output_digest": "22edb13b2bc85db364cc36df461bc44b4e1150c43af5e02b831d43b673cba3c8",
       "reason": "Health view lineage is unchanged and the session delta is metadata-only, so the prior projection is rebound without semantic rematerialization."
     },
     {
       "node_id": "dashboard_view",
       "action": "REUSE",
-      "lineage_digest": "ce8968848c299dbb13c9ba6b3f8cbfe2dda7e347560438d83e5627a3b738dae3",
-      "previous_output_digest": "f6537fc34ce1a428716608b4596f9d71914fdb8d7d3e6cd97375af70ffe1a0d8",
-      "current_output_digest": "8beecb4bafdae12c1fa6b499721a0d66b379945b75bca3058d59400ad1898c7f",
+      "lineage_digest": "24d57985fd09a7bf30d22561571040c09ba7ee5b52e937e5ae4a3d9ce15c5ae7",
+      "previous_output_digest": "830b30c030a551f316f88e6dcd6fa76e8feeaba106bd758463c021b6aa63c387",
+      "current_output_digest": "079f38a2b2faec40076937b77b878b6b2e39b13872864699a2f11fc51a9c6613",
       "reason": "Dashboard view lineage is unchanged and the session delta is metadata-only, so the prior projection is rebound without semantic rematerialization."
     },
     {
       "node_id": "read_model_metrics",
       "action": "REMATERIALIZE",
-      "lineage_digest": "90b0dfb1e2626b21013f8f04498d0b151da015c226acfff13e994b1662e3b875",
-      "previous_output_digest": "65b706ed63a8b7edb8bfdb4500c477b230c5828c3a298019d0e26474e0d2a7a4",
-      "current_output_digest": "80a36c440a9209a28b514c69a79c32b7dffd7813ab49c4923473659f654f2ff5",
+      "lineage_digest": "41f5b0d73ce7c9c495eb668cb104bfa3cb78d5b3ce13049a3a36070884949129",
+      "previous_output_digest": "4aa852b155169d5b16dc45c7649cd31a4a5e9d233f0c15fb18d049c2a385f7c4",
+      "current_output_digest": "7c7602f155381682e55e968115d67cb0fb39afc8131efa38aaf6d5a43967106a",
       "reason": "Read-model metrics remain freshly materialized even for metadata-only session deltas so timing and freshness evidence stay execution-accurate while semantic projections are reused."
     }
   ],

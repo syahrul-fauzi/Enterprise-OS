@@ -5,6 +5,36 @@ import type { WorkspaceId, EvidenceBoundary } from "@repo/contracts-core";
 import { validateBoundaryAccess } from "@repo/contracts-core";
 import { safeRecordEvidence } from "@capabilities/work-core/implementation/utils/evidence.utils.js";
 
+export class EvidenceService {
+  async recordRuntimeInvocation(payload: {
+    service: string;
+    method: string;
+    timestamp: string;
+    evidenceHash: string;
+  }): Promise<{ readonly ok: boolean }> {
+    try {
+      return await safeRecordEvidence({
+        workspace_id: 'default' as WorkspaceId,
+        capability: payload.service,
+        command: payload.method,
+        work_id: `invocation-${payload.timestamp}`,
+        tenant_id: 'default',
+        actor_id: 'system',
+        timestamp: payload.timestamp,
+        sessionId: `session-${payload.timestamp}`,
+        evidenceHash: payload.evidenceHash
+      });
+    } catch (_e) {
+      console.warn(`[EVIDENCE] Failed to record runtime invocation: ${(_e as Error).message}`);
+      return { ok: false };
+    }
+  }
+
+  generateEvidenceHash(payload: unknown): string {
+    return `hash-${Date.now()}-${Math.random().toString(36).substring(7)}`;
+  }
+}
+
 export async function safeRecordEvidenceACaaS(payload: {
   workspace_id: WorkspaceId; // Wajib sesuai EOS MASTER EVIDENCE REQUIREMENT
   capability: string;

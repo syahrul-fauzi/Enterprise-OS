@@ -96,6 +96,14 @@
       "types": "./dist/src/runtime-isolation.d.ts",
       "default": "./dist/src/runtime-isolation.js"
     },
+    "./execution-continuity": {
+      "types": "./dist/src/execution-continuity.d.ts",
+      "default": "./dist/src/execution-continuity.js"
+    },
+    "./execution-continuity.js": {
+      "types": "./dist/src/execution-continuity.d.ts",
+      "default": "./dist/src/execution-continuity.js"
+    },
     "./workspace-session": {
       "types": "./dist/src/workspace-session.d.ts",
       "default": "./dist/src/workspace-session.js"

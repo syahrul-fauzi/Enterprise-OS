@@ -48,7 +48,30 @@ export const capabilityRegistry = {
     const key = `${capability}.${name}`;
     const command = capabilityCommands.get(key);
     if (!command) throw new Error(`Command not found: ${key}`);
-    console.log(`[capabilityRegistry] Executing command: ${key}`);
-    return command.execute(input, context);
+    
+    const executionId = randomUUID();
+    const productId = context.productId || "default";
+    const actorId = context.actorId || "system";
+    
+    console.log(`[capabilityRegistry] Executing command: ${key} (executionId: ${executionId})`);
+    
+    try {
+      // Catat status awal eksekusi
+      const { ExecutionStatusRepository } = await import("@repo/core-runtime/execution-status.js");
+      await ExecutionStatusRepository.setStatus(executionId, "loading", actorId, productId);
+      
+      // Jalankan command
+      const result = await command.execute(input, { ...context, executionId });
+      
+      // Catat status selesai eksekusi
+      await ExecutionStatusRepository.setStatus(executionId, "completed", actorId, productId);
+      
+      return { ...result, executionId };
+    } catch (error) {
+      // Catat status gagal eksekusi
+      const { ExecutionStatusRepository } = await import("@repo/core-runtime/execution-status.js");
+      await ExecutionStatusRepository.setStatus(executionId, "failed", actorId, productId);
+      throw error;
+    }
   }
 };

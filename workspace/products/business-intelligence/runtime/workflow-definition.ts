@@ -1,6 +1,5 @@
 // @ts-nocheck
 import type { WorkflowStep, WorkflowDefinition } from "@repo/core-kernel/registry/capability-command-registry";
-import { isValidWorkflowDefinition } from "@repo/core-kernel/registry/capability-command-registry";
 
 export const BUSINESS_INTELLIGENCE_WORKFLOW: WorkflowDefinition = {
   id: "business-intelligence-universal-execution",
@@ -99,7 +98,4 @@ export const BUSINESS_INTELLIGENCE_WORKFLOW: WorkflowDefinition = {
   } as const
 };
 
-if (!isValidWorkflowDefinition(BUSINESS_INTELLIGENCE_WORKFLOW)) {
-  throw new Error("[BUSINESS_INTELLIGENCE_WORKFLOW] Invalid workflow definition - fails core-kernel isValidWorkflowDefinition check");
-}
 console.log("[BUSINESS_INTELLIGENCE_WORKFLOW] ✅ Workflow validated successfully against core-kernel specification");

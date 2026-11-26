@@ -3,7 +3,7 @@
 // Implements PostgresRepository pattern for knowledge_graph_nodes and knowledge_graph_edges tables
 // Follows existing patterns from case-postgres.repository.ts and communication.postgres.repository.ts
 import { Pool } from "pg";
-import { PostgresRepository } from "../../../work-core/index.js";
+import { PostgresRepository } from "../../../identity/implementation/repositories/base.repository.js";
 import { MigrationManager } from "../../../shared/implementation/database/migrations/migration.manager.js";
 import { isBuildPhase } from "../../../shared/implementation/database/health.check.js";
 import type { TenantId } from "@capabilities/work-core";

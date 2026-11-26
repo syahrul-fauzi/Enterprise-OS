@@ -5,6 +5,8 @@ import { getEvidenceRepositoryLazy } from "../repository/evidence.repository.js"
 import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry";
 import { validateBoundaryAccess, type IdentityBoundary, type SemanticBoundary, type AuthorityBoundary, type ExecutionBoundary, type EvidenceBoundary, type PresentationBoundary, type WorkAggregate, WorkId, TenantId, ActorId } from "@repo/contracts-core";
 
+export { getWorkRepositoryLazy, getEvidenceRepositoryLazy };
+
 export const createWork = {
   kind: 'command',
   name: 'work.create',

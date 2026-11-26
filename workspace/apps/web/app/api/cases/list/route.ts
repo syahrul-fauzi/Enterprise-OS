@@ -61,7 +61,7 @@ export async function GET(request: Request) {
 
     // SLIC-003: Gunakan listByWorkIds yang sudah diupdate dengan context filtering (gantikan list-cases-for-tenant yang deprecated)
     // Pertama, ambil semua Work yang terdaftar di workspace saat ini (sesuai model work-centric: workId > workspaceId > tenantId)
-    const canonicalWorks = getAllWorksForWorkspace(session.workspaceId);
+    const canonicalWorks = await getAllWorksForWorkspace(session.workspaceId);
     const workIds = canonicalWorks.map((work: CanonicalWorkRecord) => work.workId);
     console.log(`[GET /api/cases/list] Found ${workIds.length} works in workspace ${session.workspaceId}: ${workIds.join(", ")}`);
     

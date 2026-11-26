@@ -1,7 +1,7 @@
 [
   {
-    "result_id": "law-result:GraphPurityLaw:2063b2a3da5437e2",
-    "result_digest": "2063b2a3da5437e2d9af570c25582725f1dc93c34c687393a57ff4647f379ea3",
+    "result_id": "law-result:GraphPurityLaw:5105763b25e5df46",
+    "result_digest": "5105763b25e5df4628c1c7cf09c6963f9675f04a4112222e91bd03f13d1026fc",
     "law": {
       "law_id": "GraphPurityLaw",
       "description": "Observed graph topology must be projected only from execution chain facts, and declared topology must remain registry-derived."
@@ -13,10 +13,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -25,8 +25,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:GraphPurityLaw:263ba682ca7c100e",
-      "proof_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
+      "proof_id": "proof:GraphPurityLaw:fe3d151adff3876a",
+      "proof_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
       "artifact_key": "graph_purity_certificate",
       "deterministic": null,
       "replayable": null,
@@ -40,7 +40,7 @@
     },
     "evidence": {
       "artifact": {
-        "certificate_id": "graph-purity:e1678cdf052a59c4",
+        "certificate_id": "graph-purity:f4c8b68e8a6c26a0",
         "status": "PASS",
         "violation_count": 0,
         "observed_edge_count": 348,
@@ -84,8 +84,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:DigestLaw:87105567aac9e14f",
-    "result_digest": "87105567aac9e14fb4440de2f9ad738a2c8f585f8a00596320081287325b5f01",
+    "result_id": "law-result:DigestLaw:cfb9f35f7bae19f1",
+    "result_digest": "cfb9f35f7bae19f18faa4e830590871266510c0191d0924b71218d0c17f16d7b",
     "law": {
       "law_id": "DigestLaw",
       "description": "Projection digest must remain content-addressed and match canonical projection content."
@@ -97,10 +97,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -109,8 +109,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:DigestLaw:3df0feb32cddeb9b",
-      "proof_digest": "3df0feb32cddeb9b969046c79cc2833eb4c5f13e7df156b5346be69f4c018069",
+      "proof_id": "proof:DigestLaw:e4bc33388a8966b0",
+      "proof_digest": "e4bc33388a8966b0556cf621a5e1345d704a01b21d783b507a26341e5f722f3e",
       "artifact_key": "projection_digest_certificates",
       "deterministic": null,
       "replayable": null,
@@ -130,19 +130,19 @@
           "storage_locator": "foundation.execution_graph:execution-graph.json",
           "replica_storage_locator": "replica://foundation.execution_graph:execution-graph.json",
           "projection_type": "ExecutionGraphProjection",
-          "projection_id": "ExecutionGraphProjection:3d326b58dc8fb0ae",
-          "projection_digest": "3d326b58dc8fb0ae140eda208b34435d76284846b857aac87f3d3fdf7e7f0977",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "ExecutionGraphProjection:65ddbc7c7749fe7a",
+          "projection_digest": "65ddbc7c7749fe7a8547c05435472b2e1f0972473a9b6dfbc15065b369f9c04e",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "artifact_registry",
               "source_ref": "artifact_registry:artifacts",
-              "source_digest": "ad2adbe73597e79338f550d289ffe499e86ac7d609654953ee5aeb0e64e24a3b"
+              "source_digest": "f191e472c4aafad450ded0910033efd14f91eb3fe3f889c1ebcd57efd2b7ae0b"
             },
             {
               "source_type": "execution_evidence",
               "source_ref": "artifact_registry:execution_evidence",
-              "source_digest": "b22f8bd8fef809f7022b7ebf7d3e13a821ac10d354755d3cd21b517ffb049d15"
+              "source_digest": "d764c3305cfa7215d011a2c981d0ef13c29d563bd9457355cac6067a0068d553"
             },
             {
               "source_type": "execution_chain",
@@ -152,7 +152,7 @@
             {
               "source_type": "planner_signature",
               "source_ref": "artifact_registry:planner_signatures",
-              "source_digest": "72d60c881118087225101fbef260e5d15ba7a3c818baa0cfaa2048aa44ef8de8"
+              "source_digest": "ddd3c0aaf2f9bebb4246ccfe44d1b6f3b70b6ba6e8c70607463ae3ce0d935704"
             }
           ],
           "violations": [],
@@ -177,7 +177,7 @@
           "projection_type": "TopologyDriftProjection",
           "projection_id": "TopologyDriftProjection:010da89de42998e1",
           "projection_digest": "010da89de42998e12cac241eee1777ca9372194dacd19660a4d4924f9d017b50",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_chain",
@@ -215,19 +215,19 @@
           "storage_locator": "foundation.architecture_trend:architecture-trend.json",
           "replica_storage_locator": "replica://foundation.architecture_trend:architecture-trend.json",
           "projection_type": "TrendProjection",
-          "projection_id": "TrendProjection:91f2418fd774857b",
-          "projection_digest": "91f2418fd774857b86c5cb031aba03901eec05b56678f93c0274f6730a9529d4",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "TrendProjection:c53d7435a671adfc",
+          "projection_digest": "c53d7435a671adfc8d7c17e886a215d651ea5cdacb200ce73dc422ae42bfbe04",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
+            {
+              "source_type": "foundation_metrics",
+              "source_ref": "epoch-049",
+              "source_digest": "1aa8ef83bb10e50fb853ce420ee2bc8a6e5cd88aa511bb72f5baf0b027a64617"
+            },
             {
               "source_type": "foundation_metrics",
               "source_ref": "epoch-048",
               "source_digest": "58a4344ea27581ae380633821aed2683fa1698b31af0c0310f0e4b5eeecc9a95"
-            },
-            {
-              "source_type": "foundation_metrics",
-              "source_ref": "epoch-047",
-              "source_digest": "ff3ff25019cfca8c16028842a59fbb2b7e505f8578ab704168126fb047986e5c"
             }
           ],
           "violations": [],
@@ -252,7 +252,7 @@
           "projection_type": "ExecutionPlanProjection",
           "projection_id": "ExecutionPlanProjection:185205ff77a90521",
           "projection_digest": "185205ff77a9052145fdeefb6acd634db13a75bf05f0055d94b93caaddd4df35",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "planner_descriptor",
@@ -292,7 +292,7 @@
           "projection_type": "ExecutionChainProjection",
           "projection_id": "ExecutionChainProjection:faa311186e56c5ca",
           "projection_digest": "faa311186e56c5ca2504dc8d48b400bba7d238c1b87fcba56d0ceec5d9bae0d7",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "runtime_invocation_evidence",
@@ -332,7 +332,7 @@
           "projection_type": "ExecutionTimelineProjection",
           "projection_id": "ExecutionTimelineProjection:e562e6c41b34d0ca",
           "projection_digest": "e562e6c41b34d0ca9d04d03b943b4d703e5c1eab502fce6e5299cc965e9794e9",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_plan",
@@ -369,8 +369,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:SerializerTransparencyLaw:ed7576caf6a7cb29",
-    "result_digest": "ed7576caf6a7cb298a656016da8e2a14c901a664d0dffdf6dd9dec4da9cce072",
+    "result_id": "law-result:SerializerTransparencyLaw:b5de387c7279ec5f",
+    "result_digest": "b5de387c7279ec5ff09b582d07ed62a4ab0cff77d3d438292318c0e79f7c7b9c",
     "law": {
       "law_id": "SerializerTransparencyLaw",
       "description": "Serializer round-trip must preserve projection digest and domain identity."
@@ -382,10 +382,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -394,8 +394,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:SerializerTransparencyLaw:4a02aee43076b961",
-      "proof_digest": "4a02aee43076b961cf7fcda4eb2be68b930dc814b4e5742fe95295904398876e",
+      "proof_id": "proof:SerializerTransparencyLaw:5a7cc40a4f37f28c",
+      "proof_digest": "5a7cc40a4f37f28c7aeb8b03a20ddbd461ec41c9cf4a7ceaa0de7d92be83ff2b",
       "artifact_key": "serializer_transparency_certificates",
       "deterministic": null,
       "replayable": null,
@@ -415,19 +415,19 @@
           "storage_locator": "foundation.execution_graph:execution-graph.json",
           "replica_storage_locator": "replica://foundation.execution_graph:execution-graph.json",
           "projection_type": "ExecutionGraphProjection",
-          "projection_id": "ExecutionGraphProjection:3d326b58dc8fb0ae",
-          "projection_digest": "3d326b58dc8fb0ae140eda208b34435d76284846b857aac87f3d3fdf7e7f0977",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "ExecutionGraphProjection:65ddbc7c7749fe7a",
+          "projection_digest": "65ddbc7c7749fe7a8547c05435472b2e1f0972473a9b6dfbc15065b369f9c04e",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "artifact_registry",
               "source_ref": "artifact_registry:artifacts",
-              "source_digest": "ad2adbe73597e79338f550d289ffe499e86ac7d609654953ee5aeb0e64e24a3b"
+              "source_digest": "f191e472c4aafad450ded0910033efd14f91eb3fe3f889c1ebcd57efd2b7ae0b"
             },
             {
               "source_type": "execution_evidence",
               "source_ref": "artifact_registry:execution_evidence",
-              "source_digest": "b22f8bd8fef809f7022b7ebf7d3e13a821ac10d354755d3cd21b517ffb049d15"
+              "source_digest": "d764c3305cfa7215d011a2c981d0ef13c29d563bd9457355cac6067a0068d553"
             },
             {
               "source_type": "execution_chain",
@@ -437,7 +437,7 @@
             {
               "source_type": "planner_signature",
               "source_ref": "artifact_registry:planner_signatures",
-              "source_digest": "72d60c881118087225101fbef260e5d15ba7a3c818baa0cfaa2048aa44ef8de8"
+              "source_digest": "ddd3c0aaf2f9bebb4246ccfe44d1b6f3b70b6ba6e8c70607463ae3ce0d935704"
             }
           ],
           "violations": [],
@@ -462,7 +462,7 @@
           "projection_type": "TopologyDriftProjection",
           "projection_id": "TopologyDriftProjection:010da89de42998e1",
           "projection_digest": "010da89de42998e12cac241eee1777ca9372194dacd19660a4d4924f9d017b50",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_chain",
@@ -500,19 +500,19 @@
           "storage_locator": "foundation.architecture_trend:architecture-trend.json",
           "replica_storage_locator": "replica://foundation.architecture_trend:architecture-trend.json",
           "projection_type": "TrendProjection",
-          "projection_id": "TrendProjection:91f2418fd774857b",
-          "projection_digest": "91f2418fd774857b86c5cb031aba03901eec05b56678f93c0274f6730a9529d4",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "TrendProjection:c53d7435a671adfc",
+          "projection_digest": "c53d7435a671adfc8d7c17e886a215d651ea5cdacb200ce73dc422ae42bfbe04",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
+            {
+              "source_type": "foundation_metrics",
+              "source_ref": "epoch-049",
+              "source_digest": "1aa8ef83bb10e50fb853ce420ee2bc8a6e5cd88aa511bb72f5baf0b027a64617"
+            },
             {
               "source_type": "foundation_metrics",
               "source_ref": "epoch-048",
               "source_digest": "58a4344ea27581ae380633821aed2683fa1698b31af0c0310f0e4b5eeecc9a95"
-            },
-            {
-              "source_type": "foundation_metrics",
-              "source_ref": "epoch-047",
-              "source_digest": "ff3ff25019cfca8c16028842a59fbb2b7e505f8578ab704168126fb047986e5c"
             }
           ],
           "violations": [],
@@ -537,7 +537,7 @@
           "projection_type": "ExecutionPlanProjection",
           "projection_id": "ExecutionPlanProjection:185205ff77a90521",
           "projection_digest": "185205ff77a9052145fdeefb6acd634db13a75bf05f0055d94b93caaddd4df35",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "planner_descriptor",
@@ -577,7 +577,7 @@
           "projection_type": "ExecutionChainProjection",
           "projection_id": "ExecutionChainProjection:faa311186e56c5ca",
           "projection_digest": "faa311186e56c5ca2504dc8d48b400bba7d238c1b87fcba56d0ceec5d9bae0d7",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "runtime_invocation_evidence",
@@ -617,7 +617,7 @@
           "projection_type": "ExecutionTimelineProjection",
           "projection_id": "ExecutionTimelineProjection:e562e6c41b34d0ca",
           "projection_digest": "e562e6c41b34d0ca9d04d03b943b4d703e5c1eab502fce6e5299cc965e9794e9",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_plan",
@@ -654,8 +654,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:StorageTransparencyLaw:30a53b6974139d77",
-    "result_digest": "30a53b6974139d776a89506eac11d42dd750e879ccf292c80b4af58c4641a649",
+    "result_id": "law-result:StorageTransparencyLaw:36f08bb43ab4f396",
+    "result_digest": "36f08bb43ab4f396a34cfee07172956b13908dc246b908f5e42f0a4952c7262a",
     "law": {
       "law_id": "StorageTransparencyLaw",
       "description": "Projection identity must remain unchanged across equivalent storage representations and locations."
@@ -667,10 +667,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -679,8 +679,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:StorageTransparencyLaw:e439b5c64bae99bf",
-      "proof_digest": "e439b5c64bae99bf9c8412d32918a9c6a60ce2208b4caa3c2cf72e803f5b102e",
+      "proof_id": "proof:StorageTransparencyLaw:c84153545b5a2d97",
+      "proof_digest": "c84153545b5a2d97c002a8316e40192818b64006e3c7b90058dbb83180c8e7ae",
       "artifact_key": "storage_transparency_certificates",
       "deterministic": null,
       "replayable": null,
@@ -700,19 +700,19 @@
           "storage_locator": "foundation.execution_graph:execution-graph.json",
           "replica_storage_locator": "replica://foundation.execution_graph:execution-graph.json",
           "projection_type": "ExecutionGraphProjection",
-          "projection_id": "ExecutionGraphProjection:3d326b58dc8fb0ae",
-          "projection_digest": "3d326b58dc8fb0ae140eda208b34435d76284846b857aac87f3d3fdf7e7f0977",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "ExecutionGraphProjection:65ddbc7c7749fe7a",
+          "projection_digest": "65ddbc7c7749fe7a8547c05435472b2e1f0972473a9b6dfbc15065b369f9c04e",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "artifact_registry",
               "source_ref": "artifact_registry:artifacts",
-              "source_digest": "ad2adbe73597e79338f550d289ffe499e86ac7d609654953ee5aeb0e64e24a3b"
+              "source_digest": "f191e472c4aafad450ded0910033efd14f91eb3fe3f889c1ebcd57efd2b7ae0b"
             },
             {
               "source_type": "execution_evidence",
               "source_ref": "artifact_registry:execution_evidence",
-              "source_digest": "b22f8bd8fef809f7022b7ebf7d3e13a821ac10d354755d3cd21b517ffb049d15"
+              "source_digest": "d764c3305cfa7215d011a2c981d0ef13c29d563bd9457355cac6067a0068d553"
             },
             {
               "source_type": "execution_chain",
@@ -722,7 +722,7 @@
             {
               "source_type": "planner_signature",
               "source_ref": "artifact_registry:planner_signatures",
-              "source_digest": "72d60c881118087225101fbef260e5d15ba7a3c818baa0cfaa2048aa44ef8de8"
+              "source_digest": "ddd3c0aaf2f9bebb4246ccfe44d1b6f3b70b6ba6e8c70607463ae3ce0d935704"
             }
           ],
           "violations": [],
@@ -742,7 +742,7 @@
           "projection_type": "TopologyDriftProjection",
           "projection_id": "TopologyDriftProjection:010da89de42998e1",
           "projection_digest": "010da89de42998e12cac241eee1777ca9372194dacd19660a4d4924f9d017b50",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_chain",
@@ -775,19 +775,19 @@
           "storage_locator": "foundation.architecture_trend:architecture-trend.json",
           "replica_storage_locator": "replica://foundation.architecture_trend:architecture-trend.json",
           "projection_type": "TrendProjection",
-          "projection_id": "TrendProjection:91f2418fd774857b",
-          "projection_digest": "91f2418fd774857b86c5cb031aba03901eec05b56678f93c0274f6730a9529d4",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "TrendProjection:c53d7435a671adfc",
+          "projection_digest": "c53d7435a671adfc8d7c17e886a215d651ea5cdacb200ce73dc422ae42bfbe04",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
+            {
+              "source_type": "foundation_metrics",
+              "source_ref": "epoch-049",
+              "source_digest": "1aa8ef83bb10e50fb853ce420ee2bc8a6e5cd88aa511bb72f5baf0b027a64617"
+            },
             {
               "source_type": "foundation_metrics",
               "source_ref": "epoch-048",
               "source_digest": "58a4344ea27581ae380633821aed2683fa1698b31af0c0310f0e4b5eeecc9a95"
-            },
-            {
-              "source_type": "foundation_metrics",
-              "source_ref": "epoch-047",
-              "source_digest": "ff3ff25019cfca8c16028842a59fbb2b7e505f8578ab704168126fb047986e5c"
             }
           ],
           "violations": [],
@@ -807,7 +807,7 @@
           "projection_type": "ExecutionPlanProjection",
           "projection_id": "ExecutionPlanProjection:185205ff77a90521",
           "projection_digest": "185205ff77a9052145fdeefb6acd634db13a75bf05f0055d94b93caaddd4df35",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "planner_descriptor",
@@ -842,7 +842,7 @@
           "projection_type": "ExecutionChainProjection",
           "projection_id": "ExecutionChainProjection:faa311186e56c5ca",
           "projection_digest": "faa311186e56c5ca2504dc8d48b400bba7d238c1b87fcba56d0ceec5d9bae0d7",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "runtime_invocation_evidence",
@@ -877,7 +877,7 @@
           "projection_type": "ExecutionTimelineProjection",
           "projection_id": "ExecutionTimelineProjection:e562e6c41b34d0ca",
           "projection_digest": "e562e6c41b34d0ca9d04d03b943b4d703e5c1eab502fce6e5299cc965e9794e9",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "generated_from": [
             {
               "source_type": "execution_plan",
@@ -909,8 +909,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:ReplayLaw:0fab768d661e84af",
-    "result_digest": "0fab768d661e84af8a66f412e38d3d15c33032a7d051038c1e7dc8aab5d94933",
+    "result_id": "law-result:ReplayLaw:db78ef6adf342a09",
+    "result_digest": "db78ef6adf342a098a6cc21c929a29e211251714189886d0e46a0f6d8baf0417",
     "law": {
       "law_id": "ReplayLaw",
       "description": "Replay evidence must pass and remain causally aligned with the materialized ExecutionPlanProjection."
@@ -922,10 +922,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -934,8 +934,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:ReplayLaw:1f12d1ba1c48b029",
-      "proof_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
+      "proof_id": "proof:ReplayLaw:c9a5c0b8cc7d1656",
+      "proof_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
       "artifact_key": "replay_certificates",
       "deterministic": null,
       "replayable": true,
@@ -957,7 +957,7 @@
           "plan_id": "plan::lawyershub.workspace.default::11dd818f",
           "plan_digest": "11dd818f",
           "plan_instance_id": "pi:9249964e7236032f",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -987,8 +987,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:ProjectionDeterminismLaw:6e2a877e13414c2c",
-    "result_digest": "6e2a877e13414c2cb6cba2920d4da74eeced0e43afe8bb01e7a69a36dc234b5c",
+    "result_id": "law-result:ProjectionDeterminismLaw:2391f393002a3ac3",
+    "result_digest": "2391f393002a3ac31c755768c1badbadef4d9978dbbe87242c799766a1c2fad7",
     "law": {
       "law_id": "ProjectionDeterminismLaw",
       "description": "Projection digest must remain repeatable across recomputation, serializer round-trip, key-order variation, and generated_at mutation."
@@ -1000,10 +1000,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -1012,8 +1012,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:ProjectionDeterminismLaw:13b2537d4c2f8bed",
-      "proof_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430",
+      "proof_id": "proof:ProjectionDeterminismLaw:3574779cb28f502c",
+      "proof_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3",
       "artifact_key": "projection_determinism_certificates",
       "deterministic": null,
       "replayable": null,
@@ -1033,10 +1033,10 @@
           "storage_locator": "foundation.execution_graph:execution-graph.json",
           "replica_storage_locator": "replica://foundation.execution_graph:execution-graph.json",
           "projection_type": "ExecutionGraphProjection",
-          "projection_id": "ExecutionGraphProjection:3d326b58dc8fb0ae",
-          "projection_digest": "3d326b58dc8fb0ae140eda208b34435d76284846b857aac87f3d3fdf7e7f0977",
-          "proof_digest": "b4893648738c0a4badf3443475ed78665e72c3099acc991495c5a3235e374381",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "ExecutionGraphProjection:65ddbc7c7749fe7a",
+          "projection_digest": "65ddbc7c7749fe7a8547c05435472b2e1f0972473a9b6dfbc15065b369f9c04e",
+          "proof_digest": "b53ba7639c22fc22fd196770ef3b3ca11dadbc4e5d9bde0da67a537b20e1b3a7",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1075,7 +1075,7 @@
           "projection_id": "TopologyDriftProjection:010da89de42998e1",
           "projection_digest": "010da89de42998e12cac241eee1777ca9372194dacd19660a4d4924f9d017b50",
           "proof_digest": "b322404acbcd3ef10af028bc5285d06b2d22399377c5faee7081762f6496e155",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1111,10 +1111,10 @@
           "storage_locator": "foundation.architecture_trend:architecture-trend.json",
           "replica_storage_locator": "replica://foundation.architecture_trend:architecture-trend.json",
           "projection_type": "TrendProjection",
-          "projection_id": "TrendProjection:91f2418fd774857b",
-          "projection_digest": "91f2418fd774857b86c5cb031aba03901eec05b56678f93c0274f6730a9529d4",
-          "proof_digest": "d82337c260151c414da8407c7e546050e8e3de0fdc8793d07190043c9344a330",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "projection_id": "TrendProjection:c53d7435a671adfc",
+          "projection_digest": "c53d7435a671adfc8d7c17e886a215d651ea5cdacb200ce73dc422ae42bfbe04",
+          "proof_digest": "a26ee9445c2bf555b4d304af1b1484b0e4ee380e07d0f7e087d598e5161b2448",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1153,7 +1153,7 @@
           "projection_id": "ExecutionPlanProjection:185205ff77a90521",
           "projection_digest": "185205ff77a9052145fdeefb6acd634db13a75bf05f0055d94b93caaddd4df35",
           "proof_digest": "eec1ac0cfb54a4e03858bcbf521cac662e6cf90b275e75208682a1dc15def8a0",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1192,7 +1192,7 @@
           "projection_id": "ExecutionChainProjection:faa311186e56c5ca",
           "projection_digest": "faa311186e56c5ca2504dc8d48b400bba7d238c1b87fcba56d0ceec5d9bae0d7",
           "proof_digest": "9bc48f73cdb69b5d48647ea077284e6a6612660f3292e1de5293a65c730c031d",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1231,7 +1231,7 @@
           "projection_id": "ExecutionTimelineProjection:e562e6c41b34d0ca",
           "projection_digest": "e562e6c41b34d0ca9d04d03b943b4d703e5c1eab502fce6e5299cc965e9794e9",
           "proof_digest": "aa3cc5fff0d7a9265b57952c3364c810c10fdccc8ceb8633f31a237f0cf606c9",
-          "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
+          "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
           "violations": [],
           "checks": [
             {
@@ -1266,8 +1266,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:DependencyBoundaryLaw:e2fe9e86ae1da980",
-    "result_digest": "e2fe9e86ae1da980e551bb611fea7163cc7a02615c4fe0960787fc51336a82ad",
+    "result_id": "law-result:DependencyBoundaryLaw:d64f21366b2e8793",
+    "result_digest": "d64f21366b2e8793423bdd529b8842e8c64e7bf98a5db9a4a560f55a5c106ac9",
     "law": {
       "law_id": "DependencyBoundaryLaw",
       "description": "Governed modules must respect constitutional dependency boundaries and repeatable repository discovery."
@@ -1279,10 +1279,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -1291,15 +1291,15 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:DependencyBoundaryLaw:f84842ddd9b9d3b0",
-      "proof_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
+      "proof_id": "proof:DependencyBoundaryLaw:8085eff3ff4f6711",
+      "proof_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
       "artifact_key": "dependency_constitution",
       "deterministic": null,
       "replayable": null,
       "duration_ms": null,
       "observations": {
         "artifact_kind": "record",
-        "check_count": 141,
+        "check_count": 163,
         "violation_count": 0
       },
       "reason": "DependencyBoundaryLaw satisfied its predicate for the evaluated evidence set."
@@ -1370,29 +1370,35 @@
           }
         ],
         "graph": {
-          "governed_module_count": 140,
-          "import_edge_count": 217,
+          "governed_module_count": 162,
+          "import_edge_count": 250,
           "module_kind_counts": {
-            "command_adapter": 13,
+            "command_adapter": 16,
             "composition_surface": 10,
             "constitution_engine": 2,
             "projection_api": 1,
             "projection_builder": 2,
             "projection_domain": 1,
             "registry_surface": 1,
-            "repo_surface": 101,
+            "repo_surface": 120,
             "runtime_surface": 1,
             "serializer": 1,
             "storage_catalog": 2,
             "tooling_support": 5
           },
-          "discovery_digest": "771e19a097a13b1ab068f04651924aba452d19f8a88e9439d4e1076c408ac8ba",
-          "discovery_module_count": 140,
+          "discovery_digest": "9724fa7198d312606b6b7c33dfb64f1b411e37194047c4a447fddc2b6709e07e",
+          "discovery_module_count": 162,
           "modules": [
+            {
+              "module_id": "tooling-eos-cli:commands/bootstrap",
+              "module_kind": "command_adapter",
+              "import_count": 5,
+              "governed_dependency_count": 0
+            },
             {
               "module_id": "tooling-eos-cli:commands/capability-registry",
               "module_kind": "command_adapter",
-              "import_count": 4,
+              "import_count": 5,
               "governed_dependency_count": 1
             },
             {
@@ -1400,6 +1406,12 @@
               "module_kind": "command_adapter",
               "import_count": 6,
               "governed_dependency_count": 1
+            },
+            {
+              "module_id": "tooling-eos-cli:commands/doctor",
+              "module_kind": "command_adapter",
+              "import_count": 14,
+              "governed_dependency_count": 2
             },
             {
               "module_id": "tooling-eos-cli:commands/execution",
@@ -1420,22 +1432,28 @@
               "governed_dependency_count": 2
             },
             {
+              "module_id": "tooling-eos-cli:commands/package-install",
+              "module_kind": "command_adapter",
+              "import_count": 12,
+              "governed_dependency_count": 1
+            },
+            {
               "module_id": "tooling-eos-cli:commands/query",
               "module_kind": "command_adapter",
-              "import_count": 1,
+              "import_count": 2,
               "governed_dependency_count": 0
             },
             {
               "module_id": "tooling-eos-cli:commands/status",
               "module_kind": "command_adapter",
-              "import_count": 1,
+              "import_count": 2,
               "governed_dependency_count": 1
             },
             {
               "module_id": "tooling-eos-cli:commands/typecheck-classifier",
               "module_kind": "command_adapter",
-              "import_count": 4,
-              "governed_dependency_count": 0
+              "import_count": 3,
+              "governed_dependency_count": 1
             },
             {
               "module_id": "tooling-eos-cli:commands/verify-constitution",
@@ -1531,7 +1549,7 @@
               "module_id": "core-constitution:engine",
               "module_kind": "constitution_engine",
               "import_count": 3,
-              "governed_dependency_count": 1
+              "governed_dependency_count": 0
             },
             {
               "module_id": "core-constitution:index",
@@ -1594,34 +1612,10 @@
               "governed_dependency_count": 0
             },
             {
-              "module_id": "core-kernel:digest-engine",
-              "module_kind": "repo_surface",
-              "import_count": 1,
-              "governed_dependency_count": 0
-            },
-            {
-              "module_id": "core-kernel:digest-engine.js",
-              "module_kind": "repo_surface",
-              "import_count": 1,
-              "governed_dependency_count": 0
-            },
-            {
               "module_id": "core-kernel:index",
               "module_kind": "repo_surface",
-              "import_count": 10,
-              "governed_dependency_count": 5
-            },
-            {
-              "module_id": "core-kernel:registry/capability-command-registry",
-              "module_kind": "repo_surface",
-              "import_count": 3,
-              "governed_dependency_count": 0
-            },
-            {
-              "module_id": "core-kernel:session/workspace-session",
-              "module_kind": "repo_surface",
-              "import_count": 2,
-              "governed_dependency_count": 0
+              "import_count": 14,
+              "governed_dependency_count": 1
             },
             {
               "module_id": "core-predicate-registry:index",
@@ -1686,14 +1680,14 @@
             {
               "module_id": "core-registry-resolver:index",
               "module_kind": "repo_surface",
-              "import_count": 9,
-              "governed_dependency_count": 5
+              "import_count": 10,
+              "governed_dependency_count": 6
             },
             {
               "module_id": "core-registry-resolver:interfaces",
               "module_kind": "repo_surface",
-              "import_count": 2,
-              "governed_dependency_count": 2
+              "import_count": 1,
+              "governed_dependency_count": 1
             },
             {
               "module_id": "core-registry-resolver:schema",
@@ -1876,6 +1870,42 @@
               "governed_dependency_count": 1
             },
             {
+              "module_id": "presentation-experience:my-reality/hooks/useActivityFeed",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-experience:my-reality/hooks/useAvailableCapabilities",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-experience:my-reality/hooks/useExecutionStatus",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-experience:my-reality/hooks/useInsightFeed",
+              "module_kind": "repo_surface",
+              "import_count": 2,
+              "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-experience:my-reality/hooks/useProductQuickActions",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-experience:my-reality/hooks/useRealitySignals",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
               "module_id": "presentation-experience:my-reality/MyRealityController",
               "module_kind": "repo_surface",
               "import_count": 3,
@@ -1884,8 +1914,14 @@
             {
               "module_id": "presentation-experience:my-reality/MyRealityExperience",
               "module_kind": "repo_surface",
-              "import_count": 8,
-              "governed_dependency_count": 6
+              "import_count": 14,
+              "governed_dependency_count": 12
+            },
+            {
+              "module_id": "presentation-experience:my-reality/tests/useExecutionStatus.test",
+              "module_kind": "repo_surface",
+              "import_count": 3,
+              "governed_dependency_count": 0
             },
             {
               "module_id": "presentation-experience:product-binding",
@@ -1896,7 +1932,7 @@
             {
               "module_id": "presentation-experience:product-context",
               "module_kind": "repo_surface",
-              "import_count": 6,
+              "import_count": 7,
               "governed_dependency_count": 1
             },
             {
@@ -1939,7 +1975,7 @@
               "module_id": "presentation-experience:work-list/WorkListExperience",
               "module_kind": "repo_surface",
               "import_count": 6,
-              "governed_dependency_count": 2
+              "governed_dependency_count": 4
             },
             {
               "module_id": "presentation-experience:work-reality",
@@ -1963,7 +1999,7 @@
               "module_id": "presentation-experience:work-reality/WorkRealitySurface",
               "module_kind": "repo_surface",
               "import_count": 6,
-              "governed_dependency_count": 3
+              "governed_dependency_count": 4
             },
             {
               "module_id": "presentation-features:ai",
@@ -2128,16 +2164,58 @@
               "governed_dependency_count": 1
             },
             {
-              "module_id": "presentation-pages:index",
+              "module_id": "presentation-pages:evidence-viewer-page",
               "module_kind": "repo_surface",
               "import_count": 1,
               "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-pages:evidence-viewer-page/EvidenceViewerPage",
+              "module_kind": "repo_surface",
+              "import_count": 4,
+              "governed_dependency_count": 3
+            },
+            {
+              "module_id": "presentation-pages:execution-monitoring-page",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage",
+              "module_kind": "repo_surface",
+              "import_count": 4,
+              "governed_dependency_count": 3
+            },
+            {
+              "module_id": "presentation-pages:index",
+              "module_kind": "repo_surface",
+              "import_count": 4,
+              "governed_dependency_count": 4
             },
             {
               "module_id": "presentation-pages:work-detail-page/WorkDetailPage",
               "module_kind": "repo_surface",
               "import_count": 5,
               "governed_dependency_count": 4
+            },
+            {
+              "module_id": "presentation-pages:work-overview-page",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "module_kind": "repo_surface",
+              "import_count": 5,
+              "governed_dependency_count": 4
+            },
+            {
+              "module_id": "presentation-shared:index",
+              "module_kind": "repo_surface",
+              "import_count": 2,
+              "governed_dependency_count": 0
             },
             {
               "module_id": "presentation-templates:authentication",
@@ -2148,13 +2226,67 @@
             {
               "module_id": "presentation-templates:index",
               "module_kind": "repo_surface",
-              "import_count": 3,
+              "import_count": 6,
+              "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-ui-system:atoms",
+              "module_kind": "repo_surface",
+              "import_count": 10,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:atoms/button",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:atoms/card",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:atoms/input",
+              "module_kind": "repo_surface",
+              "import_count": 1,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:components/page-header",
+              "module_kind": "repo_surface",
+              "import_count": 1,
               "governed_dependency_count": 0
             },
             {
               "module_id": "presentation-ui-system:index",
               "module_kind": "repo_surface",
               "import_count": 7,
+              "governed_dependency_count": 4
+            },
+            {
+              "module_id": "presentation-ui-system:layouts",
+              "module_kind": "repo_surface",
+              "import_count": 2,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:molecules",
+              "module_kind": "repo_surface",
+              "import_count": 12,
+              "governed_dependency_count": 0
+            },
+            {
+              "module_id": "presentation-ui-system:organisms",
+              "module_kind": "repo_surface",
+              "import_count": 3,
+              "governed_dependency_count": 1
+            },
+            {
+              "module_id": "presentation-ui-system:patterns",
+              "module_kind": "repo_surface",
+              "import_count": 0,
               "governed_dependency_count": 0
             },
             {
@@ -2178,7 +2310,7 @@
             {
               "module_id": "core-runtime:index",
               "module_kind": "runtime_surface",
-              "import_count": 10,
+              "import_count": 12,
               "governed_dependency_count": 1
             },
             {
@@ -2208,8 +2340,8 @@
             {
               "module_id": "tooling-eos-cli:index",
               "module_kind": "tooling_support",
-              "import_count": 12,
-              "governed_dependency_count": 9
+              "import_count": 16,
+              "governed_dependency_count": 11
             },
             {
               "module_id": "tooling-eos-cli:schema",
@@ -2220,7 +2352,7 @@
             {
               "module_id": "tooling-eos-cli:scripts/materialize-product-plan",
               "module_kind": "tooling_support",
-              "import_count": 5,
+              "import_count": 7,
               "governed_dependency_count": 1
             },
             {
@@ -2364,12 +2496,6 @@
               "to_kind": "composition_surface"
             },
             {
-              "from": "core-constitution:engine",
-              "to": "core-kernel:digest-engine",
-              "from_kind": "constitution_engine",
-              "to_kind": "repo_surface"
-            },
-            {
               "from": "core-constitution:index",
               "to": "core-constitution:engine",
               "from_kind": "constitution_engine",
@@ -2407,33 +2533,9 @@
             },
             {
               "from": "core-kernel:index",
-              "to": "core-kernel:digest-engine",
+              "to": "core-runtime:index",
               "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
-            },
-            {
-              "from": "core-kernel:index",
-              "to": "core-kernel:digest-engine.js",
-              "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
-            },
-            {
-              "from": "core-kernel:index",
-              "to": "core-kernel:registry/capability-command-registry",
-              "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
-            },
-            {
-              "from": "core-kernel:index",
-              "to": "core-kernel:registry/capability-command-registry",
-              "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
-            },
-            {
-              "from": "core-kernel:index",
-              "to": "core-kernel:session/workspace-session",
-              "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
+              "to_kind": "runtime_surface"
             },
             {
               "from": "core-predicate-registry:index",
@@ -2509,6 +2611,12 @@
             },
             {
               "from": "core-registry-resolver:index",
+              "to": "core-predicate-registry:interfaces",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "core-registry-resolver:index",
               "to": "core-registry-resolver:interfaces",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
@@ -2538,14 +2646,8 @@
               "to_kind": "repo_surface"
             },
             {
-              "from": "core-registry-resolver:interfaces",
-              "to": "core-transformation-registry:index",
-              "from_kind": "repo_surface",
-              "to_kind": "repo_surface"
-            },
-            {
               "from": "core-registry-resolver:schema",
-              "to": "core-predicate-registry:index",
+              "to": "core-predicate-registry:schema",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -2557,19 +2659,19 @@
             },
             {
               "from": "core-registry-resolver:schema",
-              "to": "core-transformation-registry:index",
+              "to": "core-transformation-registry:schema",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
             {
               "from": "core-registry-resolver:types",
-              "to": "core-predicate-registry:index",
+              "to": "core-predicate-registry:interfaces",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
             {
               "from": "core-registry-resolver:types",
-              "to": "core-transformation-registry:index",
+              "to": "core-transformation-registry:types",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -2940,6 +3042,12 @@
               "to_kind": "repo_surface"
             },
             {
+              "from": "presentation-experience:my-reality/hooks/useInsightFeed",
+              "to": "presentation-experience:my-reality/contracts/my-reality.contracts",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
               "from": "presentation-experience:my-reality/MyRealityController",
               "to": "presentation-experience:my-reality/contracts/my-reality.contracts",
               "from_kind": "repo_surface",
@@ -2972,6 +3080,42 @@
             {
               "from": "presentation-experience:my-reality/MyRealityExperience",
               "to": "presentation-experience:my-reality/contracts/my-reality.contracts",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useActivityFeed",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useAvailableCapabilities",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useExecutionStatus",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useInsightFeed",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useProductQuickActions",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:my-reality/MyRealityExperience",
+              "to": "presentation-experience:my-reality/hooks/useRealitySignals",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -3037,7 +3181,19 @@
             },
             {
               "from": "presentation-experience:work-list/WorkListExperience",
+              "to": "presentation-ui-system:components/page-header",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:work-list/WorkListExperience",
               "to": "presentation-ui-system:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:work-list/WorkListExperience",
+              "to": "presentation-ui-system:molecules",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -3110,6 +3266,12 @@
             {
               "from": "presentation-experience:work-reality/WorkRealitySurface",
               "to": "presentation-ui-system:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-experience:work-reality/WorkRealitySurface",
+              "to": "presentation-ui-system:layouts",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -3336,8 +3498,74 @@
               "to_kind": "repo_surface"
             },
             {
+              "from": "presentation-pages:evidence-viewer-page",
+              "to": "presentation-pages:evidence-viewer-page/EvidenceViewerPage",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:evidence-viewer-page/EvidenceViewerPage",
+              "to": "presentation-features:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:evidence-viewer-page/EvidenceViewerPage",
+              "to": "presentation-templates:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:evidence-viewer-page/EvidenceViewerPage",
+              "to": "presentation-ui-system:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:execution-monitoring-page",
+              "to": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage",
+              "to": "presentation-features:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage",
+              "to": "presentation-templates:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage",
+              "to": "presentation-ui-system:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:index",
+              "to": "presentation-pages:evidence-viewer-page",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:index",
+              "to": "presentation-pages:execution-monitoring-page",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
               "from": "presentation-pages:index",
               "to": "presentation-pages:work-detail-page/WorkDetailPage",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:index",
+              "to": "presentation-pages:work-overview-page",
               "from_kind": "repo_surface",
               "to_kind": "repo_surface"
             },
@@ -3366,6 +3594,72 @@
               "to_kind": "repo_surface"
             },
             {
+              "from": "presentation-pages:work-overview-page",
+              "to": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "to": "presentation-entities:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "to": "presentation-features:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "to": "presentation-templates:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-pages:work-overview-page/WorkOverviewPage",
+              "to": "presentation-ui-system:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-templates:index",
+              "to": "presentation-templates:authentication",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-ui-system:index",
+              "to": "presentation-ui-system:atoms",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-ui-system:index",
+              "to": "presentation-ui-system:molecules",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-ui-system:index",
+              "to": "presentation-ui-system:organisms",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-ui-system:index",
+              "to": "presentation-ui-system:patterns",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
+              "from": "presentation-ui-system:organisms",
+              "to": "presentation-hooks:index",
+              "from_kind": "repo_surface",
+              "to_kind": "repo_surface"
+            },
+            {
               "from": "tooling-eos-cli:commands/capability-registry",
               "to": "tooling-eos-cli:state",
               "from_kind": "command_adapter",
@@ -3373,6 +3667,18 @@
             },
             {
               "from": "tooling-eos-cli:commands/create-ej007-w01",
+              "to": "tooling-eos-cli:state",
+              "from_kind": "command_adapter",
+              "to_kind": "tooling_support"
+            },
+            {
+              "from": "tooling-eos-cli:commands/doctor",
+              "to": "tooling-eos-cli:schema",
+              "from_kind": "command_adapter",
+              "to_kind": "tooling_support"
+            },
+            {
+              "from": "tooling-eos-cli:commands/doctor",
               "to": "tooling-eos-cli:state",
               "from_kind": "command_adapter",
               "to_kind": "tooling_support"
@@ -3396,7 +3702,19 @@
               "to_kind": "tooling_support"
             },
             {
+              "from": "tooling-eos-cli:commands/package-install",
+              "to": "tooling-eos-cli:state",
+              "from_kind": "command_adapter",
+              "to_kind": "tooling_support"
+            },
+            {
               "from": "tooling-eos-cli:commands/status",
+              "to": "tooling-eos-cli:state",
+              "from_kind": "command_adapter",
+              "to_kind": "tooling_support"
+            },
+            {
+              "from": "tooling-eos-cli:commands/typecheck-classifier",
               "to": "tooling-eos-cli:state",
               "from_kind": "command_adapter",
               "to_kind": "tooling_support"
@@ -3469,6 +3787,12 @@
             },
             {
               "from": "tooling-eos-cli:index",
+              "to": "tooling-eos-cli:commands/doctor",
+              "from_kind": "tooling_support",
+              "to_kind": "command_adapter"
+            },
+            {
+              "from": "tooling-eos-cli:index",
               "to": "tooling-eos-cli:commands/execution",
               "from_kind": "tooling_support",
               "to_kind": "command_adapter"
@@ -3516,6 +3840,12 @@
               "to_kind": "command_adapter"
             },
             {
+              "from": "tooling-eos-cli:index",
+              "to": "tooling-eos-cli:state",
+              "from_kind": "tooling_support",
+              "to_kind": "tooling_support"
+            },
+            {
               "from": "tooling-eos-cli:scripts/materialize-product-plan",
               "to": "core-capability-registry:index",
               "from_kind": "tooling_support",
@@ -3540,12 +3870,22 @@
           {
             "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
             "status": "PASS",
+            "detail": "tooling-eos-cli:commands/bootstrap respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
+            "status": "PASS",
             "detail": "tooling-eos-cli:commands/capability-registry respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
             "status": "PASS",
             "detail": "tooling-eos-cli:commands/create-ej007-w01 respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
+            "status": "PASS",
+            "detail": "tooling-eos-cli:commands/doctor respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
@@ -3561,6 +3901,11 @@
             "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
             "status": "PASS",
             "detail": "tooling-eos-cli:commands/nexus-dispatch respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
+            "status": "PASS",
+            "detail": "tooling-eos-cli:commands/package-install respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.command_adapter.no_direct_constitution_engine_import",
@@ -3710,27 +4055,7 @@
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
-            "detail": "core-kernel:digest-engine respects the constitutional dependency boundary."
-          },
-          {
-            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
-            "status": "PASS",
-            "detail": "core-kernel:digest-engine.js respects the constitutional dependency boundary."
-          },
-          {
-            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
-            "status": "PASS",
             "detail": "core-kernel:index respects the constitutional dependency boundary."
-          },
-          {
-            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
-            "status": "PASS",
-            "detail": "core-kernel:registry/capability-command-registry respects the constitutional dependency boundary."
-          },
-          {
-            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
-            "status": "PASS",
-            "detail": "core-kernel:session/workspace-session respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
@@ -3945,12 +4270,47 @@
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useActivityFeed respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useAvailableCapabilities respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useExecutionStatus respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useInsightFeed respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useProductQuickActions respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/hooks/useRealitySignals respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
             "detail": "presentation-experience:my-reality/MyRealityController respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
             "detail": "presentation-experience:my-reality/MyRealityExperience respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-experience:my-reality/tests/useExecutionStatus.test respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
@@ -4155,12 +4515,47 @@
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
+            "detail": "presentation-pages:evidence-viewer-page respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-pages:evidence-viewer-page/EvidenceViewerPage respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-pages:execution-monitoring-page respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-pages:execution-monitoring-page/ExecutionMonitoringPage respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
             "detail": "presentation-pages:index respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
             "detail": "presentation-pages:work-detail-page/WorkDetailPage respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-pages:work-overview-page respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-pages:work-overview-page/WorkOverviewPage respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-shared:index respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
@@ -4175,7 +4570,52 @@
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
             "status": "PASS",
+            "detail": "presentation-ui-system:atoms respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:atoms/button respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:atoms/card respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:atoms/input respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:components/page-header respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
             "detail": "presentation-ui-system:index respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:layouts respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:molecules respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:organisms respects the constitutional dependency boundary."
+          },
+          {
+            "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
+            "status": "PASS",
+            "detail": "presentation-ui-system:patterns respects the constitutional dependency boundary."
           },
           {
             "rule_id": "dependency.repo_surface.no_constitution_or_command_dependency",
@@ -4248,8 +4688,8 @@
     "result_boundary": "Law result is the domain evaluation artifact for a single constitutional law. It captures inputs, evidence, observations, and evaluation outcome without making certificate or trust assertions."
   },
   {
-    "result_id": "law-result:DeterminismLaw:ba659f3a91c2b2bb",
-    "result_digest": "ba659f3a91c2b2bb668b7e9fe08f8acb2fcf721be4552d2b1e625cdd2eac6036",
+    "result_id": "law-result:DeterminismLaw:cb952a2f42fbeab8",
+    "result_digest": "cb952a2f42fbeab8db0caf0ecbc2b95723aff4e1a83cef29940faa6b690b360e",
     "law": {
       "law_id": "DeterminismLaw",
       "description": "Constitution proof digest must remain identical across repeated evaluations for the same canonical input."
@@ -4261,10 +4701,10 @@
     },
     "inputs": {
       "constitution_version": "1.0.0",
-      "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-      "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+      "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+      "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
       "constitutional_fingerprint": {
-        "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+        "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
         "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
         "projection_api_version": "1.0.0",
         "constitution_version": "1.0.0"
@@ -4273,8 +4713,8 @@
     "evaluation": {
       "status": "PASS",
       "blocking_status": "PASS",
-      "proof_id": "proof:DeterminismLaw:1a92624f3d8eec24",
-      "proof_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
+      "proof_id": "proof:DeterminismLaw:131f274641822cb2",
+      "proof_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
       "artifact_key": "proof_determinism_certificate",
       "deterministic": true,
       "replayable": null,
@@ -4288,8 +4728,8 @@
     },
     "evidence": {
       "artifact": {
-        "certificate_id": "constitution-proof:8d6fd92b168104c5",
-        "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+        "certificate_id": "constitution-proof:8b08d3a0385a86ca",
+        "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
         "status": "PASS",
         "violations": [],
         "checks": [

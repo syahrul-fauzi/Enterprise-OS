@@ -3,6 +3,31 @@
 import type { ReactNode } from "react";
 import { Breadcrumb, type BreadcrumbItem } from "@repo/presentation-ui-system";
 
+interface ProductOption {
+  id: string;
+  name: string;
+  icon?: string;
+}
+
+interface QuickAction {
+  id: string;
+  label: string;
+  icon?: string;
+  onClick: () => void;
+}
+
+interface ExecutionStatusItem {
+  executionId: string;
+  current: "loading" | "running" | "completed" | "failed";
+  updatedAt: string;
+  productId?: string;
+  transitions: Array<{
+    status: string;
+    timestamp: string;
+    actor?: string;
+  }>;
+}
+
 interface MyRealityLayoutProps {
   header: ReactNode;
   breadcrumbItems?: readonly BreadcrumbItem[]; // P2: Breadcrumb navigation for work hierarchy (UX-SHELL-002)
@@ -13,6 +38,15 @@ interface MyRealityLayoutProps {
   activity?: ReactNode;// Recent activity feed
   userCapabilities?: string[]; // VF-02: Pass user capabilities for unified navigation filtering
   productId?: string;   // VF-02: Product ID for workspace navigation
+  availableProducts?: ProductOption[]; // P1: Available products for context switching
+  onProductChange?: (productId: string) => void; // P1: Handle product context change
+  quickActions?: QuickAction[]; // P3: Quick action panel for capability invokers
+  executionStatus?: {
+    active: number;
+    completed: number;
+    failed: number;
+    statuses?: Array<ExecutionStatusItem>;
+  }; // P4: Cross-product execution status indicator
 }
 
 /**
@@ -35,6 +69,10 @@ export function MyRealityLayout({
   activity,
   userCapabilities = [],
   productId = "default",
+  availableProducts = [],
+  onProductChange,
+  quickActions = [],
+  executionStatus,
 }: MyRealityLayoutProps) {
   return (
     <>
@@ -48,6 +86,98 @@ export function MyRealityLayout({
             <Breadcrumb items={breadcrumbItems} size="sm" />
           </div>
         )}
+        {/* Product Context Switcher - Only rendered if available products exist */}
+        {availableProducts.length > 0 && onProductChange && (
+          <div className="mb-6 flex flex-wrap gap-2 items-center">
+            <span className="text-sm font-medium text-text-secondary mr-2">Konteks:</span>
+            {availableProducts.map((product) => (
+              <button
+                key={product.id}
+                onClick={() => onProductChange(product.id)}
+                className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all duration-eos-standard ${
+                  productId === product.id
+                    ? 'bg-surface-elevated text-text-primary shadow-sm ring-1 ring-surface-border'
+                    : 'bg-surface-subtle text-text-secondary hover:bg-surface-hover'
+                }`}
+              >
+                {product.name}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Quick Action Panel - Only rendered if quick actions exist */}
+        {quickActions.length > 0 && (
+          <div className="mb-6 flex flex-wrap gap-2 items-center">
+            <span className="text-sm font-medium text-text-secondary mr-2">Aksi Cepat:</span>
+            {quickActions.map((action) => (
+              <button
+                key={action.id}
+                onClick={action.onClick}
+                className="px-3 py-1.5 rounded-lg text-sm font-medium bg-surface-subtle text-text-secondary hover:bg-surface-hover transition-all duration-eos-standard"
+              >
+                {action.label}
+              </button>
+            ))}
+          </div>
+        )}
+
+        {/* Execution Status Indicator - Only rendered if execution status exists */}
+        {executionStatus && (
+          <div className="mb-6 p-3 bg-surface-subtle rounded-lg border border-surface-border">
+            <div className="flex flex-wrap gap-4 items-center mb-3">
+              <span className="text-sm font-medium text-text-secondary">Status Eksekusi:</span>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-info-default"></span>
+                <span className="text-sm text-text-secondary">Aktif: {executionStatus.active}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-success-default"></span>
+                <span className="text-sm text-text-secondary">Selesai: {executionStatus.completed}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-critical-default"></span>
+                <span className="text-sm text-text-secondary">Gagal: {executionStatus.failed}</span>
+              </div>
+            </div>
+            
+            {/* Execution Status List - Only rendered if statuses exist */}
+            {executionStatus.statuses && executionStatus.statuses.length > 0 && (
+              <div className="space-y-2 mt-3 border-t border-surface-border pt-3">
+                {executionStatus.statuses.map((status) => (
+                  <div key={status.executionId} className="flex items-center justify-between p-2 bg-surface-elevated rounded-md">
+                    <div className="flex items-center gap-3">
+                      {/* Status Indicator */}
+                      {status.current === "loading" || status.current === "running" ? (
+                        <span className="w-2 h-2 rounded-full bg-info-default animate-pulse"></span>
+                      ) : status.current === "completed" ? (
+                        <span className="w-2 h-2 rounded-full bg-success-default"></span>
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-critical-default"></span>
+                      )}
+                      
+                      {/* Execution ID and Product */}
+                      <div className="flex flex-col">
+                        <span className="text-xs font-medium text-text-primary">
+                          {status.productId || "default"} - {status.current}
+                        </span>
+                        <span className="text-xs text-text-muted">
+                          {new Date(status.updatedAt).toLocaleTimeString()}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    {/* Actor */}
+                    <span className="text-xs text-text-muted">
+                      {status.transitions[status.transitions.length - 1]?.actor || "system"}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
         {/* Page Header Region - Full width */}
         <header className="mb-8">
           {header}

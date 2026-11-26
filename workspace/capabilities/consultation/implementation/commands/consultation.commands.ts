@@ -90,10 +90,10 @@ export async function validateAndClaimEdgeWork(
   executionSessionId: string,
   eventId: string
 ): Promise<{ valid: boolean; work?: any; error?: string; eventStatus: 'RECEIVED' | 'PROCESSING' | 'REJECTED' | 'PENDING_RECONCILIATION' | 'COMPLETED' }> {
-  const workRepo = getWorkRepositoryPostgres();
+  const workRepo = await getWorkRepositoryPostgres();
   
   // 1. P0: Validasi Work benar-benar ada di work-core (tidak cuma format string valid)
-  const work = await workRepo.byWorkId(logicalWorkId);
+  const work = await workRepo.getById(logicalWorkId);
   if (!work) {
     // Event ditolak karena Work tidak ditemukan - sesuai pipeline rule user
     await safeRecordEvidence({
@@ -296,9 +296,13 @@ export const createConsultation: CreateConsultationCommand = {
       throw new Error("[consultation.create] Invalid or revoked session - authentication violation");
     }
     // CORE-001: Ambil semua boundary metadata dari core Work, bukan dari input (single source of truth)
-    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.ts");
-    const workRepository = getWorkRepositoryPostgres();
-    const coreWork = await workRepository.byWorkId(workIdValue);
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    console.log("[consultation.create] getWorkRepositoryPostgres type:", typeof getWorkRepositoryPostgres);
+    const workRepository = await getWorkRepositoryPostgres();
+    console.log("[consultation.create] workRepository keys:", Object.keys(workRepository));
+    console.log("[consultation.create] Calling getById with workIdValue:", workIdValue);
+    const coreWork = await workRepository.getById(workIdValue);
+    console.log("[consultation.create] coreWork result:", coreWork);
     if (!coreWork) {
       throw new Error("[consultation.create] Core Work not found for consultation - cannot bind to non-existent Work primitive");
     }
@@ -509,9 +513,9 @@ export const triageConsultation: TriageConsultationCommand = {
       throw new Error("[consultation.triage] Invalid or revoked session - authentication violation");
     }
     // CORE-001: Ambil semua boundary metadata dari core Work, bukan dari input (single source of truth)
-    const { getWorkRepositoryPostgres } = await import("../../../work-core/index.ts");
-    const workRepository = getWorkRepositoryPostgres();
-    const coreWork = await workRepository.byWorkId(workIdValue);
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const coreWork = await workRepository.getById(workIdValue);
     if (!coreWork) {
       throw new Error("[consultation.triage] Core Work not found for consultation - cannot bind to non-existent Work primitive");
     }
@@ -1957,6 +1961,7 @@ export const triageConsultation: TriageConsultationCommand = {
       recommendedAction: mutable.recommendedAction,
       updatedAt: mutable.updatedAt,
       linkedWorkItems: mutable.linkedWorkItems,
+      autonomyLevel: calculatedAutonomy,
     };
   },
 };
@@ -3193,9 +3198,9 @@ const createConsultationFromWork: CapabilityCommand<CreateConsultationFromWorkIn
     }
     
     // 2. Verifikasi coreWork exists di repository untuk memastikan workId valid (CORE-001)
-    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.ts");
-    const workRepository = getWorkRepositoryPostgres();
-    const coreWork = await workRepository.byWorkId(input.workId);
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const coreWork = await workRepository.getById(input.workId);
     if (!coreWork) {
       throw new Error("[consultation.createFromWork] Core Work not found - cannot bind consultation to non-existent Work primitive");
     }

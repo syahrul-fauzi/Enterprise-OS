@@ -4,15 +4,20 @@ description: Universal Workspace Fabric coordination layer - manages workspace a
 dependencies:
   - identity
   - work-core
-  - @repo/core-runtime
+  - '@repo/core-runtime'
   - agentic-work
 commands:
   - workspace.initialize
   - workspace.provision
   - workspace.verify
+  - workspace.list
 services:
   - UniversalWorkspaceService
 contracts:
-  - UniversalWorkspaceService
-  - WorkspaceContext
-  - WorkspacePolicyRule
+  provides:
+    - name: UniversalWorkspaceService
+      version: "1.0.0"
+    - name: WorkspaceContext
+      version: "1.0.0"
+    - name: WorkspacePolicyRule
+      version: "1.0.0"

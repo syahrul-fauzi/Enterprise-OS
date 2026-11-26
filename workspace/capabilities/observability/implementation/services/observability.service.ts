@@ -1,6 +1,5 @@
 // @ts-nocheck
 import * as fs from "node:fs";
-import { getNow } from "#core/kernel/timing/time-provider.js";
 import * as path from "node:path";
 import { fileURLToPath } from "node:url";
 import { agentOrchestrationService } from "../../../agent-orchestration/implementation/services/agent-orchestration.service.js";
@@ -58,8 +57,8 @@ export class ObservabilityService {
         timestamp: nowIso(),
         context: {
           planId: orchestration.planId,
-          passedSteps: orchestration.output.passedSteps,
-          failedSteps: orchestration.output.failedSteps,
+          passedSteps: orchestration.output?.passedSteps ?? 0,
+          failedSteps: orchestration.output?.failedSteps ?? 0,
         },
       },
       {
@@ -108,6 +107,35 @@ export class ObservabilityService {
     const workflows = workflowEngineService.listWorkflowDefinitions();
     const plans = agentOrchestrationService.listPlans();
 
+    // Calculate Adaptive Capability Feedback metrics
+    const invocationsPath = path.join(process.cwd(), "capabilities/observability/evidence/verification/runtime-invocations.jsonl");
+    let totalInvocations = 0;
+    let successfulInvocations = 0;
+    const capabilityUsage = new Map<string, number>();
+    
+    if (fs.existsSync(invocationsPath)) {
+      const lines = fs.readFileSync(invocationsPath, "utf-8").split("\n").filter(line => line.trim());
+      totalInvocations = lines.length;
+      lines.forEach(line => {
+        try {
+          const invocation = JSON.parse(line);
+          if (invocation.success) successfulInvocations++;
+          const capabilityId = invocation.capability_id;
+          capabilityUsage.set(capabilityId, (capabilityUsage.get(capabilityId) || 0) + 1);
+        } catch (e) {
+          // Skip invalid lines
+        }
+      });
+    }
+    
+    const uniqueCapabilitiesUsed = capabilityUsage.size;
+    const successRatio = totalInvocations > 0 ? successfulInvocations / totalInvocations : 0;
+    const topCapabilityUsage = Array.from(capabilityUsage.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([cap, count]) => `${cap}: ${count}`)
+      .join(", ");
+
     const result: readonly ObservableMetric[] = [
       {
         name: "requirements.total",
@@ -139,6 +167,30 @@ export class ObservabilityService {
         unit: "count",
         description: "Dispatchable orchestration plans available to agents.",
       },
+      {
+        name: "capability.total_invocations",
+        value: totalInvocations,
+        unit: "count",
+        description: "Total number of capability invocations recorded.",
+      },
+      {
+        name: "capability.success_ratio",
+        value: successRatio,
+        unit: "ratio",
+        description: "Ratio of successful capability invocations.",
+      },
+      {
+        name: "capability.unique_used",
+        value: uniqueCapabilitiesUsed,
+        unit: "count",
+        description: "Number of unique capabilities that have been invoked.",
+      },
+      {
+        name: "capability.top_usage",
+        value: uniqueCapabilitiesUsed > 0 ? 1 : 0,
+        unit: "count",
+        description: "Top 5 most used capabilities: " + topCapabilityUsage,
+      }
     ];
     recordRuntimeInvocation({
       capability_id: "observability",
@@ -622,7 +674,7 @@ async function executeAutomatedRemediation(incidentId: string, tenantId: string,
 }
 
 export function nowIso(): string {
-  return getNow().toISOString();
+  return new Date().toISOString();
 }
 
 export * from "../contracts/index.js";

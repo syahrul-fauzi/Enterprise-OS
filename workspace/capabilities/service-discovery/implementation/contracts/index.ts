@@ -1,0 +1,1 @@
+export * from "./service-discovery.contracts.ts";

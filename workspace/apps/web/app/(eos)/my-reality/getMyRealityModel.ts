@@ -79,7 +79,7 @@ export async function buildMyRealityModel(
   } else {
     // Only call canonical API for authenticated users to avoid dependency issues
     try {
-      canonicalWorks = getAllWorksForWorkspace(session.workspaceId);
+      canonicalWorks = await getAllWorksForWorkspace(session.workspaceId);
       console.log("[buildMyRealityModel] Found", canonicalWorks.length, "canonical works for workspace", session.workspaceId, ":", canonicalWorks.map((w: CanonicalWorkRecord) => w.workId));
       // For authenticated users, find email in all work participants
       for (const work of canonicalWorks) {

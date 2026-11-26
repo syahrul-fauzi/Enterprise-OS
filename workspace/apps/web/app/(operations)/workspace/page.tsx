@@ -59,7 +59,7 @@ export default async function WorkspaceRoute({ searchParams }: WorkspacePageProp
   // Fetch work items server-side to pass to widget (thin adapter pattern)
   let workItems: Array<{ id: string; title: string; description?: string; status: string }> = [];
   try {
-    const canonicalWorks = getAllWorksForWorkspace(session.workspaceId);
+    const canonicalWorks = await getAllWorksForWorkspace(session.workspaceId);
     workItems = canonicalWorks.map(cw => ({
       id: cw.workId,
       title: cw.title ?? 'Untitled Work',

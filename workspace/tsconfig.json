@@ -19,6 +19,7 @@
       "@repo/core-runtime/*": ["./packages/core/runtime/src/*"],
       "@repo/core-kernel": ["./packages/core/kernel/src/index.ts"],
       "@repo/core-kernel/*": ["./packages/core/kernel/src/*"],
+      "#core/kernel/*": ["./packages/core/kernel/src/*"],
       "@repo/core-constitution": ["./packages/core/constitution/src/index.ts"],
       "@repo/core-constitution/*": ["./packages/core/constitution/src/*"],
       "@repo/core-capability-registry": ["./packages/core/capability-registry/src/index.ts"],

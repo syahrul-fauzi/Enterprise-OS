@@ -1,0 +1,63 @@
+# Registry Key Reconciliation - W-001-T01
+
+## Confirmed Registered Keys from Test Output:
+From w06-a2-test-output.txt lines 350-360, 400-410, etc.
+
+1. evidence-registry.record
+2. evidence-registry.evidence.listbyworkid
+3. identity.loginFlow
+4. identity.oidcLoginFlow
+5. identity.signupAndCreateSession
+6. identity.ssoSignupFlow
+7. identity.getSessionById
+8. value-metering.cost-attribution.execute
+9. value-metering.usage-metering.execute
+10. value-metering.legal-service-metering.execute
+11. work-core.claim-authority
+12. work-core.update
+13. work-core.claim
+14. work-core.get
+15. work-core.add-participant
+16. work-core.evidence.getByWorkId
+17. deal-coordinator.cross-org-agreement.execute
+18. deal-coordinator.payment-reconciliation.execute
+19. deal-coordinator.reconciliation.execute
+
+## Capability Breakdown:
+- evidence-registry: 2 keys
+- identity: 5 keys
+- value-metering: 3 keys
+- work-core: 6 keys
+- deal-coordinator: 3 keys
+Total: 2 + 5 + 3 + 6 + 3 = 19 keys ✓
+
+## api-platform Commands (not in test output because not registered in that test run):
+From capabilities/api-platform/implementation/commands/index.ts:
+- acaas.complianceCheck.create
+- acaas.complianceCheck.getResult
+- acaas.complianceCheck.markProcessing
+- acaas.complianceCheck.markCompleted
+- acaas.complianceCheck.markFailed
+
+## API Routes Found:
+1. POST /api/acaas/compliance/create - uses "acaas.complianceCheck.create"
+2. GET /api/acaas/compliance/[id] - uses "acaas.complianceCheck.getResult"
+3. POST /api/acaas/compliance/[id] - uses appropriate transition command
+
+## Reuse Calculation:
+Required capabilities: 13
+- Service entry point: Existing API routes ✓
+- Dependency integration: capabilityRegistry.invoke ✓
+- API contract: Proper request validation ✓
+- Configuration validation: Session validation ✓
+- Health/readiness: Proper error handling ✓
+- Capability registry: Global registry exists ✓
+- Identity system: 5 identity commands ✓
+- Evidence registry: 2 evidence commands ✓
+- Work core: 6 work-core commands ✓
+- Value metering: 3 value-metering commands ✓
+- Deal coordinator: 3 deal-coordinator commands ✓
+- ACAAS compliance evaluation: 5 api-platform commands ✓
+- API routes: 2 production API routes ✓
+
+Reuse percentage: 13/13 = 100% ✓

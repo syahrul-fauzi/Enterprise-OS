@@ -151,7 +151,7 @@ export async function GET(
           }
           
           const requesterActorId = parsedSession.actorId;
-          const allWorks = getAllWorksForWorkspace(workspaceId);
+          const allWorks = await getAllWorksForWorkspace(workspaceId);
           // Filter works to only those the requester is authorized to access
           const authorizedWorks = allWorks.filter((work: any) => {
             const isParticipant = work.participants?.some((p: any) => p.id === requesterActorId);

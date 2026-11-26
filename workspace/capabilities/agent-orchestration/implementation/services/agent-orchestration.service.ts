@@ -60,7 +60,7 @@ export class AgentOrchestrationService {
     return result;
   }
 
-  dispatch(input: DispatchOrchestrationInput): OrchestrationDispatchResult {
+  async dispatch(input: DispatchOrchestrationInput): Promise<OrchestrationDispatchResult> {
     // Initialize canonical global services at runtime (B6.12 pattern)
     const workflowEngineService = (globalThis as any).__EOS_CANONICAL_WORKFLOW_ENGINE_SERVICE__ as 
       typeof import("../../../workflow-engine/implementation/services/workflow-engine.service.ts").workflowEngineService;
@@ -102,14 +102,14 @@ export class AgentOrchestrationService {
       return result;
     }
 
-    const steps = plan.workItems
+    const steps = await Promise.all(plan.workItems
       .slice()
       .sort((left, right) => left.id.localeCompare(right.id))
-      .map<OrchestrationDispatchStep>((item) => {
+      .map(async (item) => {
         const mergedInputs = mergeInputs(item.defaultInputs, input.inputs);
         // Explicitly extract and preserve workId to maintain Work invariance (HIGH-VALUE-002 requirement)
         const workId = typeof mergedInputs.workId === "string" ? mergedInputs.workId : "unknown-work-id";
-        const result = workflowEngineService.executeWorkflow({
+        const result = await workflowEngineService.executeWorkflow({
           workflowId: item.workflowId,
           requirementId:
             typeof mergedInputs.requirementId === "string"
@@ -132,11 +132,10 @@ export class AgentOrchestrationService {
             ...result.output,
           },
         };
-      });
+      }));
 
     // Extract Work ID from inputs to preserve invariant across all boundaries
-          const workId = typeof input.inputs?.workId === "string" ? input.inputs.workId : 
-                         typeof mergedInputs?.workId === "string" ? mergedInputs.workId : undefined;
+    const workId = typeof input.inputs?.workId === "string" ? input.inputs.workId : undefined;
           
           const result: OrchestrationDispatchResult = {
             planId: plan.id,

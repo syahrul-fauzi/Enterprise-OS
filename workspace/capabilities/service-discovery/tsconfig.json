@@ -1,0 +1,12 @@
+{
+  "extends": "../../config/typescript/base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "paths": {
+      "@repo/*": ["../../packages/*"],
+      "@capabilities/*": ["../../capabilities/*"]
+    }
+  },
+  "include": ["implementation/**/*.ts", "tests/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

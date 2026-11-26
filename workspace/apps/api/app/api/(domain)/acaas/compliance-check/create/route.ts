@@ -13,6 +13,9 @@ import {
   initIdentitySchema,
 } from "@capabilities/identity";
 import { validateBoundaryAccess } from "@repo/contracts-core";
+import { registerApiPlatformCapability } from "../../../../../../capabilities/api-platform/implementation/services/api-platform.service.js";
+
+registerApiPlatformCapability();
 
 // ACaaS-COMMERCIAL-001: Create Compliance Check endpoint
 // Mengikuti EXACT canonical pattern yang sama dengan compliance-cases dan domain lain

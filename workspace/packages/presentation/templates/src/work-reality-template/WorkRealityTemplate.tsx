@@ -158,7 +158,8 @@ export function WorkRealityTemplate({
     if (onExecuteAction) {
       await onExecuteAction(actionId, formData);
     } else {
-      await dispatchAction('execute-action', { actionId, formData });
+      // Pass actionId as part of the action name for dispatchAction
+      await dispatchAction(`execute-action:${actionId}`, formData as any || {});
     }
   };
   const handleSendMessage = async (content: string) => dispatchAction('send-message', content);

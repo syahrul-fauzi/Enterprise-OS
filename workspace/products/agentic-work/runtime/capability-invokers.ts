@@ -3,12 +3,16 @@ import {
   complianceCaseCommands,
   mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
+import { registerConsultationCommands } from "../../../capabilities/consultation/implementation/commands/consultation.commands.js";
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
 
 // Daftarkan investment-compliance capability ke Agentic Work product context
 Object.values(complianceCaseCommands).forEach(command => {
   capabilityRegistry.register(command);
 });
+
+// Daftarkan consultation capability ke Agentic Work product context
+registerConsultationCommands().catch(console.error);
 
 // Ekspor ulang fungsi standar Genesis agar tetap kompatibel
 export const mapMcpPayloadToExecutionEnvelope = mapMcpPayloadToExecutionEnvelopeStandar;

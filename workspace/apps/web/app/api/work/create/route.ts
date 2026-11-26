@@ -5,6 +5,20 @@ import {
   decodeWorkspaceSession,
 } from "@repo/core-kernel";
 import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry";
+import { getWorkRepositoryLazy } from "@repo/work-core/implementation/repository/work.repository";
+
+export type CanonicalWorkRecord = Awaited<ReturnType<typeof getWorkRepositoryLazy extends () => Promise<infer R> ? R["getById"] : never>>;
+
+export async function getAllWorksForWorkspace(workspaceId: string): Promise<CanonicalWorkRecord[]> {
+  const repository = await getWorkRepositoryLazy();
+  const allWorks = await repository.list();
+  return allWorks.filter((work: any) => work.workspaceId === workspaceId);
+}
+
+export async function getWorkById(workId: string): Promise<CanonicalWorkRecord | null> {
+  const repository = await getWorkRepositoryLazy();
+  return repository.getById(workId);
+}
 
 export async function POST(request: Request) {
   try {

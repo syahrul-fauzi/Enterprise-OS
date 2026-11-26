@@ -262,6 +262,36 @@ export function DocumentDetailPage({ productId, documentId, binding }: DocumentD
   );
   const activity = useMemo(() => deriveDocActivity(workProjection), [workProjection]);
 
+  const handleStatusAction = useCallback(async (action: string) => {
+    if (!workProjection) return;
+    try {
+      const response = await fetch(`/api/capabilities/legal-document/${action}`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ documentId: workProjection.workId }),
+      });
+      if (response.ok) {
+        await loadAll();
+      }
+    } catch (raw) {
+      setError(raw instanceof Error ? raw.message : String(raw));
+    }
+  }, [workProjection, loadAll]);
+
+  const nextAction = useMemo(() => {
+    if (!workProjection) return null;
+    switch (workProjection.semantic.currentState) {
+      case "draft":
+        return { action: "document.review", label: "Request Review", variant: "primary" as const };
+      case "active":
+        return { action: "document.sign", label: "Sign Document", variant: "primary" as const };
+      case "completed":
+        return { action: "document.archive", label: "Archive Document", variant: "secondary" as const };
+      default:
+        return null;
+    }
+  }, [workProjection]);
+
   const workIdLabel = workProjection?.workId ?? documentId.substring(0, 12);
   const actorLabel = session?.actorLabel ?? "You";
   const people = [
@@ -456,9 +486,21 @@ export function DocumentDetailPage({ productId, documentId, binding }: DocumentD
                 </p>
               </div>
               <div className="flex flex-wrap gap-2">
+                {nextAction ? (
+                  <button
+                    onClick={() => void handleStatusAction(nextAction.action)}
+                    className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                      nextAction.variant === "primary"
+                        ? "bg-white text-slate-950 hover:bg-slate-100"
+                        : "border border-slate-700 text-white hover:bg-slate-800"
+                    }`}
+                  >
+                    {nextAction.label}
+                  </button>
+                ) : null}
                 <a
                   href="/documents"
-                  className="rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
+                  className="rounded-xl border border-slate-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
                   All Documents →
                 </a>

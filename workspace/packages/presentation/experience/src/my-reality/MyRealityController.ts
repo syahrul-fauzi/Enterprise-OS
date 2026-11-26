@@ -66,7 +66,15 @@ export function useMyRealityController({ initialModel }: UseMyRealityControllerP
         throw new Error(`Action execution failed: ${actionId}`);
       }
       
-      console.log('[MyRealityController] Action executed successfully:', actionId);
+      const result = await response.json();
+      console.log('[MyRealityController] Action executed successfully:', actionId, 'executionId:', result.executionId);
+      
+      // Refresh execution status setelah invokasi aksi
+      setTimeout(() => {
+        // Refresh status akan dijalankan oleh useExecutionStatus hook secara otomatis setiap 5 detik
+      }, 1000);
+      
+      return result;
     } catch (error) {
       console.error('[MyRealityController] Action execution error:', error);
       throw error;

@@ -253,3 +253,5 @@ export class RequirementDeliveryGatewayService {
     };
   }
 }
+
+export const requirementDeliveryGatewayService = new RequirementDeliveryGatewayService();

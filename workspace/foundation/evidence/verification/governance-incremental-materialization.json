@@ -1,17 +1,17 @@
 {
   "report_version": "1.0.0",
-  "report_digest": "b281a2f72ed91a4cd7d69e9f57d78b8a653fca8ae6f1210eb046719f23233564",
-  "execution_scope": "verify-foundation",
-  "session_id": "governance-session:f7bdbdd2174ecc70",
-  "session_digest": "f7bdbdd2174ecc70abf8a2918d8dad9a6e076f075aeeaed6337c88112ab62135",
-  "session_projection_digest": "7fbd72f2a843fc84f894b0bb0d468e42a629e516d389030dc1b57f1232b17620",
-  "previous_report_digest": "b3c04b457d5fe51704bfb68b5c90d09ce86a21bf261ad2dea3b84f2f18c34cc6",
+  "report_digest": "259c4205719a43d7204ed26873c44bb474b1369d05c912842be066fc9bbdda43",
+  "execution_scope": "verify-constitution",
+  "session_id": "governance-session:ae0763dccd0ea5f7",
+  "session_digest": "ae0763dccd0ea5f71af7c57e6836a4076c053a9da5f87784f8c1182f9e51a0b3",
+  "session_projection_digest": "7772bd0586f8f51ce0fb6685a5bfad78693fd6c5a86c20ec2467e24f280c5c28",
+  "previous_report_digest": "586cb7679e21a6a2a4276a3701f702cd6012ab3ca1712888e2e82bfa49149b0a",
   "invalidation_lineage_status": "EXPLICIT",
   "selective_execution_status": "APPLIED",
   "delta_basis": {
     "basis_version": "1.0.0",
-    "previous_session_digest": "b5230c1993cbf4021af771fa840197bfc43ffbf96aaf3095c2bb8ee2bdce5436",
-    "previous_session_projection_digest": "8a5ba5a6ee59b2d08e50923e949a448ca7cce6f48cff858c8178818c9e4cc216",
+    "previous_session_digest": "a3249a281f0507c4d5943c50ccb575020b3a537348fe743d4b06d57c71dc1676",
+    "previous_session_projection_digest": "636f8914a5fed3155af3ea69cf2ea0c71f4b412a258bf5f6e0030e513c40a602",
     "session_digest_changed": true,
     "session_projection_digest_changed": true,
     "delta_mode": "SESSION_DELTA",
@@ -283,15 +283,15 @@
     {
       "node_id": "law_results",
       "artifact_kind": "evidence",
-      "output_digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757",
+      "output_digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5",
       "source_digests": [
         {
           "source_id": "constitution_report",
-          "digest": "091e222e8d82be3eda7a5a550a4a4d937fc67b64ee55d834efe12caf8d5375ba"
+          "digest": "6a3863107ee3652b98ffc6f2e829439ac43a157d9aa0501e37a1f354705477d0"
         }
       ],
       "rematerialization_reason": "Law results change when constitutional evidence or law evaluation inputs change.",
-      "invalidation_digest": "ea978212f12ea3ee3f0f6d2080fd94aaf159e33ad7a489013c3031b568cf023f",
+      "invalidation_digest": "a80dfd2a955c403138f267a5bf0dff0a5b7596dbfc2829d1968497e1bab0bf56",
       "directly_invalidates": [
         "claims",
         "evidence_packages",
@@ -305,19 +305,19 @@
     {
       "node_id": "evidence_packages",
       "artifact_kind": "evidence",
-      "output_digest": "60f62edb49b66de97dd7684ad3e2410cbb41fe45f786350c2f81d9e2e467e9cb",
+      "output_digest": "7d47b2c3de39ccab9bc3b6cb70767f6f0a66573636088b945670e14a9648e4c4",
       "source_digests": [
         {
           "source_id": "law_results",
-          "digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757"
+          "digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5"
         },
         {
           "source_id": "proof_fragments",
-          "digest": "0447f5052b0bead04c97602e4eea548cc682bfd04bd59b67f5fde02cbb5112da"
+          "digest": "c684b165abd9e28629fde10b232a22fd86ecd36b601ddbfea949f40f55f28170"
         }
       ],
       "rematerialization_reason": "Evidence packages are invalidated by law-result or proof-fragment changes.",
-      "invalidation_digest": "e4c070488110270e8bfa5e5e68f9fdf9e237ce5f798a825034c3bc25adf631a3",
+      "invalidation_digest": "1980ed3077ff4772906aed911c5ed7dbc841f3fb8c60db0fb15e149c534ecf9d",
       "directly_invalidates": [
         "law_certificates",
         "proof_bundle",
@@ -330,15 +330,15 @@
     {
       "node_id": "law_certificates",
       "artifact_kind": "evidence",
-      "output_digest": "02ac6fc09dec20afead8f0938c1ca9aedb4eac95cd67b246183e239893dffa85",
+      "output_digest": "bb551702397b6cccf0b0c0d5d89c61cfcb9dca6c423f9592a1d8d6ef49c73920",
       "source_digests": [
         {
           "source_id": "evidence_packages",
-          "digest": "60f62edb49b66de97dd7684ad3e2410cbb41fe45f786350c2f81d9e2e467e9cb"
+          "digest": "7d47b2c3de39ccab9bc3b6cb70767f6f0a66573636088b945670e14a9648e4c4"
         }
       ],
       "rematerialization_reason": "Certificates are reissued only when immutable evidence package digests change.",
-      "invalidation_digest": "9524dd15578e86c899d1dd07a9228c660ab2b6ef25af58cf5d50cb2a34037fca",
+      "invalidation_digest": "9c3e207dfe5fe080e40c6314a21b2a54911ca5d1410ae92a1f813e28a888e5e0",
       "directly_invalidates": [
         "law_attestations",
         "proof_bundle",
@@ -351,11 +351,11 @@
     {
       "node_id": "law_attestations",
       "artifact_kind": "trust_event_stream",
-      "output_digest": "6322a96f19adf88bd936d31036d5e3b3a1e80536eba99e04644b041bfa0f4773",
+      "output_digest": "29e25eaf4b528069cb219dadccaad72b2f76d45165b747efac93f00b8a443f78",
       "source_digests": [
         {
           "source_id": "law_certificates",
-          "digest": "02ac6fc09dec20afead8f0938c1ca9aedb4eac95cd67b246183e239893dffa85"
+          "digest": "bb551702397b6cccf0b0c0d5d89c61cfcb9dca6c423f9592a1d8d6ef49c73920"
         },
         {
           "source_id": "attestation_policy",
@@ -363,7 +363,7 @@
         }
       ],
       "rematerialization_reason": "Attestation event stream is invalidated by certificate or trust-policy changes.",
-      "invalidation_digest": "0f76d30e37fed5a3395a1ca4326e1160acfaca74ca5e947822eda887fa690a7c",
+      "invalidation_digest": "fd4d2164bef1051a255ef780f0fca759a928f9dd536efcdab35b4846d0f5ac83",
       "directly_invalidates": [
         "proof_bundle",
         "session_provenance"
@@ -375,15 +375,15 @@
     {
       "node_id": "claims",
       "artifact_kind": "report",
-      "output_digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0",
+      "output_digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d",
       "source_digests": [
         {
           "source_id": "law_results",
-          "digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757"
+          "digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5"
         }
       ],
       "rematerialization_reason": "Claims are recomputed when law-result outcomes change.",
-      "invalidation_digest": "63b15a633c8ffb7cc3b1adafb64b44ef4b817cd50edcdf4223709a13102a8515",
+      "invalidation_digest": "6e650a1b91961951cf6a7714de781ce1f804994b7c964defb2df89a1b4afca50",
       "directly_invalidates": [
         "claims_view",
         "dashboard_view",
@@ -399,15 +399,15 @@
     {
       "node_id": "summary",
       "artifact_kind": "report",
-      "output_digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e",
+      "output_digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819",
       "source_digests": [
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         }
       ],
       "rematerialization_reason": "Summary is a downstream projection of claims status.",
-      "invalidation_digest": "225167113f4090e99adcedb3617195c1571626acebcff30297c44a605e2b8e17",
+      "invalidation_digest": "69250dae167fdc22b60ddf965b53921b0e977885dd2b8ddcf68458f0cc4e5f83",
       "directly_invalidates": [
         "dashboard_view",
         "health_view",
@@ -422,35 +422,35 @@
     {
       "node_id": "proof_bundle",
       "artifact_kind": "report",
-      "output_digest": "f8e6adc8922f987b95b45756e58c85935e0e366bf4b3c34dfab58039108b05d1",
+      "output_digest": "e98a08485aebc15abe754818a75a23e998a470dfdabcddf4ee9f92328f5c53c7",
       "source_digests": [
         {
           "source_id": "law_results",
-          "digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757"
+          "digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5"
         },
         {
           "source_id": "evidence_packages",
-          "digest": "60f62edb49b66de97dd7684ad3e2410cbb41fe45f786350c2f81d9e2e467e9cb"
+          "digest": "7d47b2c3de39ccab9bc3b6cb70767f6f0a66573636088b945670e14a9648e4c4"
         },
         {
           "source_id": "law_certificates",
-          "digest": "02ac6fc09dec20afead8f0938c1ca9aedb4eac95cd67b246183e239893dffa85"
+          "digest": "bb551702397b6cccf0b0c0d5d89c61cfcb9dca6c423f9592a1d8d6ef49c73920"
         },
         {
           "source_id": "law_attestations",
-          "digest": "6322a96f19adf88bd936d31036d5e3b3a1e80536eba99e04644b041bfa0f4773"
+          "digest": "29e25eaf4b528069cb219dadccaad72b2f76d45165b747efac93f00b8a443f78"
         },
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         },
         {
           "source_id": "summary",
-          "digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e"
+          "digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819"
         }
       ],
       "rematerialization_reason": "Proof bundle snapshots the full governance evidence chain and must move with any upstream digest change.",
-      "invalidation_digest": "0624a2c45d426beca663f25b6891bbcb881dd17ef90a07839166a2ddeade30fe",
+      "invalidation_digest": "9c12a575f872137db6553669d94a3e2f6784341211bf5468196ada089ab2fda6",
       "directly_invalidates": [
         "session_provenance"
       ],
@@ -461,7 +461,7 @@
     {
       "node_id": "session_provenance",
       "artifact_kind": "session",
-      "output_digest": "f7bdbdd2174ecc70abf8a2918d8dad9a6e076f075aeeaed6337c88112ab62135",
+      "output_digest": "ae0763dccd0ea5f71af7c57e6836a4076c053a9da5f87784f8c1182f9e51a0b3",
       "source_digests": [
         {
           "source_id": "trust_framework_catalog",
@@ -473,35 +473,35 @@
         },
         {
           "source_id": "law_results",
-          "digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757"
+          "digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5"
         },
         {
           "source_id": "evidence_packages",
-          "digest": "60f62edb49b66de97dd7684ad3e2410cbb41fe45f786350c2f81d9e2e467e9cb"
+          "digest": "7d47b2c3de39ccab9bc3b6cb70767f6f0a66573636088b945670e14a9648e4c4"
         },
         {
           "source_id": "law_certificates",
-          "digest": "02ac6fc09dec20afead8f0938c1ca9aedb4eac95cd67b246183e239893dffa85"
+          "digest": "bb551702397b6cccf0b0c0d5d89c61cfcb9dca6c423f9592a1d8d6ef49c73920"
         },
         {
           "source_id": "law_attestations",
-          "digest": "6322a96f19adf88bd936d31036d5e3b3a1e80536eba99e04644b041bfa0f4773"
+          "digest": "29e25eaf4b528069cb219dadccaad72b2f76d45165b747efac93f00b8a443f78"
         },
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         },
         {
           "source_id": "summary",
-          "digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e"
+          "digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819"
         },
         {
           "source_id": "proof_bundle",
-          "digest": "f8e6adc8922f987b95b45756e58c85935e0e366bf4b3c34dfab58039108b05d1"
+          "digest": "e98a08485aebc15abe754818a75a23e998a470dfdabcddf4ee9f92328f5c53c7"
         }
       ],
       "rematerialization_reason": "Session provenance is the stable lifecycle aggregate that binds evidence, trust, and report digests.",
-      "invalidation_digest": "516d5ceff1badc0c93c33d9d15435c45b9518251c79e6ff66613c747c799265b",
+      "invalidation_digest": "c9b229c36a02140978f277dc3a4ce1ac8e10ae5c60f8ddf2ec4986217f3f02f3",
       "directly_invalidates": [
         "claims_view",
         "dashboard_view",
@@ -516,23 +516,23 @@
     {
       "node_id": "summary_view",
       "artifact_kind": "read_model",
-      "output_digest": "4eb69eea3b47f509630d3100cb33ab7f28c3e94766ae3e27cd453020f895e1fc",
+      "output_digest": "d85fe1d272d341d66ab78cb972ebc7163ab19e118900f587bf9ba6416b1d28f5",
       "source_digests": [
         {
           "source_id": "session_provenance_lineage",
-          "digest": "addc38366a1414acd1b6ab11a2908a0217636d822ea95839eff31860160cbd1b"
+          "digest": "f5439bb0e75165f8a3812b8dd0f75b10c5d89225f281598a388f5f6818385c18"
         },
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         },
         {
           "source_id": "summary",
-          "digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e"
+          "digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819"
         }
       ],
       "rematerialization_reason": "Summary view is invalidated only by session provenance, claims, or summary digest changes.",
-      "invalidation_digest": "0fbe23734a9204928a81fa6cd5747e3e32ca4d8c0a1ba57b9ab2d700d2e3446d",
+      "invalidation_digest": "2b7d486164b7dbcc1bd28875ea29cc064e8417c5c33c350fc24569c35e2dcb21",
       "directly_invalidates": [
         "governance_session",
         "read_model_metrics"
@@ -544,19 +544,19 @@
     {
       "node_id": "claims_view",
       "artifact_kind": "read_model",
-      "output_digest": "51b70578d901f56539b4b1980acf297fe921cff1a5381ed715975120808fdce7",
+      "output_digest": "2d66da2eb0591adb14a9eb1dcc1047cb529d455b543f57d33bf64777121501ea",
       "source_digests": [
         {
           "source_id": "session_provenance_lineage",
-          "digest": "addc38366a1414acd1b6ab11a2908a0217636d822ea95839eff31860160cbd1b"
+          "digest": "f5439bb0e75165f8a3812b8dd0f75b10c5d89225f281598a388f5f6818385c18"
         },
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         }
       ],
       "rematerialization_reason": "Claims view is invalidated by session provenance or claims digest changes.",
-      "invalidation_digest": "5ebf75036526543f3d445e6677bfa851b0a3d759c8f5fc839c3413cd3c6450a1",
+      "invalidation_digest": "2f84f17984ece51c7fbfe7380e738345e088e7fe5bcc410ac254c6f98eb17283",
       "directly_invalidates": [
         "governance_session",
         "read_model_metrics"
@@ -568,19 +568,19 @@
     {
       "node_id": "health_view",
       "artifact_kind": "read_model",
-      "output_digest": "9b9e53d132fb9a8dc4ea7933d48b922a8c8a7c378993a5ab8ad785ea4d5390fc",
+      "output_digest": "22edb13b2bc85db364cc36df461bc44b4e1150c43af5e02b831d43b673cba3c8",
       "source_digests": [
         {
           "source_id": "session_provenance_lineage",
-          "digest": "addc38366a1414acd1b6ab11a2908a0217636d822ea95839eff31860160cbd1b"
+          "digest": "f5439bb0e75165f8a3812b8dd0f75b10c5d89225f281598a388f5f6818385c18"
         },
         {
           "source_id": "summary",
-          "digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e"
+          "digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819"
         }
       ],
       "rematerialization_reason": "Health view is invalidated by session provenance or summary digest changes.",
-      "invalidation_digest": "57c0ef0a594725f40bf34f203fad8011d369254fe37cb6deeaad00e5cdfea438",
+      "invalidation_digest": "bf22ba8f9f1f16964d097d18990d40f53d84e365d486600eec3203942954d1c3",
       "directly_invalidates": [
         "governance_session",
         "read_model_metrics"
@@ -592,23 +592,23 @@
     {
       "node_id": "dashboard_view",
       "artifact_kind": "read_model",
-      "output_digest": "8beecb4bafdae12c1fa6b499721a0d66b379945b75bca3058d59400ad1898c7f",
+      "output_digest": "079f38a2b2faec40076937b77b878b6b2e39b13872864699a2f11fc51a9c6613",
       "source_digests": [
         {
           "source_id": "session_provenance_lineage",
-          "digest": "addc38366a1414acd1b6ab11a2908a0217636d822ea95839eff31860160cbd1b"
+          "digest": "f5439bb0e75165f8a3812b8dd0f75b10c5d89225f281598a388f5f6818385c18"
         },
         {
           "source_id": "claims",
-          "digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0"
+          "digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d"
         },
         {
           "source_id": "summary",
-          "digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e"
+          "digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819"
         }
       ],
       "rematerialization_reason": "Dashboard view is invalidated by session provenance, claims, or summary digest changes.",
-      "invalidation_digest": "16285ab71ea132fef417b945774e6942957f4241d36bf73d83a5f11e006ae38c",
+      "invalidation_digest": "69ae334d9249d01aa177ed23091d4b33f89bd97609839bad122d17cf4a6e3b3c",
       "directly_invalidates": [
         "governance_session",
         "read_model_metrics"
@@ -620,27 +620,27 @@
     {
       "node_id": "read_model_metrics",
       "artifact_kind": "metrics",
-      "output_digest": "80a36c440a9209a28b514c69a79c32b7dffd7813ab49c4923473659f654f2ff5",
+      "output_digest": "7c7602f155381682e55e968115d67cb0fb39afc8131efa38aaf6d5a43967106a",
       "source_digests": [
         {
           "source_id": "summary_view_lineage",
-          "digest": "302eb6c229078a42ab8f4a8001dda93a0f21546be4e5ac29fb3c7ec49d1cdc4d"
+          "digest": "937382cca0f955c200a1a21d855df3615afed8fb2350461438a664ea156542c8"
         },
         {
           "source_id": "claims_view_lineage",
-          "digest": "c28e6e070d4448678ec53c01c177f481f081f267848073373ead8a0adbedfc01"
+          "digest": "7ad548ea06df7872d14ce7fe00ae31c032c98f8c53676b7fa3cb7a48f92635d8"
         },
         {
           "source_id": "health_view_lineage",
-          "digest": "da03b536ca5ae49cd606af5fd0a8be1cfea7ca086a7a78eddaff328e04f315b8"
+          "digest": "af35d35bc9de79e3debbc7d55e968d19325e32ba25bf68d0c19648f49bad6635"
         },
         {
           "source_id": "dashboard_view_lineage",
-          "digest": "302eb6c229078a42ab8f4a8001dda93a0f21546be4e5ac29fb3c7ec49d1cdc4d"
+          "digest": "937382cca0f955c200a1a21d855df3615afed8fb2350461438a664ea156542c8"
         }
       ],
       "rematerialization_reason": "Read-model metrics move when any projected governance view changes.",
-      "invalidation_digest": "76fc18049ba67035e4e6672600e3690792ef8ba9b698fdfbad9c23b645e5367b",
+      "invalidation_digest": "fdb49214de5e20caeb18c84ae97b0593e2c13d04fa3573520085c69197ae30ff",
       "directly_invalidates": [
         "governance_session"
       ],
@@ -651,35 +651,35 @@
     {
       "node_id": "governance_session",
       "artifact_kind": "session",
-      "output_digest": "7fbd72f2a843fc84f894b0bb0d468e42a629e516d389030dc1b57f1232b17620",
+      "output_digest": "7772bd0586f8f51ce0fb6685a5bfad78693fd6c5a86c20ec2467e24f280c5c28",
       "source_digests": [
         {
           "source_id": "session_provenance_lineage",
-          "digest": "addc38366a1414acd1b6ab11a2908a0217636d822ea95839eff31860160cbd1b"
+          "digest": "f5439bb0e75165f8a3812b8dd0f75b10c5d89225f281598a388f5f6818385c18"
         },
         {
           "source_id": "summary_view_lineage",
-          "digest": "302eb6c229078a42ab8f4a8001dda93a0f21546be4e5ac29fb3c7ec49d1cdc4d"
+          "digest": "937382cca0f955c200a1a21d855df3615afed8fb2350461438a664ea156542c8"
         },
         {
           "source_id": "claims_view_lineage",
-          "digest": "c28e6e070d4448678ec53c01c177f481f081f267848073373ead8a0adbedfc01"
+          "digest": "7ad548ea06df7872d14ce7fe00ae31c032c98f8c53676b7fa3cb7a48f92635d8"
         },
         {
           "source_id": "health_view_lineage",
-          "digest": "da03b536ca5ae49cd606af5fd0a8be1cfea7ca086a7a78eddaff328e04f315b8"
+          "digest": "af35d35bc9de79e3debbc7d55e968d19325e32ba25bf68d0c19648f49bad6635"
         },
         {
           "source_id": "dashboard_view_lineage",
-          "digest": "302eb6c229078a42ab8f4a8001dda93a0f21546be4e5ac29fb3c7ec49d1cdc4d"
+          "digest": "937382cca0f955c200a1a21d855df3615afed8fb2350461438a664ea156542c8"
         },
         {
           "source_id": "read_model_metrics_lineage",
-          "digest": "6bcd58b94fcf27aadc376268ea6c00fbc026f5d4c215aec3cc9f772a7cbf0d7b"
+          "digest": "3688f8089180c8f97b9b9024b98698615405ece1c8d3679a067ac76c6a9b1416"
         }
       ],
       "rematerialization_reason": "Governance session final projection changes only when provenance or attached read-model outputs change.",
-      "invalidation_digest": "dbf7a8e9f508de30fe8e07fdeb21f9bb098f1bf2e964bbe9c0244aa99fdc38c5",
+      "invalidation_digest": "7719e185072714ca5a12862456c6e6948062fa7a3a1e5a1c523c5406f07ae588",
       "directly_invalidates": [],
       "changed_since_previous": false,
       "impacted_by_changes": false,

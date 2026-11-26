@@ -15,6 +15,7 @@ export interface WorkItemCardProps {
   nextStep: string;
   status: string; // <-- SLICE-001-W05: ADDED
   currentUserRoles: string[]; // <-- SLICE-001-W05: ADDED
+  productId?: string; // <-- UNIVERSAL-WORKSPACE-W02: Product context for filtering
 }
 
 export function WorkItemCard({ workId, tags, title, intent, reality, nextStep, status, currentUserRoles }: WorkItemCardProps) {

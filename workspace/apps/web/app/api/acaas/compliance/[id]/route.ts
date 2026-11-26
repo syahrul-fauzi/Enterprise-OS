@@ -2,6 +2,9 @@ import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { decodeWorkspaceSession, WORKSPACE_SESSION_COOKIE } from "@repo/core-kernel";
 import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry";
+import { registerApiPlatformCapability } from "../../../../../../capabilities/api-platform/implementation/commands/index.js";
+
+registerApiPlatformCapability();
 
 // GET: Retrieve compliance check result
 export async function GET(request: Request, { params }: { params: { id: string } }) {

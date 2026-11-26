@@ -45,4 +45,6 @@ stability: stable
 experiments:
   - vertical-slice-validation
 contracts:
-  - implementation/contracts/genesis.contracts.ts
+  provides:
+    - name: GenesisService
+      version: 1.0.0

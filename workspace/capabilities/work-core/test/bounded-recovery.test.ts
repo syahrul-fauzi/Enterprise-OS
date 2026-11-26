@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { WorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
+import { WorkRepositoryInMemory, resetWorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
 import { evaluateWorkAssurance, hasMaterialChange } from "../implementation/utils/watchdog-assurance.utils.js";
 import { validateTaskPackageBinding } from "../implementation/utils/task-package-binding.utils.js";
 
@@ -11,7 +11,7 @@ describe("G5 — Bounded Recovery", () => {
   let testWorkId: string;
   
   beforeEach(async () => {
-    await WorkRepositoryInMemory.reset();
+    resetWorkRepositoryInMemory();
     const work = await WorkRepositoryInMemory.save({
       status: "stopped",
       actorId: actorId,

@@ -71,6 +71,25 @@ export type CapabilityEvidenceRequirements = {
   readonly maturity_level: string;
 };
 
+export interface OperationalOwner {
+  readonly owner_id: string;
+  readonly owner_label: string;
+  readonly owner_type: "human" | "agent" | "service";
+  readonly email?: string;
+  readonly slack_channel?: string;
+}
+
+export interface CapabilityOwnershipMapping {
+  readonly capability_id: string;
+  readonly product_id: string;
+  readonly operational_owner: OperationalOwner;
+  readonly technical_owner: OperationalOwner;
+  readonly business_owner: OperationalOwner;
+  readonly assigned_at_utc: string;
+  readonly last_verified_at_utc: string;
+  readonly status: "ACTIVE" | "INACTIVE" | "PENDING_REVIEW";
+}
+
 export interface GovernanceEvidenceProvider {
   getAuditReport(): JsonRecord;
   getGovernanceSession(): GovernanceSession;
@@ -88,6 +107,10 @@ export interface GovernanceEvidenceProvider {
   addEvidence(workId: string, entry: any): Promise<void>;
   addRevenueTrackingEntry(workId: string, entry: RevenueTrackingEntry): Promise<void>;
   getRevenueSummary(productId: string): Promise<RevenueSummary>;
+  assignOperationalOwner(capabilityId: string, productId: string, owner: OperationalOwner): void;
+  getOperationalOwner(capabilityId: string): OperationalOwner | undefined;
+  listAllActiveOwnershipMappings(): CapabilityOwnershipMapping[];
+  verifyOwnership(capabilityId: string): boolean;
 }
 
 export type RevenueTrackingEntry = {

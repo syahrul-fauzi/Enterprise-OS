@@ -8,6 +8,9 @@ import {
 import { capabilityRegistry } from "@repo/core-kernel/registry/capability-command-registry.js";
 import { recordRuntimeInvocation } from "@repo/core-runtime";
 import { validateBoundaryAccess } from "@repo/contracts-core";
+import { registerApiPlatformCapability } from "../../../../../../capabilities/api-platform/implementation/services/api-platform.service.js";
+
+registerApiPlatformCapability();
 
 // Schema untuk parameter GET - mengikuti pola kanonik yang sama
 const GetComplianceCheckSchema = z.object({

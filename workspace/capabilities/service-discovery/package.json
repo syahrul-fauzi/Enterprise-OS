@@ -1,0 +1,12 @@
+{
+  "name": "@eos/service-discovery",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "implementation/index.ts",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@repo/core-kernel": "workspace:*"
+  }
+}

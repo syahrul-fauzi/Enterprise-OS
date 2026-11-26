@@ -50,9 +50,9 @@ export type GetServiceRequestByIdOutput = {
 
 export const getServiceRequestByIdCommand: CapabilityCommand<GetServiceRequestByIdInput, Promise<GetServiceRequestByIdOutput>> = {
   kind: "command",
-  name: "service-directory.getById",
-  version: "2.1.0",
   capability: "service-directory",
+  name: "getById",
+  version: "2.1.0",
   async execute(input: unknown) {
     // Initialize Postgres schema if using production database
     if (process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL) {

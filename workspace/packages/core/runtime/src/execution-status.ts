@@ -65,6 +65,7 @@ export interface ExecutionStatus {
   executionId: string;
   current: "loading" | "running" | "completed" | "failed";
   updatedAt: string;
+  productId?: string;
   transitions: Array<{
     status: string;
     timestamp: string;
@@ -75,17 +76,21 @@ export interface ExecutionStatus {
 const KILL_SWITCH_KEY = 'eos:global:kill_switch';
 
 export const ExecutionStatusRepository = {
-  async setStatus(executionId: string, status: ExecutionStatus['current'], actor?: string): Promise<void> {
+  async setStatus(executionId: string, status: ExecutionStatus['current'], actor?: string, productId?: string): Promise<void> {
     const key = `execution:${executionId}:status`;
     const existing = await redis.get(key);
     const current: ExecutionStatus = existing ? JSON.parse(existing) : {
       executionId,
       current: "loading",
       updatedAt: getNow().toISOString(),
+      productId,
       transitions: []
     };
     current.current = status;
     current.updatedAt = getNow().toISOString();
+    if (productId) {
+      current.productId = productId;
+    }
     current.transitions.push({
       status,
       timestamp: current.updatedAt,
@@ -124,5 +129,20 @@ export const ExecutionStatusRepository = {
 
   async resetKillSwitch(): Promise<void> {
     await redis.del(KILL_SWITCH_KEY);
+  },
+
+  async getAllStatus(): Promise<Array<ExecutionStatus>> {
+    const statuses: Array<ExecutionStatus> = [];
+    const keys = Array.from(globalThis.__EOS_INMEMORY_EXECUTION_STATUSES__.keys())
+      .filter(key => key.startsWith('execution:') && key.endsWith(':status'));
+    
+    for (const key of keys) {
+      const result = await redis.get(key);
+      if (result) {
+        statuses.push(JSON.parse(result));
+      }
+    }
+    
+    return statuses;
   }
 };

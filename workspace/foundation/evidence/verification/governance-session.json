@@ -1,15 +1,15 @@
 {
-  "session_id": "governance-session:f7bdbdd2174ecc70",
-  "session_digest": "f7bdbdd2174ecc70abf8a2918d8dad9a6e076f075aeeaed6337c88112ab62135",
+  "session_id": "governance-session:ae0763dccd0ea5f7",
+  "session_digest": "ae0763dccd0ea5f71af7c57e6836a4076c053a9da5f87784f8c1182f9e51a0b3",
   "session_status": "COMPLETED",
-  "execution_scope": "verify-foundation",
-  "started_at_utc": "2026-09-24T13:26:12.511Z",
-  "completed_at_utc": "2026-09-24T13:26:14.316Z",
+  "execution_scope": "verify-constitution",
+  "started_at_utc": "2026-11-26T12:20:29.924Z",
+  "completed_at_utc": "2026-11-26T12:20:32.092Z",
   "constitution": {
     "constitution_version": "1.0.0",
     "law_profile": "enterprise",
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe"
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac"
   },
   "trust_context": {
     "attestation_profile": "local_signed",
@@ -24,9 +24,9 @@
     }
   },
   "inputs": {
-    "constitution_report_digest": "091e222e8d82be3eda7a5a550a4a4d937fc67b64ee55d834efe12caf8d5375ba",
+    "constitution_report_digest": "6a3863107ee3652b98ffc6f2e829439ac43a157d9aa0501e37a1f354705477d0",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
@@ -34,19 +34,19 @@
   },
   "law_results": {
     "count": 8,
-    "digest": "8369acebe3dfc4040780c7dc46bb34350e61467b07d1e4e1a6b32ba841cc3757"
+    "digest": "385bb770c217f125bbda2165220c47c45c62e3239ba6f84564b8c7308af93da5"
   },
   "evidence_packages": {
     "count": 8,
-    "digest": "60f62edb49b66de97dd7684ad3e2410cbb41fe45f786350c2f81d9e2e467e9cb"
+    "digest": "7d47b2c3de39ccab9bc3b6cb70767f6f0a66573636088b945670e14a9648e4c4"
   },
   "certificates": {
     "count": 8,
-    "digest": "02ac6fc09dec20afead8f0938c1ca9aedb4eac95cd67b246183e239893dffa85"
+    "digest": "bb551702397b6cccf0b0c0d5d89c61cfcb9dca6c423f9592a1d8d6ef49c73920"
   },
   "attestations": {
     "event_count": 16,
-    "digest": "6322a96f19adf88bd936d31036d5e3b3a1e80536eba99e04644b041bfa0f4773",
+    "digest": "29e25eaf4b528069cb219dadccaad72b2f76d45165b747efac93f00b8a443f78",
     "event_types": [
       "AttestationCreated",
       "AttestationVerified"
@@ -61,23 +61,23 @@
     "terminal_event_count": 0
   },
   "reports": {
-    "claims_digest": "995f1509b5daf6a47240d1b493deea3d06a9a9b2e23f95b8df568d705196aec0",
-    "summary_digest": "92614f877c9f719cf66f74b16cea10e94e99ef06c22c51ed9b528e4fdf43754e",
-    "proof_bundle_id": "constitution-proof-bundle:f8e6adc8922f987b",
-    "proof_bundle_digest": "f8e6adc8922f987b95b45756e58c85935e0e366bf4b3c34dfab58039108b05d1"
+    "claims_digest": "ea93e5115cb63ceca2c38ac581ef6190cf9603eb35532209f3f67b7f11dc664d",
+    "summary_digest": "207de12a3b38476f389ec1375d0fc632bd94a0265ba9594260a7c85020cea819",
+    "proof_bundle_id": "constitution-proof-bundle:e98a08485aebc15a",
+    "proof_bundle_digest": "e98a08485aebc15abe754818a75a23e998a470dfdabcddf4ee9f92328f5c53c7"
   },
   "session_boundary": "Governance session is the provenance aggregate for a single governance verification execution. Read models are projected from the stable session provenance and then attached as session outputs without changing the session identity.",
-  "session_projection_digest": "7fbd72f2a843fc84f894b0bb0d468e42a629e516d389030dc1b57f1232b17620",
+  "session_projection_digest": "7772bd0586f8f51ce0fb6685a5bfad78693fd6c5a86c20ec2467e24f280c5c28",
   "read_models": {
-    "summary_view_id": "governance-view:summary:4eb69eea3b47f509",
-    "summary_view_digest": "4eb69eea3b47f509630d3100cb33ab7f28c3e94766ae3e27cd453020f895e1fc",
-    "claims_view_id": "governance-view:claims:51b70578d901f565",
-    "claims_view_digest": "51b70578d901f56539b4b1980acf297fe921cff1a5381ed715975120808fdce7",
-    "health_view_id": "governance-view:health:9b9e53d132fb9a8d",
-    "health_view_digest": "9b9e53d132fb9a8dc4ea7933d48b922a8c8a7c378993a5ab8ad785ea4d5390fc",
-    "dashboard_view_id": "governance-view:dashboard:8beecb4bafdae12c",
-    "dashboard_view_digest": "8beecb4bafdae12c1fa6b499721a0d66b379945b75bca3058d59400ad1898c7f",
-    "metrics_id": "governance-read-model-metrics:80a36c440a9209a2",
-    "metrics_digest": "80a36c440a9209a28b514c69a79c32b7dffd7813ab49c4923473659f654f2ff5"
+    "summary_view_id": "governance-view:summary:d85fe1d272d341d6",
+    "summary_view_digest": "d85fe1d272d341d66ab78cb972ebc7163ab19e118900f587bf9ba6416b1d28f5",
+    "claims_view_id": "governance-view:claims:2d66da2eb0591adb",
+    "claims_view_digest": "2d66da2eb0591adb14a9eb1dcc1047cb529d455b543f57d33bf64777121501ea",
+    "health_view_id": "governance-view:health:22edb13b2bc85db3",
+    "health_view_digest": "22edb13b2bc85db364cc36df461bc44b4e1150c43af5e02b831d43b673cba3c8",
+    "dashboard_view_id": "governance-view:dashboard:079f38a2b2faec40",
+    "dashboard_view_digest": "079f38a2b2faec40076937b77b878b6b2e39b13872864699a2f11fc51a9c6613",
+    "metrics_id": "governance-read-model-metrics:7c7602f155381682",
+    "metrics_digest": "7c7602f155381682e55e968115d67cb0fb39afc8131efa38aaf6d5a43967106a"
   }
 }

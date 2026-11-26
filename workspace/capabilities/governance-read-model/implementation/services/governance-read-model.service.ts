@@ -172,7 +172,32 @@ export class GovernanceReadModelService {
   }
 
   public materializeDashboard(): any {
-    return this.getSystemHealthSummary();
+    const dashboardPath = EVIDENCE_PATHS.dashboard;
+    if (!fs.existsSync(dashboardPath)) {
+      recordRuntimeInvocation({
+        capability_id: "governance-read-model",
+        operation_id: "materialize-dashboard",
+        sourceRef: "GovernanceReadModelService.materializeDashboard",
+        success: false,
+        input: {},
+        result: { error: 'Dashboard evidence file not found.' }
+      });
+      return this.getSystemHealthSummary();
+    }
+
+    const dashboardContent = fs.readFileSync(dashboardPath, 'utf-8');
+    const dashboardData = JSON.parse(dashboardContent);
+    
+    recordRuntimeInvocation({
+      capability_id: "governance-read-model",
+      operation_id: "materialize-dashboard",
+      sourceRef: "GovernanceReadModelService.materializeDashboard",
+      success: true,
+      input: {},
+      result: { metrics_count: Object.keys(dashboardData.metrics).length, tracking_count: dashboardData.capability_outcome_tracking.length }
+    });
+    
+    return dashboardData;
   }
 }
 

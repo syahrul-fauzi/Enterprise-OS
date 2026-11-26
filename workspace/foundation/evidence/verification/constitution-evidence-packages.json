@@ -1,329 +1,329 @@
 [
   {
-    "package_id": "evidence-package:GraphPurityLaw:4174df50c43831bb",
-    "package_digest": "4174df50c43831bb45ee68cd94cdbc13d54049cf5251572b5a8eb00903ac81e8",
+    "package_id": "evidence-package:GraphPurityLaw:334933feda539955",
+    "package_digest": "334933feda5399551e11c99e441e7eeb5f6f448306484835c0beea17b36535da",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "GraphPurityLaw"
     ],
     "result_ids": [
-      "law-result:GraphPurityLaw:2063b2a3da5437e2"
+      "law-result:GraphPurityLaw:5105763b25e5df46"
     ],
     "result_digests": [
-      "2063b2a3da5437e2d9af570c25582725f1dc93c34c687393a57ff4647f379ea3"
+      "5105763b25e5df4628c1c7cf09c6963f9675f04a4112222e91bd03f13d1026fc"
     ],
     "proof_ids": [
-      "proof:GraphPurityLaw:263ba682ca7c100e"
+      "proof:GraphPurityLaw:fe3d151adff3876a"
     ],
     "proof_digests": [
-      "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c"
+      "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a"
     ],
     "artifact_keys": [
       "graph_purity_certificate"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:DigestLaw:c467c7a1eaf8de7e",
-    "package_digest": "c467c7a1eaf8de7e8dca21da5f2a06d09671538acb49014733f2b69a6a22ed70",
+    "package_id": "evidence-package:DigestLaw:29de84ec34b74ea7",
+    "package_digest": "29de84ec34b74ea7c0d483529fd199c29ea0e47644601ce6814f63198b9bfbb4",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "DigestLaw"
     ],
     "result_ids": [
-      "law-result:DigestLaw:87105567aac9e14f"
+      "law-result:DigestLaw:cfb9f35f7bae19f1"
     ],
     "result_digests": [
-      "87105567aac9e14fb4440de2f9ad738a2c8f585f8a00596320081287325b5f01"
+      "cfb9f35f7bae19f18faa4e830590871266510c0191d0924b71218d0c17f16d7b"
     ],
     "proof_ids": [
-      "proof:DigestLaw:3df0feb32cddeb9b"
+      "proof:DigestLaw:e4bc33388a8966b0"
     ],
     "proof_digests": [
-      "3df0feb32cddeb9b969046c79cc2833eb4c5f13e7df156b5346be69f4c018069"
+      "e4bc33388a8966b0556cf621a5e1345d704a01b21d783b507a26341e5f722f3e"
     ],
     "artifact_keys": [
       "projection_digest_certificates"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:SerializerTransparencyLaw:40456743695abe5e",
-    "package_digest": "40456743695abe5e79a14bdd4e302a687b5ac2ce188d8049752f56fbe23d0de4",
+    "package_id": "evidence-package:SerializerTransparencyLaw:154977e130f8607f",
+    "package_digest": "154977e130f8607f1940f06d8dede1751622f5364ea41b40747f81c99aaefa2c",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "SerializerTransparencyLaw"
     ],
     "result_ids": [
-      "law-result:SerializerTransparencyLaw:ed7576caf6a7cb29"
+      "law-result:SerializerTransparencyLaw:b5de387c7279ec5f"
     ],
     "result_digests": [
-      "ed7576caf6a7cb298a656016da8e2a14c901a664d0dffdf6dd9dec4da9cce072"
+      "b5de387c7279ec5ff09b582d07ed62a4ab0cff77d3d438292318c0e79f7c7b9c"
     ],
     "proof_ids": [
-      "proof:SerializerTransparencyLaw:4a02aee43076b961"
+      "proof:SerializerTransparencyLaw:5a7cc40a4f37f28c"
     ],
     "proof_digests": [
-      "4a02aee43076b961cf7fcda4eb2be68b930dc814b4e5742fe95295904398876e"
+      "5a7cc40a4f37f28c7aeb8b03a20ddbd461ec41c9cf4a7ceaa0de7d92be83ff2b"
     ],
     "artifact_keys": [
       "serializer_transparency_certificates"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:StorageTransparencyLaw:02e4306a1bd4ba42",
-    "package_digest": "02e4306a1bd4ba42071c379fa85176a879e93296f64018432c51234b6be6009a",
+    "package_id": "evidence-package:StorageTransparencyLaw:f4092c697727488b",
+    "package_digest": "f4092c697727488b065723600897cc245807b5f4aa6aa0db92e3ad4e6ee3f0da",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "StorageTransparencyLaw"
     ],
     "result_ids": [
-      "law-result:StorageTransparencyLaw:30a53b6974139d77"
+      "law-result:StorageTransparencyLaw:36f08bb43ab4f396"
     ],
     "result_digests": [
-      "30a53b6974139d776a89506eac11d42dd750e879ccf292c80b4af58c4641a649"
+      "36f08bb43ab4f396a34cfee07172956b13908dc246b908f5e42f0a4952c7262a"
     ],
     "proof_ids": [
-      "proof:StorageTransparencyLaw:e439b5c64bae99bf"
+      "proof:StorageTransparencyLaw:c84153545b5a2d97"
     ],
     "proof_digests": [
-      "e439b5c64bae99bf9c8412d32918a9c6a60ce2208b4caa3c2cf72e803f5b102e"
+      "c84153545b5a2d97c002a8316e40192818b64006e3c7b90058dbb83180c8e7ae"
     ],
     "artifact_keys": [
       "storage_transparency_certificates"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:ReplayLaw:4dee47bb9185cc14",
-    "package_digest": "4dee47bb9185cc14d6981298508ba87eb4e6bc09d9007a60447eb78e8f7f5a64",
+    "package_id": "evidence-package:ReplayLaw:46dc794236a09fdb",
+    "package_digest": "46dc794236a09fdb4ca902feaf2501e7102748b9977bfb550f2c5d349743fd0b",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "ReplayLaw"
     ],
     "result_ids": [
-      "law-result:ReplayLaw:0fab768d661e84af"
+      "law-result:ReplayLaw:db78ef6adf342a09"
     ],
     "result_digests": [
-      "0fab768d661e84af8a66f412e38d3d15c33032a7d051038c1e7dc8aab5d94933"
+      "db78ef6adf342a098a6cc21c929a29e211251714189886d0e46a0f6d8baf0417"
     ],
     "proof_ids": [
-      "proof:ReplayLaw:1f12d1ba1c48b029"
+      "proof:ReplayLaw:c9a5c0b8cc7d1656"
     ],
     "proof_digests": [
-      "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc"
+      "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343"
     ],
     "artifact_keys": [
       "replay_certificates"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:ProjectionDeterminismLaw:e8ae6a8c2df77170",
-    "package_digest": "e8ae6a8c2df771706a6496f65b24e26a896fb8bfc55e854655caa846641c4da5",
+    "package_id": "evidence-package:ProjectionDeterminismLaw:866ce86e3ffd78c9",
+    "package_digest": "866ce86e3ffd78c9d06bedaa552d6e81e66a824f4cb3447fb9d4025488306049",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "ProjectionDeterminismLaw"
     ],
     "result_ids": [
-      "law-result:ProjectionDeterminismLaw:6e2a877e13414c2c"
+      "law-result:ProjectionDeterminismLaw:2391f393002a3ac3"
     ],
     "result_digests": [
-      "6e2a877e13414c2cb6cba2920d4da74eeced0e43afe8bb01e7a69a36dc234b5c"
+      "2391f393002a3ac31c755768c1badbadef4d9978dbbe87242c799766a1c2fad7"
     ],
     "proof_ids": [
-      "proof:ProjectionDeterminismLaw:13b2537d4c2f8bed"
+      "proof:ProjectionDeterminismLaw:3574779cb28f502c"
     ],
     "proof_digests": [
-      "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     ],
     "artifact_keys": [
       "projection_determinism_certificates"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:DependencyBoundaryLaw:ceffec4d06747a74",
-    "package_digest": "ceffec4d06747a7495c13400471af8f74d4de0d24ab89ddaa3b314060c981854",
+    "package_id": "evidence-package:DependencyBoundaryLaw:164f11bc3e77fe19",
+    "package_digest": "164f11bc3e77fe199823e7743eeba1c383d42204a41f5e49bc2af5e0211841b4",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "DependencyBoundaryLaw"
     ],
     "result_ids": [
-      "law-result:DependencyBoundaryLaw:e2fe9e86ae1da980"
+      "law-result:DependencyBoundaryLaw:d64f21366b2e8793"
     ],
     "result_digests": [
-      "e2fe9e86ae1da980e551bb611fea7163cc7a02615c4fe0960787fc51336a82ad"
+      "d64f21366b2e8793423bdd529b8842e8c64e7bf98a5db9a4a560f55a5c106ac9"
     ],
     "proof_ids": [
-      "proof:DependencyBoundaryLaw:f84842ddd9b9d3b0"
+      "proof:DependencyBoundaryLaw:8085eff3ff4f6711"
     ],
     "proof_digests": [
-      "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f"
+      "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace"
     ],
     "artifact_keys": [
       "dependency_constitution"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   },
   {
-    "package_id": "evidence-package:DeterminismLaw:9bd506815f0c4f48",
-    "package_digest": "9bd506815f0c4f48a19fc5db57baf66ce095d859065bb3b7e917c5ae80580b0c",
+    "package_id": "evidence-package:DeterminismLaw:2faaabfe58db4e18",
+    "package_digest": "2faaabfe58db4e18038dc3acd4abc56c8de221d41c377ce2df4474f0216ce6ba",
     "package_scope": "single_law_evaluation",
     "law_ids": [
       "DeterminismLaw"
     ],
     "result_ids": [
-      "law-result:DeterminismLaw:ba659f3a91c2b2bb"
+      "law-result:DeterminismLaw:cb952a2f42fbeab8"
     ],
     "result_digests": [
-      "ba659f3a91c2b2bb668b7e9fe08f8acb2fcf721be4552d2b1e625cdd2eac6036"
+      "cb952a2f42fbeab8db0caf0ecbc2b95723aff4e1a83cef29940faa6b690b360e"
     ],
     "proof_ids": [
-      "proof:DeterminismLaw:1a92624f3d8eec24"
+      "proof:DeterminismLaw:131f274641822cb2"
     ],
     "proof_digests": [
-      "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a"
+      "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6"
     ],
     "artifact_keys": [
       "proof_determinism_certificate"
     ],
-    "constitutional_digest": "e1678cdf052a59c44ef39ded05f2c568566fa10a86d4518d2144d6bf9bd3e02c",
-    "proof_digest": "8d6fd92b168104c5c35eff6e7ec22531401090bcb700c2e7e5c6c603239208fe",
+    "constitutional_digest": "f4c8b68e8a6c26a02365e2291d4e6b4165513eed2dfb47c884a4d0b97217295e",
+    "proof_digest": "8b08d3a0385a86ca13e1ce948ded2035f6015e43b77dec63a40244e8b61eadac",
     "constitutional_fingerprint": {
-      "declared_graph_digest": "3d027cfd003b4b8693c1810c0b727be1c52223cd81e1113a83c82b155ccc60a8",
+      "declared_graph_digest": "49ba2736dc16abb055081c2bab581d4ccc672a8cfd92c1f2761fd0f9ef16a9f2",
       "execution_chain_digest": "12b0998228cbfb4f50dc057a4098d3dd29852730c8f37f16b96c6985a9f44e16",
       "projection_api_version": "1.0.0",
       "constitution_version": "1.0.0"
     },
-    "proof_fragments_digest": "8da5968bb5ecaced4e5a90ad7e8ed180549f327f26b0d1f0f1858d8020bf78ca",
+    "proof_fragments_digest": "5f3ab20b57eb7de2affe1ef3c8ed6f5953e57ec0bad6c1927af11a35ae245e6b",
     "proof_fragments": {
-      "graph_purity_certificate_digest": "263ba682ca7c100ec2b4d7aebd42f220c52a8146d1289de9baa1374cf72fd44c",
-      "proof_determinism_certificate_digest": "1a92624f3d8eec24d6362325dfc04e4aca2ceff905b4d808317320c4b1cc325a",
-      "dependency_constitution_digest": "f84842ddd9b9d3b0ae7267d2111564aa34a12852eec81bb837523b7f7f74b42f",
-      "projection_certificates_digest": "4a0d6eec68111e14baeba0246ff2316131cb1569a8df8ecc42fa97f1ba97b890",
-      "replay_certificates_digest": "1f12d1ba1c48b029be0f7047153a0f2c4a95d1d4c06320871b754bb96a9414dc",
-      "projection_determinism_certificates_digest": "13b2537d4c2f8bedbd392889f28fed4ef66d28c199fa9759c543f15653383430"
+      "graph_purity_certificate_digest": "fe3d151adff3876a7262d824371a88a0c6f8ea6f62e9712fe1f4349c42185b1a",
+      "proof_determinism_certificate_digest": "131f274641822cb26993cb5c205b801250c75134acea98b43f9972329c9ca1b6",
+      "dependency_constitution_digest": "8085eff3ff4f671177eee57623a887ef6d4a33267cfcd3eb8c0aac5c099caace",
+      "projection_certificates_digest": "4b0bc8d0fc6d4b041680e8ac94dff5bea181d025ce5c61c99824f1c1c3f32343",
+      "replay_certificates_digest": "c9a5c0b8cc7d1656334d193c6eeeb0c698602f6a0ef61e9dab22d835dbb65343",
+      "projection_determinism_certificates_digest": "3574779cb28f502cd4f6899b6497c0083907271f31735300759d10fafb3656b3"
     },
     "package_boundary": "Evidence package is the immutable aggregate of law-result identity and supporting governance proof fragments. Certificate issuance depends only on this frozen package, not on the internal structure or cardinality of law results."
   }

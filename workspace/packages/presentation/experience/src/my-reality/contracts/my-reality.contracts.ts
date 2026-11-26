@@ -111,6 +111,7 @@ export interface CompanionInsight {
   description?: string;
   actionLabel?: string;
   actionId?: string;
+  capabilityId?: string;
   workId?: string;
   relatedWorkId?: string;
 }

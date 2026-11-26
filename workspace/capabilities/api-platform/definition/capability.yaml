@@ -25,6 +25,7 @@ forbidden_dependencies:
   - trust-framework
 consumed_by:
   - ilc
+  - connector-ecosystem
 evidence_required: true
 stability: stable
 contracts:

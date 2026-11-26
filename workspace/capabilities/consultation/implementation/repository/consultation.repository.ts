@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { type WorkId, createWorkId } from "@repo/contracts-core";
+import { getNow } from "../../../../packages/core/kernel/src/time/time.provider.js";
 import {
   ConsultationAggregate,
   ConsultationId,

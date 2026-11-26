@@ -1,7 +1,5 @@
-import { governanceEvidenceService } from './workspace/capabilities/governance-evidence/implementation/services/governance-evidence.service.js';
+import * as constitution from "./workspace/packages/core/constitution/dist/index.js";
 
-console.log("What is governanceEvidenceService?", governanceEvidenceService);
-console.log("What type is it?", typeof governanceEvidenceService);
-console.log("What are its keys?", Object.keys(governanceEvidenceService));
-console.log("Does it have addRevenueTrackingEntry?", 'addRevenueTrackingEntry' in governanceEvidenceService);
-console.log("Is addRevenueTrackingEntry a function?", typeof governanceEvidenceService.addRevenueTrackingEntry === 'function');
+console.log("Available exports:", Object.keys(constitution));
+console.log("inspectConstitutionDependencyDiscovery type:", typeof constitution.inspectConstitutionDependencyDiscovery);
+console.log("discoverConstitutionDependencyModules type:", typeof constitution.discoverConstitutionDependencyModules);

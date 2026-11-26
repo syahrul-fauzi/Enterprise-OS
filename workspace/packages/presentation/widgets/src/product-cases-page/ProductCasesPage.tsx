@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { ProductPreviewShell } from "../product-preview-shell/ProductPreviewShell";
 // Removed CaseWorkspace import - module not found, simplified for golden spine v0.1
 import type { ProductPreviewBinding } from "@repo/presentation-experience";
@@ -34,6 +34,8 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
   const [priority, setPriority] = useState<CasePriority>("medium");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [cases, setCases] = useState<readonly any[]>([]);
+  const [loadingCases, setLoadingCases] = useState(true);
   
   // PT Establishment specific fields for full compliance with Indonesian regulations
   const [namaPTLengkap, setNamaPTLengkap] = useState("");
@@ -54,6 +56,24 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
     critical: t("cases.priority.critical"),
   };
 
+  const loadCases = useCallback(async () => {
+    setLoadingCases(true);
+    try {
+      const response = await fetch("/api/cases/list?limit=10&offset=0", {
+        method: "GET",
+        headers: { "content-type": "application/json" },
+      });
+      if (response.ok) {
+        const data = await response.json();
+        setCases(data.cases ?? []);
+      }
+    } catch (raw) {
+      console.error("[ProductCasesPage] Failed to load cases:", raw);
+    } finally {
+      setLoadingCases(false);
+    }
+  }, []);
+
   useEffect(() => {
     const searchParams = new URLSearchParams(window.location.search);
     // Auto-open create case form if:
@@ -70,6 +90,20 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
       }
     }
   }, [isNewCase]);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      void loadCases();
+    }
+  }, [isAuthenticated, loadCases]);
+
+  useEffect(() => {
+    const handleCasesRefresh = () => {
+      void loadCases();
+    };
+    window.addEventListener("cases:refresh", handleCasesRefresh);
+    return () => window.removeEventListener("cases:refresh", handleCasesRefresh);
+  }, [loadCases]);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -89,14 +123,15 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
         penanggungJawabNIK
       } : undefined;
 
-      const resp = await fetch("/api/cases/create", {
+      const resp = await fetch("/api/work/create", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title: title.trim(),
           description: description.trim() || undefined,
           priority,
-          ptEstablishmentDetails,
+          domain: "legal",
+          domainSpecificData: ptEstablishmentDetails,
         }),
       });
       if (!resp.ok) {
@@ -105,9 +140,9 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
       }
       const data = await resp.json();
       window.dispatchEvent(new CustomEvent("cases:refresh"));
-      const newId = data.id ?? (data.output && (data.output.id ?? data.output.caseId));
-      if (newId) {
-        window.location.href = `/cases/${encodeURIComponent(String(newId))}`;
+      const newWorkId = data.work?.workId ?? data.id;
+      if (newWorkId) {
+        window.location.href = `/cases/${encodeURIComponent(String(newWorkId))}`;
       } else {
         setShowCreate(false);
         setTitle("");
@@ -398,10 +433,10 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
               </form>
             </section>
           ) : (
-            <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex items-center justify-between">
+            <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+              <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-lg font-semibold text-slate-900">Lihat daftar kasus Anda</h3>
+                  <h3 className="text-lg font-semibold text-slate-900">Daftar Kasus Anda</h3>
                   <p className="text-slate-600">Semua pekerjaan hukum Anda dalam satu tempat.</p>
                 </div>
                 <button
@@ -412,7 +447,63 @@ export function ProductCasesPage({ productId, binding, caseId, session: serverSe
                   Buat Kasus Baru
                 </button>
               </div>
-            </div>
+
+              {loadingCases ? (
+                <div className="flex items-center justify-center py-12">
+                  <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" aria-hidden="true"></div>
+                  <span className="ml-3 text-sm text-slate-600">Memuat daftar kasus...</span>
+                </div>
+              ) : cases.length === 0 ? (
+                <div className="text-center py-12">
+                  <div className="text-5xl mb-4 opacity-60">📋</div>
+                  <h4 className="text-lg font-semibold text-slate-900 mb-2">Belum ada kasus</h4>
+                  <p className="text-slate-600 max-w-md mx-auto mb-6">Buat kasus baru untuk mulai mengelola pekerjaan hukum Anda.</p>
+                  <button
+                    onClick={() => setShowCreate(true)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+                  >
+                    <span aria-hidden>＋</span>
+                    Buat Kasus Pertama
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {cases.map((caseItem) => (
+                    <a
+                      key={caseItem.id || caseItem.workId}
+                      href={`/cases/${encodeURIComponent(String(caseItem.id || caseItem.workId))}`}
+                      className="block rounded-2xl border border-slate-200 p-5 transition hover:border-indigo-300 hover:bg-indigo-50/50"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="min-w-0 flex-1">
+                          <h4 className="text-base font-semibold text-slate-900 truncate">
+                            {caseItem.title || caseItem.presentation?.projectionConfig?.displayName || "Kasustan Nama"}
+                          </h4>
+                          {caseItem.description ? (
+                            <p className="mt-1 text-sm text-slate-600 line-clamp-2">
+                              {caseItem.description}
+                            </p>
+                          ) : null}
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {caseItem.priority ? (
+                              <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
+                                {caseItem.priority}
+                              </span>
+                            ) : null}
+                            {caseItem.status ? (
+                              <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-slate-700">
+                                {caseItem.status}
+                              </span>
+                            ) : null}
+                          </div>
+                        </div>
+                        <span className="text-slate-400 text-xl">→</span>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </section>
           )}
 
           {/* Removed CaseWorkspace - simplified for golden spine v0.1 */}

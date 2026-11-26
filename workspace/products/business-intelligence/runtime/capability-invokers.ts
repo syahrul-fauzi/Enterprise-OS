@@ -13,4 +13,8 @@ async function invokeCapability<Output = unknown>(
   return command.handler(input) as Promise<Output>;
 }
 
+export async function invokeKnowledgeGraphForBusinessIntelligence(workId: string) {
+  return invokeCapability("knowledge-graph", "get-graph-by-work-id", { workId });
+}
+
 export const invokeBusinessIntelligenceCapability = invokeCapability;

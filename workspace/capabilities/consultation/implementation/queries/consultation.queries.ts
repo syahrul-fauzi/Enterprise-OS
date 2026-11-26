@@ -1,249 +1,250 @@
 // @ts-nocheck
-import {
-  ConsultationAggregate,
-  ConsultationSeries,
-  ConsultationEpisode,
-  ConsultationId,
-  ConsultationSeriesId,
-  ConsultationEpisodeId,
-  type GetConsultationInput,
-  type GetConsultationOutput,
-  type SearchConsultationsInput,
-  type SearchConsultationsOutput,
-} from "../contracts/consultation.contracts.js";
-import type { CapabilityQuery } from "@repo/core-kernel";
-import { ConsultationRepositoryInMemory } from "../repository/consultation.repository.js";
-import { initIdentitySchema, SessionRepositoryInMemory, getSessionRepositoryPostgres, getWorkRepositoryPostgres } from "../../../work-core/index.js";
-import { SessionId } from "../../../packages/contracts-core/src/identity.contracts.js";
+import { z } from "zod";
+import { ConsultationId, SessionId, WorkId, UserId, TenantId, WorkspaceId } from "../../../packages/contracts-core/src/identity.contracts.js";
+import { ConsultationRepositoryPostgres } from "../repositories/consultation.repository.js";
+import { SessionRepositoryPostgres } from "../../identity/implementation/repositories/session.repository.js";
+import { WorkRepositoryPostgres, getWorkRepositoryPostgres } from "../../work-core/implementation/repository/work-postgres.repository.js";
+import { initIdentitySchema, SessionRepositoryInMemory, getSessionRepositoryPostgres } from "../../identity/implementation/repositories/index.js";
+import { getNow } from "../../../packages/core/kernel/src/time/time.provider.js";
+import { CreateConsultationWithContextSchema } from "../schemas/consultation.schemas.js";
 
-type GetConsultationQuery = CapabilityQuery<GetConsultationInput, GetConsultationOutput>;
-type SearchConsultationsQuery = CapabilityQuery<SearchConsultationsInput, SearchConsultationsOutput>;
-type GetConsultationSeriesQuery = CapabilityQuery<{ id: string; sessionId: SessionId }, ConsultationSeries | undefined>;
-type ListConsultationSeriesQuery = CapabilityQuery<{ sessionId: SessionId }, readonly ConsultationSeries[]>;
-type GetConsultationEpisodeQuery = CapabilityQuery<{ id: string; sessionId: SessionId }, ConsultationEpisode | undefined>;
-type ListConsultationEpisodesQuery = CapabilityQuery<{ seriesId: string; sessionId: SessionId }, readonly ConsultationEpisode[]>;
+// Inisialisasi repository dilakukan di dalam setiap fungsi execute() karena getWorkRepositoryPostgres() adalah async
 
-// CORE-001 Compliant: Import Work repository untuk verifikasi boundary metadata
-const workRepository = getWorkRepositoryPostgres();
+export const GetConsultationQuerySchema = z.object({
+  consultationId: ConsultationId
+});
 
-export const getConsultation: GetConsultationQuery = {
-  kind: "query",
+export const ListConsultationsQuerySchema = z.object({
+  sessionId: SessionId.optional(),
+  workId: WorkId.optional(),
+  tenantId: TenantId.optional(),
+  status: z.enum(["draft", "active", "resolved", "closed"]).optional(),
+  limit: z.number().int().min(1).max(100).default(20),
+  offset: z.number().int().min(0).default(0)
+});
+
+export const SearchConsultationsQuerySchema = z.object({
+  query: z.string(),
+  tenantId: TenantId.optional(),
+  limit: z.number().int().min(1).max(100).default(20)
+});
+
+export const getConsultation = {
   name: "consultation.get",
-  version: "0.1.0",
+  capability: "consultation",
+  input: GetConsultationQuerySchema,
+  output: z.object({
+    id: ConsultationId,
+    title: z.string(),
+    description: z.string(),
+    userNeed: z.string(),
+    workId: WorkId,
+    sessionId: SessionId,
+    status: z.string(),
+    priority: z.string().optional(),
+    founder: UserId.optional(),
+    ownership: z.string().optional(),
+    businessType: z.string().optional(),
+    domicile: z.string().optional(),
+    kbli: z.string().optional(),
+    seriesId: z.string().optional(),
+    createdAt: z.string(),
+    updatedAt: z.string()
+  }),
   async execute(input) {
-    await initIdentitySchema();
-    const { id, sessionId } = input;
-    
-    const sessionRepository = process.env.NODE_ENV === "production" && (process.env.POSTGRES_CONNECTION_STRING || process.env.DATABASE_URL)
-      ? getSessionRepositoryPostgres()
-      : SessionRepositoryInMemory;
-    const session = await sessionRepository.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.get] Invalid or revoked session - authentication violation");
+    const parsed = GetConsultationQuerySchema.parse(input);
+    const { consultationId } = parsed;
+
+    const consultation = await ConsultationRepositoryPostgres.getById(consultationId);
+    if (!consultation) {
+      throw new Error(`[consultation.get] Consultation not found: ${consultationId}`);
     }
 
-    // CORE-001: Fetch consultation lalu verifikasi core Work exists dan boundary alignment
-    const consultation = await ConsultationRepositoryInMemory.byId(ConsultationId(id));
-    if (!consultation) {
-      throw new Error("[consultation.get] Consultation not found");
-    }
-    
-    // CORE-001: Semua boundary metadata hanya berasal dari core Work primitive
-    if (consultation.workId) {
-      const coreWork = await workRepository.byWorkId(consultation.workId);
-      if (!coreWork) {
-        throw new Error("[consultation.get] Core Work not found - cannot retrieve orphaned consultation");
-      }
-      // Authority boundary check: session's tenant/workspace harus match core Work's boundaries
-      if (coreWork.tenantId !== session.tenantId || coreWork.workspaceId !== session.workspaceId) {
-        throw new Error("[consultation.get] Cross-tenant access blocked - authority boundary violation");
-      }
+    // CORE-001: Verifikasi bahwa workId masih valid di core Work primitive
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const coreWork = await workRepository.getById(consultation.workId);
+    if (!coreWork) {
+      throw new Error(`[consultation.get] Core Work not found for consultation - boundary violation`);
     }
 
     return consultation;
-  },
+  }
 };
 
-export const searchConsultations: SearchConsultationsQuery = {
-  kind: "query",
+export const listConsultations = {
+  name: "consultation.list",
+  capability: "consultation",
+  input: ListConsultationsQuerySchema,
+  output: z.array(z.object({
+    id: ConsultationId,
+    title: z.string(),
+    status: z.string(),
+    workId: WorkId,
+    sessionId: SessionId,
+    createdAt: z.string()
+  })),
+  async execute(input) {
+    const parsed = ListConsultationsQuerySchema.parse(input);
+    const { sessionId, workId, tenantId, status, limit, offset } = parsed;
+
+    const filters = {};
+    if (sessionId) filters.sessionId = sessionId;
+    if (workId) filters.workId = workId;
+    if (tenantId) filters.tenantId = tenantId;
+    if (status) filters.status = status;
+
+    const consultations = await ConsultationRepositoryPostgres.search(filters, limit, offset);
+
+    // CORE-001: Filter hanya consultation yang workId-nya masih valid di core Work primitive
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const validConsultations = [];
+    for (const consultation of consultations) {
+      const coreWork = await workRepository.getById(consultation.workId);
+      if (coreWork) {
+        validConsultations.push(consultation);
+      }
+    }
+
+    return validConsultations;
+  }
+};
+
+export const listConsultationsBySession = {
+  name: "consultation.listBySession",
+  capability: "consultation",
+  input: z.object({
+    sessionId: SessionId,
+    limit: z.number().int().min(1).max(100).default(20),
+    offset: z.number().int().min(0).default(0)
+  }),
+  output: z.array(z.object({
+    id: ConsultationId,
+    title: z.string(),
+    status: z.string(),
+    createdAt: z.string()
+  })),
+  async execute(input) {
+    const parsed = z.object({
+      sessionId: SessionId,
+      limit: z.number().int().min(1).max(100).default(20),
+      offset: z.number().int().min(0).default(0)
+    }).parse(input);
+    const { sessionId, limit, offset } = parsed;
+
+    const session = await SessionRepositoryPostgres.byId(sessionId);
+    if (!session || session.revokedAt !== null) {
+      throw new Error("[consultation.listBySession] Invalid or revoked session - authentication violation");
+    }
+
+    const consultations = await ConsultationRepositoryPostgres.search({ sessionId }, limit, offset);
+
+    // CORE-001: Filter hanya consultation yang workId-nya masih valid di core Work primitive
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const validConsultations = [];
+    for (const consultation of consultations) {
+      const coreWork = await workRepository.getById(consultation.workId);
+      if (coreWork) {
+        validConsultations.push(consultation);
+      }
+    }
+
+    return validConsultations;
+  }
+};
+
+export const listConsultationsByWork = {
+  name: "consultation.listByWork",
+  capability: "consultation",
+  input: z.object({
+    workId: WorkId,
+    limit: z.number().int().min(1).max(100).default(20),
+    offset: z.number().int().min(0).default(0)
+  }),
+  output: z.array(z.object({
+    id: ConsultationId,
+    title: z.string(),
+    status: z.string(),
+    sessionId: SessionId,
+    createdAt: z.string()
+  })),
+  async execute(input) {
+    const parsed = z.object({
+      workId: WorkId,
+      limit: z.number().int().min(1).max(100).default(20),
+      offset: z.number().int().min(0).default(0)
+    }).parse(input);
+    const { workId, limit, offset } = parsed;
+
+    // CORE-001: Verifikasi bahwa workId valid di core Work primitive
+    const { getWorkRepositoryPostgres } = await import("../../../work-core/implementation/repository/work-postgres.repository.js");
+    const workRepository = await getWorkRepositoryPostgres();
+    const coreWork = await workRepository.getById(workId);
+    if (!coreWork) {
+      throw new Error("[consultation.listByWork] Core Work not found - boundary violation");
+    }
+
+    const consultations = await ConsultationRepositoryPostgres.search({ workId }, limit, offset);
+    return consultations;
+  }
+};
+
+export const searchConsultations = {
   name: "consultation.search",
-  version: "0.1.0",
+  capability: "consultation",
+  input: SearchConsultationsQuerySchema,
+  output: z.array(z.object({
+    id: ConsultationId,
+    title: z.string(),
+    status: z.string(),
+    relevance: z.number()
+  })),
   async execute(input) {
-    await initIdentitySchema();
-    const { sessionId, query, status, priority, limit, offset } = input;
-    
-    const sessionRepo = getSessionRepositoryPostgres();
-    const session = await sessionRepo.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.search] Invalid or revoked session - authentication violation");
+    const parsed = SearchConsultationsQuerySchema.parse(input);
+    const { query, tenantId, limit } = parsed;
+
+    const filters = {};
+    if (tenantId) filters.tenantId = tenantId;
+
+    const consultations = await ConsultationRepositoryPostgres.search(filters, limit, 0);
+    // Simple relevance scoring based on query match
+    const scored = consultations.map(c => ({
+      ...c,
+      relevance: c.title.toLowerCase().includes(query.toLowerCase()) ? 1.0 : 0.5
+    }));
+
+    return scored.sort((a, b) => b.relevance - a.relevance);
+  }
+};
+
+export const getConsultationStatus = {
+  name: "consultation.getStatus",
+  capability: "consultation",
+  input: z.object({
+    consultationId: ConsultationId
+  }),
+  output: z.object({
+    id: ConsultationId,
+    status: z.enum(["draft", "active", "resolved", "closed"]),
+    lastUpdated: z.string()
+  }),
+  async execute(input) {
+    const parsed = z.object({
+      consultationId: ConsultationId
+    }).parse(input);
+    const { consultationId } = parsed;
+
+    const consultation = await ConsultationRepositoryPostgres.getById(consultationId);
+    if (!consultation) {
+      throw new Error(`[consultation.getStatus] Consultation not found: ${consultationId}`);
     }
 
-    // CORE-001: Ambil semua consultation yang terikat ke Work dalam session's tenant/workspace
-    const allConsultations = await ConsultationRepositoryInMemory.list();
-    // Filter hanya consultation yang core Work-nya berada dalam session boundaries (bukan input-derived)
-    const validConsultations = await Promise.all(
-      allConsultations.filter(async (c) => {
-        if (c.workId) {
-          const coreWork = await workRepository.byWorkId(c.workId);
-          return coreWork && coreWork.tenantId === session.tenantId && coreWork.workspaceId === session.workspaceId;
-        }
-        // Fallback untuk konsultasi lama tanpa workId (tetap validasi berdasarkan embedded metadata)
-        return c.tenantId === session.tenantId && c.workspaceId === session.workspaceId;
-      })
-    ).then(results => results.filter(Boolean));
-    
-    let filtered: readonly ConsultationAggregate[] = validConsultations;
-    const q = (query ?? "").trim().toLowerCase();
-    let filtered: readonly ConsultationAggregate[] = allWorkspaceConsultations;
-    if (status !== undefined && status !== "all") {
-      filtered = filtered.filter((c) => c.status === status);
-    }
-    if (priority !== undefined && priority !== "all") {
-      filtered = filtered.filter((c) => c.priority === priority);
-    }
-    if (q.length > 0) {
-      filtered = filtered.filter((c) => {
-        const hay = `${c.title}\n${c.description ?? ""}\n${c.userNeed}\n${c.id}\n${c.triageNotes ?? ""}`.toLowerCase();
-        return hay.includes(q);
-      });
-    }
-    const total = allWorkspaceConsultations.length;
-    const matched = filtered.length;
-    const finalLimit = Math.max(1, Math.min(500, limit ?? 50));
-    const finalOffset = Math.max(0, offset ?? 0);
-    const items = filtered.slice(finalOffset, finalOffset + finalLimit);
     return {
-      items,
-      total,
-      matched,
-      offset: finalOffset,
-      limit: finalLimit,
+      id: consultation.id,
+      status: consultation.status,
+      lastUpdated: consultation.updatedAt
     };
-  },
-};
-
-export const getConsultationSeries: GetConsultationSeriesQuery = {
-  kind: "query",
-  name: "consultation.getSeries",
-  version: "1.0.0",
-  async execute(input) {
-    await initIdentitySchema();
-    const { id, sessionId } = input;
-    
-    const sessionRepo = getSessionRepositoryPostgres();
-    const session = await sessionRepo.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.getSeries] Invalid or revoked session - authentication violation");
-    }
-
-    const series = await ConsultationRepositoryInMemory.getSeriesById(ConsultationSeriesId(id));
-    if (!series) {
-      throw new Error("[consultation.getSeries] Consultation series not found");
-    }
-    
-    // CORE-001: Validasi boundary melalui core Work jika series terikat ke Work
-    if (series.workId) {
-      const coreWork = await workRepository.byWorkId(series.workId);
-      if (!coreWork) {
-        throw new Error("[consultation.getSeries] Core Work not found - cannot retrieve orphaned series");
-      }
-      if (coreWork.tenantId !== session.tenantId || coreWork.workspaceId !== session.workspaceId) {
-        throw new Error("[consultation.getSeries] Cross-tenant access blocked - authority boundary violation");
-      }
-    }
-
-    return series;
-  },
-};
-
-export const listConsultationSeriesByWorkspace: ListConsultationSeriesQuery = {
-  kind: "query",
-  name: "consultation.listSeries",
-  version: "1.0.0",
-  async execute(input) {
-    await initIdentitySchema();
-    const { sessionId } = input;
-    
-    const sessionRepo = getSessionRepositoryPostgres();
-    const session = await sessionRepo.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.listSeries] Invalid or revoked session - authentication violation");
-    }
-
-    // CORE-001: Filter series berdasarkan core Work boundaries, bukan input workspaceId
-    const allSeries = await ConsultationRepositoryInMemory.listSeriesByWorkspace(session.workspaceId);
-    const validSeries = await Promise.all(
-      allSeries.filter(async (s) => {
-        if (s.workId) {
-          const coreWork = await workRepository.byWorkId(s.workId);
-          return coreWork && coreWork.tenantId === session.tenantId && coreWork.workspaceId === session.workspaceId;
-        }
-        return s.tenantId === session.tenantId && s.workspaceId === session.workspaceId;
-      })
-    ).then(results => results.filter(Boolean));
-
-    return validSeries;
-  },
-};
-
-export const getConsultationEpisode: GetConsultationEpisodeQuery = {
-  kind: "query",
-  name: "consultation.getEpisode",
-  version: "1.0.0",
-  async execute(input) {
-    const { id, sessionId } = input;
-    
-    const sessionRepo = getSessionRepositoryPostgres();
-    const session = await sessionRepo.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.getEpisode] Invalid or revoked session - authentication violation");
-    }
-
-    const episode = await ConsultationRepositoryInMemory.getEpisodeById(ConsultationEpisodeId(id));
-    if (!episode) {
-      throw new Error("[consultation.getEpisode] Consultation episode not found");
-    }
-    
-    // CORE-001: Validasi boundary melalui core Work jika episode terikat ke Work
-    if (episode.workId) {
-      const coreWork = await workRepository.byWorkId(episode.workId);
-      if (!coreWork) {
-        throw new Error("[consultation.getEpisode] Core Work not found - cannot retrieve orphaned episode");
-      }
-      if (coreWork.tenantId !== session.tenantId || coreWork.workspaceId !== session.workspaceId) {
-        throw new Error("[consultation.getEpisode] Cross-tenant access blocked - authority boundary violation");
-      }
-    }
-
-    return episode;
-  },
-};
-
-export const listConsultationEpisodesBySeries: ListConsultationEpisodesQuery = {
-  kind: "query",
-  name: "consultation.listEpisodes",
-  version: "1.0.0",
-  async execute(input) {
-    await initIdentitySchema();
-    const { seriesId, sessionId } = input;
-    
-    const sessionRepo = getSessionRepositoryPostgres();
-    const session = await sessionRepo.byId(SessionId(sessionId));
-    if (!session || session.revokedAt !== null) {
-      throw new Error("[consultation.listEpisodes] Invalid or revoked session - authentication violation");
-    }
-
-    const allEpisodes = await ConsultationRepositoryInMemory.listEpisodesBySeries(ConsultationSeriesId(seriesId));
-    const validEpisodes = await Promise.all(
-      allEpisodes.filter(async (e) => {
-        if (e.workId) {
-          const coreWork = await workRepository.byWorkId(e.workId);
-          return coreWork && coreWork.tenantId === session.tenantId && coreWork.workspaceId === session.workspaceId;
-        }
-        return e.tenantId === session.tenantId && e.workspaceId === session.workspaceId;
-      })
-    ).then(results => results.filter(Boolean));
-
-    return validEpisodes;
-  },
+  }
 };

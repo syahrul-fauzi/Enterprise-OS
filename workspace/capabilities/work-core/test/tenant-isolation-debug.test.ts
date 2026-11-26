@@ -1,10 +1,10 @@
 import { describe, it, expect } from "vitest";
-import { WorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
+import { WorkRepositoryInMemory, resetWorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
 import { getNow } from "@repo/core-kernel/time/time.provider.js";
 
 describe("Tenant Isolation Debug", () => {
   it("should debug save() and atomicClaim()", async () => {
-    await WorkRepositoryInMemory.reset();
+    resetWorkRepositoryInMemory();
     
     const work = await WorkRepositoryInMemory.save({
       title: "Test Work",

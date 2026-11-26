@@ -7,6 +7,7 @@ export type WorkspaceLifecycleState =
   | "PROVISIONING"
   | "READY"
   | "EXECUTING"
+  | "SUSPENDED"
   | "FINALIZING"
   | "VERIFICATION"
   | "ACCEPTED"
@@ -20,7 +21,32 @@ export type WorkspaceIsolationLevel =
   | "RUNTIME_ISOLATED"
   | "EXTERNAL_ENVIRONMENT";
 
+export type WorkspaceProviderType = "git-worktree" | "local" | "container" | "sandbox" | "external";
+
 export type ExecutionProvider = "DEFAULT" | "PAPERCLIP" | "RUFLO";
+
+export interface WorkspaceProvider {
+  readonly id: string;
+  readonly type: WorkspaceProviderType;
+  readonly name: string;
+  readonly description: string;
+  readonly availabilityScore: number;
+  readonly costScore: number;
+  readonly authorityLevel: number;
+  readonly canHandle: (context: WorkspaceContext) => Promise<boolean>;
+  readonly isAvailable: (context: WorkspaceContext) => Promise<boolean>;
+  readonly execute: (context: WorkspaceContext) => Promise<{ success: boolean; runtimeId?: string }>;
+}
+
+export interface WorkspaceResolutionRequirement {
+  readonly workspaceId: WorkspaceId;
+  readonly tenantId: TenantId;
+  readonly workId?: WorkId;
+  readonly actorId: ActorId;
+  readonly workType: string;
+  readonly isolationRequirement?: WorkspaceIsolationLevel;
+  readonly providerPriority?: Array<WorkspaceProviderType>;
+}
 
 export interface WorkspaceContext {
   readonly workspaceId: WorkspaceId;
@@ -71,7 +97,8 @@ export const WorkspaceLifecycleTransitionRules = {
     ["CONTEXT_RESOLVED", ["PROVISIONING"]],
     ["PROVISIONING", ["READY"]],
     ["READY", ["EXECUTING"]],
-    ["EXECUTING", ["FINALIZING"]],
+    ["EXECUTING", ["SUSPENDED", "FINALIZING"]],
+    ["SUSPENDED", ["EXECUTING"]],
     ["FINALIZING", ["VERIFICATION"]],
     ["VERIFICATION", ["ACCEPTED", "RETAINED"]],
     ["ACCEPTED", ["ARCHIVED"]],

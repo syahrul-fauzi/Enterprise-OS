@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from "vitest";
-import { WorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
+import { WorkRepositoryInMemory, resetWorkRepositoryInMemory } from "../implementation/repository/work-inmemory.repository.js";
 import { validateTaskPackageBinding } from "../implementation/utils/task-package-binding.utils.js";
 import { newWorkId, newTenantId, newActorId } from "@repo/contracts-core";
 
@@ -10,7 +10,7 @@ describe("Task Package Binding Integration — G2 Acceptance Tests", () => {
   let testWorkOtherTenantId: string;
 
   beforeEach(async () => {
-    await WorkRepositoryInMemory.reset();
+    resetWorkRepositoryInMemory();
     testTenantId = newTenantId();
     testActorId = newActorId();
     testWorkId = (await WorkRepositoryInMemory.save({
