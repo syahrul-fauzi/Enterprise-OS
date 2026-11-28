@@ -9,8 +9,12 @@ import {
 import { StatusBadge } from "../_components/status-badge";
 import { Section, SectionCard, LabeledRow } from "../_components/section";
 import { PageHeader } from "../_components/navigation";
+import { PerspectiveNavigation } from "../_components/perspective-navigation";
+import { DiagramFreshness } from "../_components/diagram-freshness";
+import fs from 'fs';
+import path from 'path';
 
-export default function ExecutionDesignPage() {
+export default async function ExecutionDesignPage() {
   const ex = EXECUTION_MODEL_V1;
   const em = EOS_KNOWLEDGE_MODEL.executionModel;
   const frontier = EOS_KNOWLEDGE_MODEL.evidence.frontierPending.find(
@@ -22,6 +26,23 @@ export default function ExecutionDesignPage() {
   const HUMAN_MODE_LABEL = "Phase 2 · Execution Identity Design";
   const INTERNAL_MODE_LABEL = "Gate 2 OPEN — Design Phase";
 
+  let lifecycleSvg = '';
+  let lifecycleMmd = '';
+  let sequenceMmd = '';
+  let evidenceFlowMmd = '';
+  try {
+    const lifecycleSvgPath = path.join(process.cwd(), 'workspace/apps/docs/app/execution/lifecycle.svg');
+    lifecycleSvg = fs.readFileSync(lifecycleSvgPath, 'utf8');
+    const lifecycleMmdPath = path.join(process.cwd(), 'workspace/apps/docs/app/execution/lifecycle.mmd');
+    lifecycleMmd = fs.readFileSync(lifecycleMmdPath, 'utf8');
+    const sequenceMmdPath = path.join(process.cwd(), 'workspace/apps/docs/app/execution/sequence.mmd');
+    sequenceMmd = fs.readFileSync(sequenceMmdPath, 'utf8');
+    const evidenceFlowMmdPath = path.join(process.cwd(), 'workspace/apps/docs/app/execution/evidence-flow.mmd');
+    evidenceFlowMmd = fs.readFileSync(evidenceFlowMmdPath, 'utf8');
+  } catch (e) {
+    console.log('Execution diagrams not found, using fallback');
+  }
+
   return (
     <div>
       <PageHeader
@@ -29,6 +50,63 @@ export default function ExecutionDesignPage() {
         title="Canonical Execution Model V1 — Apa Itu Pekerjaan Yang Sedang Dijalankan Dalam EOS?"
         subtitle="Definition-only page. Spec ini menjawab 4 pertanyaan arsitektural sebelum satu baris code runtime execution diimplementasikan. Scope: DESIGN, BUKAN coding."
       />
+
+      <PerspectiveNavigation />
+
+      <DiagramFreshness
+        source="EOS_KNOWLEDGE_MODEL.execution"
+        version="1.0.0"
+        lastVerified={new Date().toISOString().split('T')[0] || ''}
+        status="fresh"
+      />
+
+      <Section eyebrow="Visual Intelligence" title="Diagram Execution Lifecycle">
+        {lifecycleSvg ? (
+          <div className="bg-neutral-950 border border-neutral-800 p-5 rounded-lg overflow-x-auto">
+            <div 
+              className="w-full flex justify-center"
+              dangerouslySetInnerHTML={{ __html: lifecycleSvg }}
+            />
+          </div>
+        ) : (
+          <div className="bg-neutral-950 border border-neutral-800 p-5 rounded-lg overflow-x-auto">
+            <pre className="text-emerald-400/90 font-mono text-[11.5px] leading-6">
+              {lifecycleMmd}
+            </pre>
+          </div>
+        )}
+        <div className="mt-3 p-3 bg-neutral-900/50 border border-neutral-800 rounded-lg">
+          <p className="text-xs text-neutral-400">
+            <strong>Visual Intelligence Status:</strong> P5.2 Execution Visual Interface — Diagram menunjukkan alur Work sebagai continuity authority, dengan intent, execution participants, state transition, evidence generation, dan continuity preservation.
+          </p>
+        </div>
+      </Section>
+
+      <Section eyebrow="Sequence Diagram" title="Alur Interaksi Execution">
+        <div className="bg-neutral-950 border border-neutral-800 p-5 rounded-lg overflow-x-auto">
+          <pre className="text-sky-400/90 font-mono text-[11px] leading-5">
+            {sequenceMmd}
+          </pre>
+        </div>
+        <div className="mt-3 p-3 bg-neutral-900/50 border border-neutral-800 rounded-lg">
+          <p className="text-xs text-neutral-400">
+            Diagram sequence menunjukkan interaksi antara User, FACE, Agent Runtime, Work Core, dan Evidence Ledger. Perhatikan perbedaan antara executionKey (stable correlation) dan executionId (instance identity yang masih LOCKED untuk Gate 3/4).
+          </p>
+        </div>
+      </Section>
+
+      <Section eyebrow="Evidence Flow" title="Alur Generasi Bukti">
+        <div className="bg-neutral-950 border border-neutral-800 p-5 rounded-lg overflow-x-auto">
+          <pre className="text-teal-400/90 font-mono text-[11px] leading-5">
+            {evidenceFlowMmd}
+          </pre>
+        </div>
+        <div className="mt-3 p-3 bg-neutral-900/50 border border-neutral-800 rounded-lg">
+          <p className="text-xs text-neutral-400">
+            Alur evidence menunjukkan bahwa setiap perubahan state harus diikuti dengan generasi bukti yang tervalidasi sebelum disimpan ke ledger, untuk memastikan continuity dan auditability.
+          </p>
+        </div>
+      </Section>
 
       <Section
         eyebrow="Gate Status"

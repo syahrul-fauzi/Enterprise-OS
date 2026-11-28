@@ -12,7 +12,7 @@ const GRADIENT_VIA = color("brand", "accent") ?? color("brand", "primary");
 const GRADIENT_TO = color("status", "info");
 
 const BLUR_SMALL = spacingPx("8");
-const BLUR_LARGE = `${designTokens.spacing[8] * 2 + designTokens.spacing[8] / 4}px`;
+const BLUR_LARGE = `${(designTokens.spacing[8] || 0) * 2 + (designTokens.spacing[8] || 0) / 4}px`;
 
 export function Gradient({ conic, className, small }: GradientProps) {
   const styleVars = {

@@ -1,0 +1,28 @@
+id: shared
+name: Shared Utilities
+version: 0.1.0
+owner: core-domain
+status: ACTIVE
+introduced: "2026-07-01"
+provides:
+  - common-utilities
+  - type-definitions
+  - shared-constants
+purpose: Shared utilities, type definitions, and constants used across all EOS capabilities.
+manifest_version: 1.0.0
+implementation:
+  entry: implementation/index.ts
+depends_on:
+  - work-core
+capability:
+  name: shared
+  owner: core-domain
+  purpose: Shared utilities, type definitions, and constants used across all EOS capabilities.
+  consumers: [all capabilities]
+  maturity:
+    level: core
+  lifecycle:
+    state: active
+  evidence_required:
+    - cross_product_uniformity
+stability: stable

@@ -5,7 +5,7 @@ export function Section({
   className = "",
   id,
 }: {
-  title: string;
+  title: React.ReactNode;
   eyebrow?: string;
   children: React.ReactNode;
   className?: string;

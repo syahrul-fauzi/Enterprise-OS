@@ -7,18 +7,18 @@
     "dist",
     "implementation"
   ],
-  "types": "./dist/index.d.ts",
+  "types": "./index.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "default": "./dist/index.js"
+      "types": "./index.ts",
+      "default": "./index.ts"
     },
-    "./dist/*": {
-      "types": "./dist/*.d.ts",
-      "default": "./dist/*.js"
+    "./*": {
+      "types": "./*.ts",
+      "default": "./*.ts"
     },
     "./implementation": "./implementation/index.ts",
-    "./implementation/*": "./implementation/*",
+    "./implementation/*": "./implementation/*.ts",
     "./repositories": "./implementation/repositories/index.ts",
     "./repositories/base": "./implementation/repositories/base.repository.ts"
   },

@@ -1,0 +1,43 @@
+{
+  "experience_id": "CROSS-PRODUCT-COMPLIANCE-001",
+  "user_job": "Digital Operations requests legal compliance verification for a new operational workflow from LawyersHub",
+  "lifecycle_semantics": {
+    "states": [
+      {
+        "state": "REQUESTED",
+        "description": "Digital Operations has submitted a compliance verification request",
+        "transitions_to": ["ANALYZING"]
+      },
+      {
+        "state": "ANALYZING",
+        "description": "LawyersHub is performing compliance analysis on the operational workflow",
+        "transitions_to": ["VERIFIED", "REJECTED"]
+      },
+      {
+        "state": "VERIFIED",
+        "description": "Compliance verification completed successfully, workflow is approved",
+        "transitions_to": []
+      },
+      {
+        "state": "REJECTED",
+        "description": "Compliance verification identified issues requiring changes",
+        "transitions_to": []
+      }
+    ],
+    "end_to_end_flow": [
+      "1. Digital Operations product initiates compliance verification request for operational workflow",
+      "2. Request is dispatched through agent-orchestration with preserved Work identity",
+      "3. LawyersHub product receives cross-product request with full context continuity",
+      "4. LawyersHub agent performs compliance analysis and returns results",
+      "5. Digital Operations receives verified compliance status with linked evidence",
+      "6. All execution steps are tracked with observability and evidence registry"
+    ]
+  },
+  "product_context_requirements": [
+    "work_id must be preserved across all product boundaries",
+    "requester_product must be identified as 'digital-operations'",
+    "responder_product must be identified as 'lawyershub'",
+    "request_context must include operational workflow details",
+    "response_context must include compliance analysis results and evidence links"
+  ]
+}

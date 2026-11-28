@@ -1,0 +1,26 @@
+flowchart TD
+    A[Execution Request] --> B{Authority Boundary Check}
+    B -->|PASS| C[Policy Evaluation]
+    B -->|BLOCKED| D[Escalation Required]
+    C --> E{Approval Gate}
+    E -->|APPROVED| F[Assurance Verification]
+    E -->|HOLD| G[Pending Evidence]
+    F -->|ALL PASS| H[Execution Authorized]
+    F -->|FAIL| I[Release Conditions Not Met]
+
+    style A fill:#1e293b,stroke:#38bdf8,stroke-width:2px
+    style B fill:#0f172a,stroke:#ef4444,stroke-width:3px
+    style C fill:#1e293b,stroke:#f59e0b,stroke-width:2px
+    style E fill:#0f172a,stroke:#8b5cf6,stroke-width:3px
+    style F fill:#1e293b,stroke:#10b981,stroke-width:2px
+    style H fill:#0f172a,stroke:#14b8a6,stroke-width:3px
+    style D fill:#1e293b,stroke:#f97316,stroke-width:2px
+    style G fill:#1e293b,stroke:#facc15,stroke-width:2px
+    style I fill:#1e293b,stroke:#ec4899,stroke-width:2px
+
+    subgraph "Governance Principles"
+        direction LR
+        J[Authority is replaceable]
+        K[Work remains continuous]
+        L[No execution without evidence]
+    end

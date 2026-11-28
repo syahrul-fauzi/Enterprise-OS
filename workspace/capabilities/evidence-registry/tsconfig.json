@@ -7,6 +7,7 @@
     "paths": {
       "@repo/*": ["../../packages/*"],
       "@capabilities/*": ["../../capabilities/*"],
+      "#core/*": ["../../packages/core/*"],
       "@capabilities/requirement-management": ["../../capabilities/requirement-management"],
       "@capabilities/identity": ["../../capabilities/identity"],
       "@capabilities/work-core": ["../../capabilities/work-core"],

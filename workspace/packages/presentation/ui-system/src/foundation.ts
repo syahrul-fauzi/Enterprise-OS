@@ -39,8 +39,8 @@ export const designDefaultTheme = defaultTheme;
 export const designAvailableThemes = availableThemes;
 export const foundation = foundationRoot;
 
-export function px(n: number): string {
-  return `${n}px`;
+export function px(n: number | undefined): string {
+  return `${n ?? 0}px`;
 }
 
 export function rem(n: number): string {
@@ -63,8 +63,8 @@ export function color<K1 extends keyof ColorTokens>(
   return bucket[key as string] ?? "inherit";
 }
 
-export function shadowString(shadows: readonly ElevationShadow[]): string {
-  return shadows
+export function shadowString(shadows: readonly ElevationShadow[] | undefined): string {
+  return (shadows || [])
     .map(
       (s) =>
         `${px(s.offsetX)} ${px(s.offsetY)} ${px(s.blur)}${
@@ -79,13 +79,14 @@ export function elevationPx(key: keyof ElevationTokens): string {
 }
 
 export function transitionBase(): string {
-  const ms = motion.durations[motion.presets.fast.duration];
-  const easing = motion.easings[motion.presets.fast.easing];
+  const fastPreset = motion.presets.fast || { duration: "fast", easing: "ease-in-out" };
+  const ms = motion.durations[fastPreset.duration] || 0;
+  const easing = motion.easings[fastPreset.easing] || "ease-in-out";
   return `all ${ms}ms ${easing}`;
 }
 
 export function resolveIntent(variant: `${SemanticIntent}:${SemanticVariant}`) {
-  const intent = semantic.intents[variant];
+  const intent = semantic.intents[variant] || { bg: "default", fg: "default", radius: "md" };
   const all = {
     ...(tokens.colors.surface as unknown as Record<string, string>),
     ...(tokens.colors.status as unknown as Record<string, string>),

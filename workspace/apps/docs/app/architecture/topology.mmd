@@ -1,0 +1,26 @@
+graph TD
+    EOS[EOS V1] --> KNOW[KNOW]
+    EOS --> WORK[WORK]
+    
+    KNOW --> APPS_DOCS[apps/docs<br/>✅ PASSED]
+    WORK --> APPS_WEB[apps/web<br/>✅ PROVEN]
+    
+    APPS_WEB --> WORKSPACE[Workspace]
+    APPS_WEB --> CHAT[Chat]
+    
+    WORKSPACE --> EXECUTION[Execution Identity<br/>▶️ EXECUTION = frontier sekarang]
+    CHAT --> EXECUTION
+    
+    EXECUTION --> PROCEDURE[PROCEDURE<br/>prepare_release]
+    
+    PROCEDURE --> REQUIREMENT[Requirement]
+    PROCEDURE --> RTM[RTM]
+    PROCEDURE --> EVIDENCE[Evidence]
+    
+    style EOS fill:#4ade80,stroke:#22c55e,stroke-width:2px,color:#000
+    style KNOW fill:#60a5fa,stroke:#3b82f6,stroke-width:2px,color:#000
+    style WORK fill:#60a5fa,stroke:#3b82f6,stroke-width:2px,color:#000
+    style APPS_DOCS fill:#34d399,stroke:#10b981,stroke-width:2px,color:#000
+    style APPS_WEB fill:#34d399,stroke:#10b981,stroke-width:2px,color:#000
+    style EXECUTION fill:#fbbf24,stroke:#f59e0b,stroke-width:2px,color:#000
+    style PROCEDURE fill:#f87171,stroke:#ef4444,stroke-width:2px,color:#000

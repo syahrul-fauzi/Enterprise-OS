@@ -41,6 +41,7 @@
       "@repo/capabilities-observability/*": ["../../capabilities/observability/implementation/*"],
       "@capabilities/work-core": ["../../capabilities/work-core/contracts/work.contracts.ts"],
       "@capabilities/work-core/*": ["../../capabilities/work-core/*"],
+      "@capabilities/api-platform/*": ["../../capabilities/api-platform/*"],
       "@repo/core-kernel": ["../../packages/core/kernel/dist"],
       "@repo/core-kernel/*": ["../../packages/core/kernel/dist/*"],
       "@repo/presentation/pages/src": ["../../packages/presentation/pages/src"],

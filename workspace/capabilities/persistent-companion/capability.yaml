@@ -1,0 +1,29 @@
+id: persistent-companion
+name: Persistent Companion
+version: 0.1.0
+owner: ai-orchestration-domain
+status: ACTIVE
+introduced: "2026-10-25"
+provides:
+  - continuous-assistance
+  - context-retention
+  - long-term-memory
+purpose: Provide persistent AI companion with continuous assistance, context retention, and long-term memory across user sessions.
+manifest_version: 1.0.0
+implementation:
+  entry: implementation/index.ts
+depends_on:
+  - work-core
+  - agent-orchestration
+capability:
+  name: persistent-companion
+  owner: ai-orchestration-domain
+  purpose: Provide persistent AI companion with continuous assistance, context retention, and long-term memory across user sessions.
+  consumers: []
+  maturity:
+    level: experimental
+  lifecycle:
+    state: active
+  evidence_required:
+    - cross_product_uniformity
+stability: experimental

@@ -1,5 +1,5 @@
-import { EvidenceService } from "@eos/governance-evidence";
-import { OperationalOwnershipService } from "@eos/governance-evidence";
+import { EvidenceService } from "@capabilities/governance-evidence";
+import { OperationalOwnershipService } from "@capabilities/governance-evidence";
 
 export interface FACEConfiguration {
   readonly face_id: string;

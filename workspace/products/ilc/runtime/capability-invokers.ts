@@ -15,6 +15,10 @@ import {
   complianceCaseCommands,
   mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
+// Import persistent-companion capability untuk integrasi dengan ILC
+import { 
+  persistentWorkCompanion 
+} from "../../../capabilities/persistent-companion/implementation/services/persistent-companion.service.js";
 // Import capability registry untuk registrasi capability yang direuse
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
 
@@ -57,8 +61,24 @@ async function invokeWorkCoreCommand<Output = unknown>(
   return invokeCapability<Output>("work-core", commandName, input);
 }
 
+/**
+ * Helper untuk attach persistent companion ke pengguna ILC
+ */
+async function attachPersistentCompanion(userId: string, tenantId: string) {
+  return persistentWorkCompanion.attachToUser(userId, tenantId);
+}
+
+/**
+ * Helper untuk track work hukum dengan persistent companion
+ */
+async function trackLegalCase(userId: string, workId: string) {
+  return persistentWorkCompanion.trackWork(userId, workId as any);
+}
+
 // Export public functions untuk digunakan oleh adapter dan experience layers
 export {
   invokeCapability,
-  invokeWorkCoreCommand
+  invokeWorkCoreCommand,
+  attachPersistentCompanion,
+  trackLegalCase
 };

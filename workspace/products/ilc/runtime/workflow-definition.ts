@@ -54,7 +54,11 @@ export const ILC_WORKFLOW: WorkflowDefinition = {
       capability: "requirement-management",
       command: "requirement.create",
       description: "Formal institutional requirement captured and registered in the canonical work lifecycle.",
-      requiredRoles: ["institutional-representative", "authorized-user"]
+      requiredRoles: ["institutional-representative", "authorized-user"],
+      postAction: async (context) => {
+        await attachPersistentCompanion(context.userId, context.tenantId);
+        await trackLegalCase(context.userId, context.workId);
+      }
     },
     {
       id: "requirements-analyzed",

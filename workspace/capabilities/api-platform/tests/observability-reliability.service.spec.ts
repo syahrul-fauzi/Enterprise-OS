@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { ObservabilityReliabilityService } from "../implementation/services/observability-reliability.service";
-import { EvidenceService } from "@eos/governance-evidence";
+import { EvidenceService } from "@capabilities/governance-evidence";
 
 describe("ObservabilityReliabilityService", () => {
   let evidenceService: EvidenceService;

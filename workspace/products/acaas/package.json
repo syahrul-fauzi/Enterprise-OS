@@ -1,5 +1,5 @@
 {
-  "name": "@eos/acaas",
+  "name": "@products/acaas",
   "version": "1.0.0",
   "description": "ACaaS — Compliance-as-a-Service",
   "main": "index.ts",

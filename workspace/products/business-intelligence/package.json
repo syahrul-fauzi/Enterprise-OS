@@ -1,5 +1,5 @@
 {
-  "name": "@eos/business-intelligence",
+  "name": "@products/business-intelligence",
   "version": "1.0.0",
   "description": "Business Intelligence & Strategy Domain",
   "main": "index.ts",

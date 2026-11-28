@@ -1,7 +1,7 @@
-import { EvidenceService } from '../utils/acaas-evidence.utils.js';
-import { ObservabilityReliabilityService } from './observability-reliability.service.js';
-import { ContinuousAssuranceService } from './continuous-assurance.service.js';
-import { BusinessValueRealizationService } from './business-value-realization.service.js';
+import { EvidenceService } from '../utils/acaas-evidence.utils.ts';
+import { ObservabilityReliabilityService } from './observability-reliability.service.ts';
+import { ContinuousAssuranceService } from './continuous-assurance.service.ts';
+import { BusinessValueRealizationService } from './business-value-realization.service.ts';
 
 export interface OperationalAssuranceReport {
   timestamp: string;
@@ -32,11 +32,15 @@ export class OperationalAssuranceConsolidationService {
   private continuousAssuranceService: ContinuousAssuranceService;
   private businessValueService: BusinessValueRealizationService;
 
-  constructor() {
+  constructor(
+    observabilityService?: ObservabilityReliabilityService,
+    continuousAssuranceService?: ContinuousAssuranceService,
+    businessValueService?: BusinessValueRealizationService
+  ) {
     this.evidenceService = new EvidenceService();
-    this.observabilityService = new ObservabilityReliabilityService(this.evidenceService);
-    this.continuousAssuranceService = new ContinuousAssuranceService(this.evidenceService);
-    this.businessValueService = new BusinessValueRealizationService(this.evidenceService);
+    this.observabilityService = observabilityService || new ObservabilityReliabilityService(this.evidenceService);
+    this.continuousAssuranceService = continuousAssuranceService || new ContinuousAssuranceService(this.evidenceService);
+    this.businessValueService = businessValueService || new BusinessValueRealizationService(this.evidenceService);
   }
 
   async generateConsolidatedReport(): Promise<OperationalAssuranceReport> {

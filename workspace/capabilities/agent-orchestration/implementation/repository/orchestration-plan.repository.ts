@@ -6,6 +6,91 @@ import type {
 
 const PLANS: readonly OrchestrationPlan[] = Object.freeze([
   {
+    id: "test-simple-plan",
+    name: "Test Simple Plan",
+    description: "Test",
+    status: "ready",
+    workItems: [
+      {
+        id: "step-1",
+        workflowId: "test-workflow",
+        agentRole: "test-agent",
+        description: "Test step",
+        defaultInputs: {},
+        evidenceContract: {
+          required: true,
+          evidenceType: "test-execution",
+          correlationId: "test-work-id"
+        }
+      }
+    ]
+  },
+  {
+    id: "c3-a-sequential-integration",
+    name: "C3-A Sequential Cross-Product Integration",
+    description: "Sequential integration workflow across Services.ID → Digital Operations → LawyersHub → ILC, preserving continuous Work identity across all product contexts.",
+    status: "ready",
+    workItems: [
+      {
+        id: "services-id-initiation",
+        workflowId: "services-id.identity-verification",
+        agentRole: "services-id-agent",
+        description: "Initiate Work from Services.ID with continuous workId invariant.",
+        defaultInputs: {
+          workId: "work-c3-a-001",
+          serviceId: "sid-001"
+        },
+        evidenceContract: {
+          required: true,
+          evidenceType: "work-initiation",
+          correlationId: "work-c3-a-001"
+        }
+      },
+      {
+        id: "digital-operations-identity-verification",
+        workflowId: "digital-operations.identity-verification",
+        agentRole: "digital-operations-agent",
+        description: "Pass Work to Digital Operations for identity verification step.",
+        defaultInputs: {
+          workId: "work-c3-a-001"
+        },
+        evidenceContract: {
+          required: true,
+          evidenceType: "identity-verification",
+          correlationId: "work-c3-a-001"
+        }
+      },
+      {
+        id: "lawyershub-compliance-verification",
+        workflowId: "lawyershub.compliance-verification",
+        agentRole: "lawyershub-agent",
+        description: "Pass Work to LawyersHub for compliance verification step.",
+        defaultInputs: {
+          workId: "work-c3-a-001"
+        },
+        evidenceContract: {
+          required: true,
+          evidenceType: "compliance-verification",
+          correlationId: "work-c3-a-001"
+        }
+      },
+      {
+        id: "ilc-legal-case-verification",
+        workflowId: "ilc.legal-case-verification",
+        agentRole: "ilc-agent",
+        description: "Pass Work to ILC for final legal case verification and completion.",
+        defaultInputs: {
+          workId: "work-c3-a-001"
+        },
+        evidenceContract: {
+          required: true,
+          evidenceType: "legal-case-verification",
+          correlationId: "work-c3-a-001"
+        }
+      }
+    ]
+  },
+  {
     id: "orchestrate-requirement-delivery",
     name: "Orchestrate Requirement Delivery",
     description:
@@ -53,8 +138,6 @@ const PLANS: readonly OrchestrationPlan[] = Object.freeze([
       },
     ],
   },
-  // W-004/W-005: External System Handoff Plan (reused for cross-boundary Work execution)
-  // Uses only supported workflow: requirement-delivery-readiness (provisioned with requirementId input to pass validation)
   {
     id: "orchestrate-external-system-handoff",
     name: "Orchestrate External System Handoff (W-004/W-005 Cross-Boundary)",
@@ -64,45 +147,42 @@ const PLANS: readonly OrchestrationPlan[] = Object.freeze([
     workItems: [
       {
         id: "human-submission",
-        workflowId: "requirement-delivery-readiness", // Only supported workflow in current build
+        workflowId: "requirement-delivery-readiness",
         agentRole: "human-compliance-officer",
         description: "Human initiates regulatory workflow submission from government workspace.",
         defaultInputs: {
-          requirementId: "req_w005_regulatory_filing_abc123" // Required input to pass workflow validation
+          requirementId: "req_w005_regulatory_filing_abc123"
         },
       },
       {
         id: "agent-orchestration-step",
-        workflowId: "requirement-delivery-readiness", // Only supported workflow in current build
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-regulatory-agent",
         description: "AI agent validates authorization and routes Work to external system.",
         defaultInputs: {
-          requirementId: "req_w005_regulatory_filing_abc123" // Required input to pass workflow validation
+          requirementId: "req_w005_regulatory_filing_abc123"
         },
       },
       {
         id: "external-submission",
-        workflowId: "requirement-delivery-readiness", // Only supported workflow in current build
+        workflowId: "requirement-delivery-readiness",
         agentRole: "external-system-gateway",
         description: "Gateway submits Work to government portal via CMBCD Proxy mode.",
         defaultInputs: {
-          requirementId: "req_w005_regulatory_filing_abc123" // Required input to pass workflow validation
+          requirementId: "req_w005_regulatory_filing_abc123"
         },
       },
       {
         id: "human-review",
-        workflowId: "requirement-delivery-readiness", // Only supported workflow in current build
+        workflowId: "requirement-delivery-readiness",
         agentRole: "human-compliance-officer",
         description: "Human reviews submission confirmation and finalizes Work.",
         defaultInputs: {
-          requirementId: "req_w005_regulatory_filing_abc123" // Required input to pass workflow validation
+          requirementId: "req_w005_regulatory_filing_abc123"
         },
       },
     ],
   },
-  // DIGISC-007: Subscription Monthly Work Generation Plan (digital-operations recurring trigger support)
-// Menjalankan recurring workflow `subscription.generateMonthlyWork` yang didefinisikan di digital-operations (mantan wordpress-fix)
-// Hanya mendukung tipe langganan: monthly-retainer, yearly-managed sesuai permintaan user
   {
     id: "orchestrate-subscription-monthly-work",
     name: "Orchestrate Subscription Monthly Work Generation",
@@ -112,36 +192,33 @@ const PLANS: readonly OrchestrationPlan[] = Object.freeze([
     workItems: [
       {
         id: "subscription-validation",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow untuk compliance
+        workflowId: "requirement-delivery-readiness",
         agentRole: "subscription-agent",
         description: "Validasi status langganan aktif dan tipe langganan sebelum generate work baru.",
         defaultInputs: {
-          requirementId: "req_subscription_monthly_base" // Required input untuk pass workflow validation
+          requirementId: "req_subscription_monthly_base"
         },
       },
       {
         id: "monthly-maintenance-generation",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-maintenance-agent",
         description: "Generate work item maintenance bulanan sesuai intervalDays dari langganan.",
         defaultInputs: {
-          requirementId: "req_subscription_monthly_maintenance" // Required input untuk pass workflow validation
+          requirementId: "req_subscription_monthly_maintenance"
         },
       },
       {
         id: "billing-date-update",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "subscription-billing-agent",
         description: "Update nextBillingDate di WorkAggregate sesuai recurringIntervalDays dari langganan.",
         defaultInputs: {
-          requirementId: "req_subscription_billing_update" // Required input untuk pass workflow validation
+          requirementId: "req_subscription_billing_update"
         },
       },
     ],
   },
-  // SMACE-004: Commercial Transaction End-to-End Orchestration Plan
-  // Reuse existing supported workflow (requirement-delivery-readiness) untuk compliance dengan batas arsitektur frozen
-  // Mengorkestrasi full lifecycle bisnis: Customer Request → Work → Content Generation → Approval → Delivery → Reconciliation
   {
     id: "orchestrate-smace-commercial-transaction",
     name: "Orchestrate SMACE Commercial Transaction (E2E Business Lifecycle)",
@@ -151,80 +228,78 @@ const PLANS: readonly OrchestrationPlan[] = Object.freeze([
     workItems: [
       {
         id: "customer-brief-submission",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "human-customer",
         description: "Customer submits brief dan requirement untuk paket konten e-commerce.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "work-creation-core",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-work-core-agent",
         description: "AI agent membuat Work canonical di Work Core dengan estimated_cost/reserved_cost terpisah.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "budget-validation",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-budget-agent",
         description: "Validasi budget availability, reservasi reserved_cost, dan cek threshold 80% alert (BUD-001).",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "content-generation",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-comfyui-agent",
         description: "Jalankan generasi konten di ComfyUI (replaceable runtime), catat semua attempt/retry.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "quality-review",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "human-quality-reviewer",
         description: "Human reviewer melakukan quality check dan approve/reject konten yang dihasilkan.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "final-approval",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "human-customer",
         description: "Customer memberikan final approval untuk paket konten.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "package-delivery",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-delivery-agent",
         description: "Deliver paket konten ke customer workspace dengan manifest lengkap.",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
       {
         id: "cost-reconciliation",
-        workflowId: "requirement-delivery-readiness", // Reuse existing supported workflow
+        workflowId: "requirement-delivery-readiness",
         agentRole: "system-economics-agent",
         description: "Rekonsiliasi actual_cost dengan provider usage, hitung margin, dan catat evidence lengkap (BUD-008).",
         defaultInputs: {
-          requirementId: "req_smace_commercial_product_photography" // Required input untuk pass workflow validation
+          requirementId: "req_smace_commercial_product_photography"
         },
       },
     ],
   },
-  // digiop-104: Enterprise Onboarding Plan (Managed Digital Business Operations)
-  // Dedicated plan untuk pelanggan paket enterprise dengan dedicated SRE dan full end-to-end onboarding
   {
     id: "orchestrate-enterprise-onboarding",
     name: "Orchestrate Enterprise Onboarding (digiop-104)",
@@ -283,7 +358,114 @@ const PLANS: readonly OrchestrationPlan[] = Object.freeze([
       },
     ],
   },
+  {
+    id: "cross-product-compliance-verification",
+    name: "Cross-Product Legal Compliance Verification",
+    description: "Orchestrates cross-product compliance verification between Digital Operations and LawyersHub",
+    status: "ready",
+    workItems: [
+      {
+        id: "step-1",
+        workflowId: "dispatch-compliance-request",
+        agentRole: "digital-operations",
+        description: "Digital Operations submits compliance verification request",
+        defaultInputs: {
+          action: "submit-compliance-request"
+        }
+      },
+      {
+        id: "step-2",
+        workflowId: "analyze-compliance-requirements",
+        agentRole: "lawyershub",
+        description: "LawyersHub analyzes compliance requirements for operational workflow",
+        defaultInputs: {
+          action: "analyze-compliance"
+        }
+      },
+      {
+        id: "step-3",
+        workflowId: "return-compliance-results",
+        agentRole: "digital-operations",
+        description: "Digital Operations receives compliance verification results",
+        defaultInputs: {
+          action: "process-compliance-results"
+        }
+      }
+    ]
+  },
+  {
+    id: "lawyershub-ilc-compliance-verification",
+    name: "LawyersHub ↔ ILC Compliance Verification",
+    description: "Orchestrates cross-product compliance verification between LawyersHub and ILC",
+    status: "ready",
+    workItems: [
+      {
+        id: "step-1",
+        workflowId: "submit-legal-matter-for-compliance",
+        agentRole: "lawyershub",
+        description: "LawyersHub submits legal matter for compliance verification",
+        defaultInputs: {
+          action: "submit-compliance-request"
+        }
+      },
+      {
+        id: "step-2",
+        workflowId: "analyze-legal-matter-compliance",
+        agentRole: "ilc",
+        description: "ILC analyzes legal matter against compliance requirements",
+        defaultInputs: {
+          action: "analyze-compliance"
+        }
+      },
+      {
+        id: "step-3",
+        workflowId: "return-compliance-results-to-lawyershub",
+        agentRole: "lawyershub",
+        description: "LawyersHub receives compliance verification results",
+        defaultInputs: {
+          action: "process-compliance-results"
+        }
+      }
+    ]
+  },
+  {
+    id: "services-id-digital-operations-identity-verification",
+    name: "Services.ID ↔ Digital Operations Identity Verification",
+    description: "Orchestrates cross-product identity verification between Services.ID and Digital Operations",
+    status: "ready",
+    workItems: [
+      {
+        id: "step-1",
+        workflowId: "submit-service-request-for-identity-verification",
+        agentRole: "services-id",
+        description: "Services.ID submits service request for identity verification",
+        defaultInputs: {
+          action: "submit-identity-verification-request"
+        }
+      },
+      {
+        id: "step-2",
+        workflowId: "verify-identity-against-digital-operations",
+        agentRole: "digital-operations",
+        description: "Digital Operations verifies identity against operational records",
+        defaultInputs: {
+          action: "verify-identity"
+        }
+      },
+      {
+        id: "step-3",
+        workflowId: "return-identity-verification-results-to-services-id",
+        agentRole: "services-id",
+        description: "Services.ID receives identity verification results",
+        defaultInputs: {
+          action: "process-identity-verification-results"
+        }
+      }
+    ]
+  }
 ]);
+
+export { PLANS };
 
 export const OrchestrationPlanRepositoryInMemory: OrchestrationPlanRepository = {
   kind: "repository",

@@ -3,7 +3,7 @@
 // Gate A requirement: hapus semua duplikat safeRecordEvidence, gunakan canonical dari work-core
 import type { WorkspaceId, EvidenceBoundary } from "@repo/contracts-core";
 import { validateBoundaryAccess } from "@repo/contracts-core";
-import { safeRecordEvidence } from "@capabilities/work-core/implementation/utils/evidence.utils.js";
+import { safeRecordEvidence } from "@capabilities/work-core/implementation/utils/evidence.utils.ts";
 
 export class EvidenceService {
   async recordRuntimeInvocation(payload: {

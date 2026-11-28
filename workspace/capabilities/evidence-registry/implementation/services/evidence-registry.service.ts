@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { requirementService } from "../../../requirement-management/implementation/index.js";
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import type {
   AssessEvidenceInput,
   AssessEvidenceOutput,

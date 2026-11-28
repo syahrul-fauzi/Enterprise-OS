@@ -1,5 +1,5 @@
 {
-  "name": "@eos/service-discovery",
+  "name": "@capabilities/service-discovery",
   "version": "1.0.0",
   "type": "module",
   "main": "implementation/index.ts",

@@ -1,4 +1,4 @@
-import { EvidenceService } from "@eos/governance-evidence";
+import { EvidenceService } from "../utils/acaas-evidence.utils.ts";
 
 export interface ErrorRateMetric {
   readonly metric_id: string;

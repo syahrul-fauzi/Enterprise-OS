@@ -3243,6 +3243,22 @@ export const consultationCommands: Readonly<Record<string, CapabilityCommand | F
   "learning.approve-candidate": approveLearningCandidate,
   "create_observability_incident": createObservabilityIncident,
   "consultation.checkAutonomyBoundary": checkAutonomyBoundary,
+  "consultation.initiateHandoff": async (input: any) => {
+    const { initiateHandoff } = await import("./handoff.commands.js");
+    return initiateHandoff.execute(input);
+  },
+  "consultation.acceptHandoff": async (input: any) => {
+    const { acceptHandoff } = await import("./handoff.commands.js");
+    return acceptHandoff.execute(input);
+  },
+  "consultation.completeHandoff": async (input: any) => {
+    const { completeHandoff } = await import("./handoff.commands.js");
+    return completeHandoff.execute(input);
+  },
+  "consultation.getHandoffHistory": async (input: any) => {
+    const { getHandoffHistory } = await import("./handoff.commands.js");
+    return getHandoffHistory.execute(input);
+  },
 } as const;
 
 export function registerConsultationCapability() {

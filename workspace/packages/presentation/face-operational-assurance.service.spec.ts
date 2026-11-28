@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { FACEOperationalAssuranceService } from "./face-operational-assurance.service";
-import { EvidenceService } from "@eos/governance-evidence";
-import { OperationalOwnershipService } from "@eos/governance-evidence";
+import { EvidenceService } from "@capabilities/governance-evidence";
+import { OperationalOwnershipService } from "@capabilities/governance-evidence";
 
 describe("FACEOperationalAssuranceService", () => {
   let evidenceService: EvidenceService;

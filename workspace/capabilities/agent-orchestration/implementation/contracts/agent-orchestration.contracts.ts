@@ -31,6 +31,11 @@ export interface OrchestrationPlanRepository {
 export interface DispatchOrchestrationInput {
   readonly planId: string;
   readonly inputs?: Readonly<Record<string, unknown>>;
+  readonly productContext?: Readonly<{
+    requesterProduct: string;
+    responderProduct: string;
+    requestContext?: Readonly<Record<string, unknown>>;
+  }>;
 }
 
 export interface OrchestrationDispatchStep {

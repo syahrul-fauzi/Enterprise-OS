@@ -155,6 +155,11 @@ export class AgentOrchestrationService {
       success: result.status === "completed",
       input,
       result,
+      metadata: {
+        productContext: input.productContext,
+        workId: workId,
+        crossProductExecution: input.productContext !== undefined
+      }
     });
     return result;
   }

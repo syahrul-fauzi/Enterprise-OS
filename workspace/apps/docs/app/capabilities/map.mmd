@@ -1,0 +1,92 @@
+flowchart TD
+    %% ==========================================
+    %% EOS CAPABILITY MAP — P5.1 VISUAL INTELLIGENCE
+    %% ==========================================
+    %% Source: EOS_KNOWLEDGE_MODEL.capabilities.registry
+    %% Generated: 2026-11-27
+    %% Status: PARTIAL — akan diperbarui seiring bertambahnya capability
+    %% ==========================================
+
+    %% ==========================================
+    %% DOMAIN DEFINITIONS
+    %% ==========================================
+    subgraph CORE [🔴 CORE — Semantic Authority]
+        direction TB
+        work[Work Core<br/><small>Continuity Authority</small>]
+        identity[Identity & Ownership<br/><small>Semantic Boundary</small>]
+        evidence[Evidence Core<br/><small>Authoritative State</small>]
+    end
+
+    subgraph GOVERNANCE [🟠 GOVERNANCE — Policy & Assurance]
+        direction TB
+        governance_evidence[Governance Evidence<br/><small>Verification & Audit</small>]
+        governance_read[Governance Read Model<br/><small>Policy Evaluation</small>]
+        gates[Gates & Assurance<br/><small>Release Conditions</small>]
+    end
+
+    subgraph EXECUTION [🟡 EXECUTION — Runtime & Orchestration]
+        direction TB
+        agent_orchestration[Agent Orchestration<br/><small>Execution Coordination</small>]
+        workflow_engine[Workflow Engine<br/><small>Procedure Execution</small>]
+        api_platform[API Platform<br/><small>Interface & Routing</small>]
+    end
+
+    subgraph INTERFACE [🟢 INTERFACE — Human & System]
+        direction TB
+        face[FACE<br/><small>Role-Specific UI</small>]
+        surfaces[Surfaces<br/><small>Workspace, Chat, MCP</small>]
+        documentation[Documentation<br/><small>Knowledge Interface</small>]
+    end
+
+    subgraph EVIDENCE [🔵 EVIDENCE — Trace & Verify]
+        direction TB
+        evidence_registry[Evidence Registry<br/><small>Persistent Storage</small>]
+        observability[Observability<br/><small>Runtime Monitoring</small>]
+        continuous_assurance[Continuous Assurance<br/><small>Automated Checks</small>]
+    end
+
+    %% ==========================================
+    %% REUSE RELATIONSHIPS
+    %% ==========================================
+    work --> |reused by| agent_orchestration
+    work --> |reused by| workflow_engine
+    identity --> |reused by| governance_read
+    evidence --> |reused by| evidence_registry
+    governance_evidence --> |reused by| continuous_assurance
+    governance_read --> |reused by| gates
+    agent_orchestration --> |reused by| surfaces
+    api_platform --> |reused by| face
+    documentation --> |reused by| architecture_page[Architecture Page]
+    documentation --> |reused by| capabilities_page[Capabilities Page]
+    observability --> |reused by| continuous_assurance
+
+    %% ==========================================
+    %% STATUS CLASSES
+    %% ==========================================
+    classDef stable fill:#10b981,stroke:#059669,stroke-width:2px,color:#fff
+    classDef partial fill:#3b82f6,stroke:#2563eb,stroke-width:2px,color:#fff
+    classDef experimental fill:#f59e0b,stroke:#d97706,stroke-width:2px,color:#000
+    classDef core fill:#ef4444,stroke:#dc2626,stroke-width:3px,color:#fff
+
+    %% ==========================================
+    %% APPLY STATUS
+    %% ==========================================
+    class work,identity,evidence core
+    class governance_evidence,governance_read,agent_orchestration,api_platform partial
+    class gates,workflow_engine,face,surfaces,documentation,evidence_registry,observability,continuous_assurance experimental
+
+    %% ==========================================
+    %% LEGEND
+    %% ==========================================
+    subgraph LEGEND [📋 LEGEND — Capability Status]
+        direction LR
+        stable_legend[✅ STABLE<br/><small>Production Ready</small>]
+        partial_legend[🔶 PARTIAL<br/><small>Certification In Progress</small>]
+        experimental_legend[⚠️ EXPERIMENTAL<br/><small>Frontier Implementation</small>]
+        core_legend[🔴 CORE<br/><small>Semantic Authority</small>]
+    end
+
+    class stable_legend stable
+    class partial_legend partial
+    class experimental_legend experimental
+    class core_legend core

@@ -1,0 +1,30 @@
+flowchart LR
+    A[Gate Status] --> B[Source Accuracy]
+    A --> C[Dependency Validation]
+    A --> D[Contract Compliance]
+    A --> E[Security Assurance]
+    A --> F[Evidence Completeness]
+    
+    B --> G[Gate PASS]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    
+    G --> H[Execution Authorized]
+
+    style A fill:#0f172a,stroke:#8b5cf6,stroke-width:3px
+    style B fill:#1e293b,stroke:#38bdf8,stroke-width:2px
+    style C fill:#1e293b,stroke:#f59e0b,stroke-width:2px
+    style D fill:#1e293b,stroke:#10b981,stroke-width:2px
+    style E fill:#1e293b,stroke:#ef4444,stroke-width:2px
+    style F fill:#1e293b,stroke:#14b8a6,stroke-width:2px
+    style G fill:#0f172a,stroke:#22c55e,stroke-width:3px
+    style H fill:#0f172a,stroke:#10b981,stroke-width:3px
+
+    subgraph "Gate Conditions"
+        direction TB
+        I[All conditions must be satisfied]
+        J[No single condition is sufficient alone]
+        K[Evidence must be independently verifiable]
+    end

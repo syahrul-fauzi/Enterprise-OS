@@ -1,0 +1,30 @@
+id: commerce-product
+name: Commerce Product
+version: 0.1.0
+owner: commerce-domain
+status: ACTIVE
+introduced: "2026-10-01"
+provides:
+  - product-catalog
+  - product-lifecycle
+  - product-pricing
+purpose: Manage commerce product catalog, lifecycle, and pricing across EOS commerce products.
+manifest_version: 1.0.0
+implementation:
+  entry: implementation/index.ts
+depends_on:
+  - work-core
+  - workflow-engine
+capability:
+  name: commerce-product
+  owner: commerce-domain
+  purpose: Manage commerce product catalog, lifecycle, and pricing across EOS commerce products.
+  consumers:
+    - retail-inventory
+  maturity:
+    level: experimental
+  lifecycle:
+    state: active
+  evidence_required:
+    - cross_product_uniformity
+stability: experimental

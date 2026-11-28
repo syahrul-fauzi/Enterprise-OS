@@ -1,4 +1,4 @@
-import { EvidenceService } from '../utils/acaas-evidence.utils.js';
+import { EvidenceService } from '../utils/acaas-evidence.utils.ts';
 
 export interface WorkCompletionMetric {
   readonly workstream_id: string;

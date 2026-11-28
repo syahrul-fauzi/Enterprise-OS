@@ -1,0 +1,16 @@
+{
+  "name": "eos-diagram-design",
+  "version": "1.0.0",
+  "description": "Reusable visual intelligence capability for EOS agents",
+  "author": "EOS Team",
+  "license": "MIT",
+  "capabilities": [
+    "architecture-diagram",
+    "sequence-diagram",
+    "state-machine-diagram",
+    "data-flow-diagram",
+    "requirement-traceability-diagram"
+  ],
+  "dependencies": [],
+  "runtime": "python3"
+}

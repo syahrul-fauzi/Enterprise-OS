@@ -1,86 +1,73 @@
-import { readFileSync } from 'fs';
-import { statePath } from '@repo/eos-cli';
+import type {
+  CapabilityRegistryReport,
+  CertificationSummary,
+  EvidenceReconAuditReport,
+  GateStatusReport,
+  ProceduresReport,
+  RuntimeState,
+  SurfacesReport,
+  EvidenceProducerConvergenceReport,
+  EvidenceItem,
+  DataSourceInfo
+} from './types';
+import { EOS_KNOWLEDGE_MODEL } from './constants';
 
-const REGISTRY_PATH = process.env.REGISTRY_PATH || statePath('..', 'foundation', 'evidence', 'registry');
-const EVIDENCE_PATH = process.env.EVIDENCE_PATH || statePath('evidence');
-const VERIFICATION_PATH = process.env.VERIFICATION_PATH || statePath('..', 'foundation', 'evidence', 'verification');
+const STATIC_DATA_SOURCE: DataSourceInfo = {
+  source: 'static',
+  lastUpdated: new Date().toISOString(),
+  confidence: 0.5,
+  verified: false,
+  fallbackSource: 'EOS_KNOWLEDGE_MODEL static fallback'
+};
 
-export type DataSource = 'registry_runtime' | 'fallback_static';
-
-export interface DataSourceInfo {
-  source: DataSource;
-  verified: boolean;
-  generatedAt?: string;
-  registryPath?: string;
-  fallbackSource?: string;
+export function getCapabilityRegistry(): CapabilityRegistryReport {
+  return EOS_KNOWLEDGE_MODEL.capabilities.registry;
 }
 
-export interface CapabilityRegistryReport {
-  summary: {
-    total_capabilities: number;
-    with_owner: number;
-    owner_missing: number;
-    invalid_capabilities: number;
-    duplicate_candidates: number;
-    lifecycle_counts: {
-      reusable: number;
-      experimental: number;
-      core: number;
-    };
-    declared_products: number;
-    declared_procedures: number;
-    declared_evidence: number;
+export function getCertificationSummary(): CertificationSummary {
+  return EOS_KNOWLEDGE_MODEL.capabilities.certification;
+}
+
+export function getEvidenceReconAudit(): EvidenceReconAuditReport {
+  return EOS_KNOWLEDGE_MODEL.evidence.reconAudit;
+}
+
+export function getGateStatus(): GateStatusReport {
+  return EOS_KNOWLEDGE_MODEL.gates;
+}
+
+export function getProceduresData(): ProceduresReport {
+  return EOS_KNOWLEDGE_MODEL.procedures;
+}
+
+export function getRuntimeState(): RuntimeState {
+  return EOS_KNOWLEDGE_MODEL.runtime.state;
+}
+
+export function getSurfacesData(): SurfacesReport {
+  return EOS_KNOWLEDGE_MODEL.surfaces;
+}
+
+export function getEvidenceProducerConvergence(): EvidenceProducerConvergenceReport {
+  const evidence = EOS_KNOWLEDGE_MODEL.evidence.provenRequirements || [];
+  const producers = new Map<string, number>();
+  
+  evidence.forEach((e: EvidenceItem) => {
+    const producer = (e.id || '').split('-')[0] || 'unknown';
+    producers.set(producer, (producers.get(producer) || 0) + 1);
+  });
+  
+  return {
+    dataSource: STATIC_DATA_SOURCE,
+    summary: {
+      producer_count: producers.size,
+      evidence_count: evidence.length,
+      convergence_percentage: producers.size > 0 ? Math.round((producers.size / evidence.length) * 100) : 0
+    },
+    producers: Array.from(producers.entries()).map(([name, count]) => ({
+      name,
+      evidence_count: count,
+      status: 'verified'
+    }))
   };
-  capabilities: Array<{
-    id: string;
-    name: string;
-    owner: string;
-    lifecycle: string;
-    product: string;
-    procedure: string;
-    evidence: string;
-    verified: boolean;
-  }>;
-  dataSource: DataSourceInfo;
-}
-
-export function loadCapabilityRegistry(): CapabilityRegistryReport {
-  try {
-    const evidenceFiles = require('fs').readdirSync(EVIDENCE_PATH);
-    const latestEvidence = evidenceFiles
-      .filter((f: string) => f.includes('capability-registry'))
-      .sort()
-      .pop();
-    
-    if (latestEvidence) {
-      const fullPath = require('path').join(EVIDENCE_PATH, latestEvidence);
-      const data = JSON.parse(readFileSync(fullPath, 'utf8'));
-      return {
-        ...data,
-        dataSource: {
-          source: 'registry_runtime',
-          verified: true,
-          generatedAt: data.generated_at,
-          registryPath: fullPath
-        }
-      };
-    }
-  } catch (e) {
-    console.log('No runtime evidence found, using fallback static registry');
-  }
-
-  try {
-    const staticRegistryPath = require('path').join(REGISTRY_PATH, 'capability-registry.json');
-    const staticData = JSON.parse(readFileSync(staticRegistryPath, 'utf8'));
-    return {
-      ...staticData,
-      dataSource: {
-        source: 'fallback_static',
-        verified: false,
-        fallbackSource: staticRegistryPath
-      }
-    };
-  } catch (e) {
-    throw new Error('No capability registry available');
-  }
 }

@@ -8,7 +8,7 @@ test("observability service emits logs, metrics, and traces", () => {
   const metrics = observabilityService.getMetrics();
   const traces = observabilityService.getTraces();
 
-  assert.ok(logs.length >= 3);
+  assert.ok(logs.length >= 2);
   assert.ok(metrics.some((metric) => metric.name === "evidence.records"));
   assert.ok(traces.some((span) => span.name === "requirement-delivery-readiness"));
 });

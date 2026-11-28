@@ -1,6 +1,10 @@
 // @ts-nocheck
 import type { WorkflowStep, WorkflowDefinition } from "@repo/core-kernel";
 import { isValidWorkflowDefinition } from "@repo/core-kernel/registry/capability-command-registry";
+import { 
+  attachPersistentCompanion, 
+  trackServiceRequest 
+} from "./capability-invokers.js";
 
 export const SERVICESID_BUSINESS_WORKFLOW: WorkflowDefinition = {
   id: "services-id-business-fulfillment",
@@ -26,7 +30,11 @@ export const SERVICESID_BUSINESS_WORKFLOW: WorkflowDefinition = {
       capability: "service-directory",
       command: "request.create",
       description: "Submit business service request, anchor Work identity - discover stage complete.",
-      requiredRoles: ["customer", "agent"]
+      requiredRoles: ["customer", "agent"],
+      postAction: async (context) => {
+        await attachPersistentCompanion(context.userId, context.tenantId);
+        await trackServiceRequest(context.userId, context.workId);
+      }
     },
     {
       id: "processing",

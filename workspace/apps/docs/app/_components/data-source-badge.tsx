@@ -1,4 +1,4 @@
-import type { DataSourceInfo } from "../_lib/registry-client";
+import type { DataSourceInfo } from "../_lib/types";
 
 export function DataSourceBadge({ dataSource }: { dataSource: DataSourceInfo }) {
   const verified = dataSource.verified;

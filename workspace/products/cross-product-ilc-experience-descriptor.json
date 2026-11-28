@@ -1,0 +1,22 @@
+{
+  "product_pair": "LawyersHub ↔ ILC (Integrated Legal Compliance)",
+  "lifecycle_semantics": {
+    "REQUESTED": "LawyersHub submits legal matter for compliance verification",
+    "ANALYZING": "ILC analyzes legal matter against compliance requirements",
+    "VERIFIED": "ILC confirms legal matter meets all compliance requirements",
+    "REJECTED": "ILC identifies compliance violations requiring remediation"
+  },
+  "end_to_end_flow": [
+    "1. LawyersHub user creates new legal matter requiring compliance verification",
+    "2. LawyersHub submits compliance request to ILC with legal matter details",
+    "3. ILC analyzes legal matter against applicable regulations and internal policies",
+    "4. ILC returns compliance verification results to LawyersHub",
+    "5. LawyersHub displays compliance status and any required remediation actions"
+  ],
+  "user_facing_wording": {
+    "request_button": "Verify Compliance with ILC",
+    "status_pending": "Compliance verification in progress...",
+    "status_verified": "✓ Compliance Verified",
+    "status_rejected": "⚠ Compliance Violations Detected"
+  }
+}
