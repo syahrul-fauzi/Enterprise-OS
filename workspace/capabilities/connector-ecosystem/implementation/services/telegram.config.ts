@@ -5,7 +5,7 @@
  * Reuses service-directory PostgreSQL patterns and maintains backward API compatibility
  */
 import { Pool, getPool } from "../../../identity/implementation/repositories/base.repository.js";
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "@repo/core-kernel";
 import { createTenantId, type TenantId } from "@repo/contracts-core";
 
 // Initialize connection pool with unified connection string

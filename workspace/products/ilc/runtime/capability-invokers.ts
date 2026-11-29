@@ -12,9 +12,11 @@
 // Reuse investment-compliance capability (ACaaS) - EOS-360-003 Capability Reusability
 // Termasuk import mapMcpPayloadToExecutionEnvelope sebagai capability standar Genesis
 import { 
-  complianceCaseCommands,
-  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+  complianceCaseCommands
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
+import { 
+  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+} from "../../../capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.js";
 // Import persistent-companion capability untuk integrasi dengan ILC
 import { 
   persistentWorkCompanion 

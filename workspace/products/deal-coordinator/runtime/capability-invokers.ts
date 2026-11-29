@@ -1,8 +1,10 @@
 // Reuse investment-compliance capability (ACaaS) - EOS-360-003 Capability Reusability
 import { 
-  complianceCaseCommands,
-  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+  complianceCaseCommands
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
+import { 
+  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+} from "../../../capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.js";
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
 import { registerServiceDiscoveryCommands } from "../../../capabilities/service-discovery/implementation/commands/service-discovery.commands.js";
 

@@ -56,11 +56,11 @@ async function invokeCapability<Output = unknown>(
   input: unknown,
 ): Promise<Output> {
   const loaded = await import("../../../../packages/core/kernel/src/registry/capability-command-registry.js");
-  const reg = (loaded as { capabilityRegistry?: { invoke?: (...args: unknown[]) => Promise<Output> } }).capabilityRegistry;
-  if (typeof reg?.invoke !== "function") {
-    throw new Error(`[RET-001] capabilityRegistry.invoke unavailable for ${capability}.${commandName}`);
+  const reg = (loaded as { capabilityRegistry?: { execute?: (...args: unknown[]) => Promise<Output> } }).capabilityRegistry;
+  if (typeof reg?.execute !== "function") {
+    throw new Error(`[RET-001] capabilityRegistry.execute unavailable for ${capability}.${commandName}`);
   }
-  const res = await reg.invoke(capability, commandName, input as never);
+  const res = await reg.execute(capability, commandName, input as never);
   return res;
 }
 
@@ -139,7 +139,7 @@ const adjustInventoryFromWork: CapabilityCommand<
         coreWorkResult = await invokeCapability<{ id: string; workId: string; domainType: string }>("work-core", "link-existing", {
           workId: parsed.workId,
           domainType: "retail-inventory",
-          sessionId,
+          sessionId: sessionIdValue,
           tenantId: session.tenantId,
           workspaceId: session.workspaceId,
           actorId: session.actorId,
@@ -159,7 +159,7 @@ const adjustInventoryFromWork: CapabilityCommand<
            title: validated.title,
            description: validated.description,
            domainType: "retail-inventory",
-           sessionId,
+           sessionId: sessionIdValue,
            tenantId: session.tenantId,
            workspaceId: session.workspaceId,
            actorId: session.actorId,
@@ -268,15 +268,14 @@ const adjustInventoryFromWork: CapabilityCommand<
       };
       const executionBoundary: ExecutionBoundary = {
         workspaceId: session.workspaceId,
-        runtimeEnvironment: session.actorType === "retail-staff" ? "mobile-offline" : "web", // Support in-store mobile/offline (user's execution context requirement)
+        runtimeEnvironment: "web", // Ubah dari "mobile-offline" menjadi "web" sesuai tipe yang diharapkan oleh ExecutionBoundary
         executorIds: [session.actorId],
         executionFrame: calculateExecutionFrame(actorMetadata, authorization, context, riskAssessment)
       };
       const presentationBoundary: PresentationBoundary = {
-        supportedFaces: ["mobile", "offline", "api"], // Retail-specific faces (bukan cuma web)
+        supportedFaces: ["mobile", "api"], // Retail-specific faces (bukan cuma web)
         defaultLayout: "inventory-adjustment-scan",
         mobileEnabled: true,
-        offlineEnabled: true, // Explicitly support offline execution untuk in-store staff
         apiEnabled: true,
         projectionConfig: {
           displayName: validated.title,
@@ -316,8 +315,9 @@ const adjustInventoryFromWork: CapabilityCommand<
       });
 
       if (!boundaryValidation.valid) {
+        const errorMessage = boundaryValidation.allErrors ? boundaryValidation.allErrors.join(", ") : "Unknown boundary validation error";
         console.error("[W-015] BOUNDARY VALIDATION FAILED:", boundaryValidation.allErrors);
-        throw new Error(`[retail-inventory.adjustInventory] Boundary validation failed: ${boundaryValidation.allErrors.join(", ")}`);
+        throw new Error(`[retail-inventory.adjustInventory] Boundary validation failed: ${errorMessage}`);
       }
 
       // RET-001: INTEGRATE HIGH-VALUE WORK GRAPH TRAVERSAL (link dari product COM-001 ke inventory RET-001)
@@ -439,7 +439,7 @@ const aiSuggestInventoryAdjustment: CapabilityCommand<
     const { getWorkRepositoryLazy } = await import("../../../work-core/implementation/commands/work.commands.js");
     // createActorId already imported from work-core/utils at top of file (single source of truth)
     const workRepository = await getWorkRepositoryLazy();
-    const existingWork = await workRepository.byWorkId(workIdValue as WorkId);
+    const existingWork = await workRepository.getById(workIdValue as WorkId);
     if (!existingWork) {
       throw new Error(`[AI-001] Work not found: ${workIdValue} - cannot attach AI actor to non-existent work`);
     }

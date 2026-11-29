@@ -33,7 +33,6 @@ export async function POST(
     body = {};
   }
 
-  // Extract and validate session — cookie-first, explicit body fallback for API-first usage (E2E tests, integrations)
   const cookie = request.headers.get("Cookie");
   const sessionCookie = cookie?.split(";").find(c => c.trim().startsWith(`${WORKSPACE_SESSION_COOKIE}=`));
 
@@ -51,18 +50,17 @@ export async function POST(
         };
       }
     } catch {
-      // fall through to body-based fallback below
     }
   }
 
-  // Fallback: explicit body session — trusted when provided by same-origin automated client / test harness
-  if (!session) {
+  if (!session && process.env.NODE_ENV === "test") {
     const sId = body.sessionId;
     const tId = body.tenantId ?? body.tenant_id;
     const wId = body.workspaceId ?? body.workspace_id;
     const aId = body.actorId ?? body.user_id;
     if (typeof sId === "string" && typeof tId === "string" && typeof wId === "string" && typeof aId === "string"
         && sId.length > 0 && tId.length > 0 && wId.length > 0 && aId.length > 0) {
+      console.warn("[API Route] Test environment explicit identity injection detected - only allowed in NODE_ENV=test");
       session = { sessionId: sId, tenantId: tId, workspaceId: wId, actorId: aId };
     }
   }
@@ -77,15 +75,20 @@ export async function POST(
   }
 
   try {
-    const authenticatedPayload = {
-      ...body,
+    const inputBody = { ...body };
+    delete inputBody.sessionId;
+    delete inputBody.tenantId;
+    delete inputBody.workspaceId;
+    delete inputBody.actorId;
+
+    const executionContext = {
       sessionId: session.sessionId,
       tenantId: session.tenantId,
       workspaceId: session.workspaceId,
       actorId: session.actorId,
     };
 
-    const result = await capabilityRegistry.execute(capability, commandName, authenticatedPayload);
+    const result = await capabilityRegistry.execute(capability, commandName, inputBody, executionContext);
     return NextResponse.json(result);
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });

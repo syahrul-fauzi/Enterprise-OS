@@ -1,6 +1,6 @@
 // @ts-nocheck
 import { Pool } from "pg";
-import { PostgresRepository } from "../../../work-core/index.js";
+import { PostgresRepository } from "../../../identity/implementation/repositories/base.repository.js";
 import { MigrationManager } from "../../../shared/implementation/database/migrations/migration.manager.js";
 import { isBuildPhase, updateConnectionPoolMetrics } from "../../../shared/implementation/database/health.check.js";
 import {

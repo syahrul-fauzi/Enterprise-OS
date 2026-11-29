@@ -1,0 +1,17 @@
+{
+  "capability_id": "contract-compliance",
+  "name": "Contract Compliance Verification",
+  "version": "1.0.0",
+  "description": "Capability untuk memverifikasi kepatuhan kontrak terhadap persyaratan hukum dan batas operasional",
+  "commands": [
+    {
+      "name": "verify",
+      "description": "Memverifikasi kepatuhan kontrak dan merekam hasilnya ke Evidence Registry"
+    }
+  ],
+  "dependencies": [
+    "evidence-registry"
+  ],
+  "reuse_percentage": 91.7,
+  "architecture_delta": "LOW"
+}

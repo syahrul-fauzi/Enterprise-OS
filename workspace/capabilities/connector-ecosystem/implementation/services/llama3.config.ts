@@ -4,7 +4,7 @@
 // Maintains full backward API compatibility while adhering to EOS tenant isolation principles
 
 import { Pool } from 'pg';
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "@repo/core-kernel";
 
 // Initialize PostgreSQL connection pool (reuses service-directory database configuration)
 const pool = new Pool({

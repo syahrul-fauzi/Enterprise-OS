@@ -2,7 +2,7 @@
 // WorkRepositoryPostgres type tidak diperlukan lagi - semua repository menggunakan getWorkRepositoryLazy
 // import { getEvidenceRepositoryPostgres, type EvidenceRepositoryPostgres } from "../../../evidence-registry/implementation/repository/evidence-postgres.repository.js";
 import type { WorkAggregate, WorkStatus, ActorId } from "@repo/contracts-core";
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "@repo/core-kernel";
 import { createSessionId, createTenantId, createWorkspaceId, createActorId, newWorkId } from "@repo/contracts-core";
 import { safeRecordEvidence } from "../../../work-core/implementation/utils/evidence.utils.js";
 import type { ConnectorDefinition, ConnectorSyncResult } from "../contracts/index.js";

@@ -40,21 +40,9 @@ export class SessionRepositoryPostgresImpl extends PostgresRepository<any> {
     return this.insert(sessionData);
   }
 
-  async getById(id) {
-    return this.selectOne({ id });
-  }
 
-  async list() {
-    return this.selectAll();
-  }
 
-  async update(id, updates) {
-    return this.updateWhere({ id }, updates);
-  }
 
-  async delete(id) {
-    return this.deleteWhere({ id });
-  }
 }
 
 export const SessionRepositoryPostgres = new SessionRepositoryPostgresImpl();

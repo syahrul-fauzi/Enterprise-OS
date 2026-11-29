@@ -1,7 +1,9 @@
 import { 
-  complianceCaseCommands,
-  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+  complianceCaseCommands
 } from "../../../capabilities/investment-compliance/implementation/commands/compliance-case.commands.js";
+import { 
+  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+} from "../../../capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.js";
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
 
 Object.values(complianceCaseCommands).forEach(command => {

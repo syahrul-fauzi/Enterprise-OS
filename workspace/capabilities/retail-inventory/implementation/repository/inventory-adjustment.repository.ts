@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { recordRuntimeInvocation } from "@repo/core-runtime";
+import { getNow } from "@repo/core-kernel/time/time.provider.js";
 import { 
   InventoryAdjustmentId, 
   type InventoryRepository, 

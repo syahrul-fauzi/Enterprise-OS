@@ -67,21 +67,21 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
 
       // Register ALL work-core commands required untuk RET-001 (SEMUA DALAM SATU REGISTRASI)
       const { 
-        createWorkCommand, 
-        linkExistingWorkCommand,
-        getEvidenceByWorkIdCommand, 
-        getWorkCommand, 
-        addParticipantCommand, 
-        updateWorkCommand 
+        createWork, 
+        linkExistingWork,
+        getEvidenceByWorkId, 
+        getWork, 
+        addParticipant, 
+        updateWork 
       } = await import("../../work-core/implementation/commands/work.commands.js");
       
       // Register work-core commands
-      capabilityRegistry.register({ ...createWorkCommand, capability: "work-core", name: "create" });
-      capabilityRegistry.register({ ...linkExistingWorkCommand, capability: "work-core", name: "link-existing" });
-      capabilityRegistry.register({ ...getEvidenceByWorkIdCommand, capability: "work-core" });
-      capabilityRegistry.register({ ...getWorkCommand, capability: "work-core" });
-      capabilityRegistry.register({ ...addParticipantCommand, capability: "work-core", name: "addParticipant" });
-      capabilityRegistry.register({ ...updateWorkCommand, capability: "work-core" });
+      capabilityRegistry.register({ ...createWork, capability: "work-core", name: "create" });
+      capabilityRegistry.register({ ...linkExistingWork, capability: "work-core", name: "link-existing" });
+      capabilityRegistry.register({ ...getEvidenceByWorkId, capability: "work-core" });
+      capabilityRegistry.register({ ...getWork, capability: "work-core" });
+      capabilityRegistry.register({ ...addParticipant, capability: "work-core", name: "addParticipant" });
+      capabilityRegistry.register({ ...updateWork, capability: "work-core" });
       
       console.log("[RET-001 TEST SETUP] ✅ ALL commands (retail-inventory + work-core) registered ONCE - NO duplicates");
       this.allCommandsRegistered = true;
@@ -112,7 +112,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
     };
 
     // Panggil capability secara langsung (NO MOCKS) sesuai pola work-core
-    const result = await capabilityRegistry.invoke("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
+    const result = await capabilityRegistry.execute("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
     
     // Verifikasi hasil sesuai expectation
     assert.ok(result, "Result harus terdefinisi");
@@ -140,7 +140,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
     };
 
     // Buat inventory adjustment
-    const created = await capabilityRegistry.invoke("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
+    const created = await capabilityRegistry.execute("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
     
     // Ambil dari repository untuk verifikasi penyimpanan
     // (Untuk test sederhana, kita panggil byId jika sudah diimplementasikan sebagai query, untuk saat ini verifikasi created data saja)
@@ -170,7 +170,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
       actorId: session.actorId
     };
 
-    const created = await capabilityRegistry.invoke("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
+    const created = await capabilityRegistry.execute("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
     
     // Verifikasi evidence chain tidak kosong dan berisi workspace_id
     assert.ok(created.adjustment.evidence, "Evidence chain harus terdefinisi");
@@ -189,7 +189,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
   it("should enforce Work Core invariant: workId remains unchanged across execution contexts", async () => {
     // PERTAMA: BUAT WORK TERLEBIH DAHULU (lalu gunakan workId yang valid untuk link)
     // Step 1: Create work via work-core.create terlebih dahulu (mirip COM-001)
-    const createWorkResult = await capabilityRegistry.invoke("work-core", "create", {
+    const createWorkResult = await capabilityRegistry.execute("work-core", "create", {
       title: "COM-001 Product Listing - Gaming Laptop",
       description: "Original work dari commerce domain untuk produk laptop",
       domainType: "commerce",
@@ -217,7 +217,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
       actorId: session.actorId
     };
 
-    const created = await capabilityRegistry.invoke("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
+    const created = await capabilityRegistry.execute("retail-inventory", "retail-inventory.inventory-adjustment.create", input);
     
     // Verifikasi workId TIDAK BERUBAH ketika berpindah domain dari commerce → retail
     assert.strictEqual(created.adjustment.workId, existingWorkId, "workId harus sama persis dengan input (invariant terjaga lintas domain)");
@@ -226,7 +226,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
 
   it("AI-001: should maintain workId invariant during human→AI actor substitution (final Wave 1 test)", async () => {
     // Step 1: Buat work terlebih dahulu (human actor awal - sama dengan COM-001 workflow)
-    const createWorkResult = await capabilityRegistry.invoke("work-core", "create", {
+    const createWorkResult = await capabilityRegistry.execute("work-core", "create", {
       title: "AI-001 Inventory Management - Store Jakarta Pusat",
       description: "Retail inventory work yang akan di-handle oleh AI agent",
       domainType: "retail",
@@ -256,7 +256,7 @@ describe("RET-001: Retail Inventory Adjustment Creation End-to-End", () => {
       ]
     };
 
-    const aiResult = await capabilityRegistry.invoke("retail-inventory", "retail-inventory.inventory-adjustment.ai-suggest", aiSuggestInput);
+    const aiResult = await capabilityRegistry.execute("retail-inventory", "retail-inventory.inventory-adjustment.ai-suggest", aiSuggestInput);
     
     // Step 3: Verifikasi hasil AI command
     assert.ok(aiResult, "AI suggestion result harus terdefinisi");

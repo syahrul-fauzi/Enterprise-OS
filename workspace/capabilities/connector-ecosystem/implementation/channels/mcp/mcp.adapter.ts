@@ -12,7 +12,7 @@ import {
   CanonicalPackageInstallationLifecycle, 
   createPackageInstallationLifecycle 
 } from "../../services/package-installer.service.js";
-import { mapMcpPayloadToExecutionEnvelope, extractCommandInputFromEnvelope } from "../../../../investment-compliance/implementation/commands/compliance-case.commands.js";
+import { mapMcpPayloadToExecutionEnvelope, extractCommandInputFromEnvelope } from "./mcp-payload-mapper.js";
 // Lazy load capabilityRegistry untuk menghindari module cycles dan mengikuti canonical import pattern
 // Path resolution: 3x ../ dari direktori runtime (capability-invokers.ts pattern) -> sesuai 3 tingkat ke atas dari direktori runtime
 async function getCapabilityRegistry() {

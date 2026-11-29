@@ -73,5 +73,8 @@ export const capabilityRegistry = {
       await ExecutionStatusRepository.setStatus(executionId, "failed", actorId, productId);
       throw error;
     }
+  },
+  invoke: async (capability, name, input, context = {}) => {
+    return capabilityRegistry.execute(capability, name, input, context);
   }
 };

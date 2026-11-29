@@ -15,13 +15,17 @@ import {
 // Telegram-specific channel manifest (complies with BasePackageManifest schema from @repo/contracts-core)
 const telegramChannelManifest: BasePackageManifest = {
   id: "channel-telegram",
+  name: "Telegram Channel Adapter",
   version: "1.0.0",
   kind: "channel-pack",
-  description: "Telegram channel adapter for EOS",
+  description: "Telegram Bot API channel adapter for EOS",
+  implementation: { entry: "./telegram.adapter.js" },
   requires: ["evidence-registry", "identity-service"],
   provides: ["channel.telegram.receive", "channel.telegram.send"],
+  permissions: ["channel.telegram.receive", "channel.telegram.send", "channel.telegram.webhook"],
   owner: "eos-core-team",
-  manifest_version: "1.0.0"
+  manifest_version: "1.0.0",
+  minimumEOSVersion: "1.2.0"
 };
 
 // Telegram-specific identity validator (reused from original adapter, passed to canonical lifecycle's bindActor)
@@ -60,15 +64,17 @@ export async function installTelegramChannel(
   initiatorActorId: string,
   initiatorSessionId: string,
   options: {
-    botToken: string;
-    webhookSecret: string;
-    botUsername: string;
+    botToken?: string;
+    webhookSecret?: string;
+    botUsername?: string;
     permissions: string[];
     packageVersion?: string;
+    workspaceId?: string;
+    packageSignature?: any;
   }
 ): Promise<{ success: boolean; workId: string; state: any }> {
   // Create canonical lifecycle instance (reuses all shared 7-step implementation)
-  const lifecycle = createPackageInstallationLifecycle(tenantId, initiatorActorId, initiatorSessionId);
+  const lifecycle = createPackageInstallationLifecycle(tenantId, initiatorActorId, initiatorSessionId, options.workspaceId);
   
   // Set package-specific manifest and allowed permissions (adapter-specific configuration)
   lifecycle.setPackageManifest(telegramChannelManifest);
@@ -80,7 +86,7 @@ export async function installTelegramChannel(
   
   // Execute full 7-step lifecycle automatically (one-command installation preserved)
   await lifecycle.discover(options.packageVersion || "1.0.0");
-  const verifyResult = await lifecycle.verify();
+  const verifyResult = await lifecycle.verify(options.packageSignature);
   
   if (!verifyResult.success) {
     throw new Error(`Telegram channel verification failed: ${verifyResult.validationErrors.join(", ")}`);

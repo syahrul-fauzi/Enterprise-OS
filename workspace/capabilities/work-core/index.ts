@@ -10,8 +10,6 @@ export {
   buildWorkFaceProjection,
   checkAutonomyBoundary,
   validateAllBoundaries,
-  validateIdentityBoundary,
-  validateAuthorityBoundary,
   RuleBasedProvider,
   getIntentUnderstandingService
 } from "./implementation/utils/index.js";
@@ -48,4 +46,4 @@ export {
 // In-memory identity repositories untuk test environment
 export { SessionRepositoryInMemory, resetSessionRepository } from "../identity/implementation/repositories/session.inmemory.js";
 // Re-export fungsi work.commands.js yang dibutuhkan oleh Business OS
-export { getWorkRepositoryLazy, listWorksByInstitution } from "./implementation/commands/work.commands.js";
+export { getWorkRepositoryLazy } from "./implementation/commands/work.commands.js";

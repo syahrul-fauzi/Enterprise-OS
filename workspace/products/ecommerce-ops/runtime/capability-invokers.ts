@@ -1,7 +1,9 @@
 import { 
-  productListingCommands,
-  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+  productListingCommands
 } from "../../../capabilities/commerce-product/implementation/commands/product-listing.commands.js";
+import { 
+  mapMcpPayloadToExecutionEnvelope as mapMcpPayloadToExecutionEnvelopeStandar
+} from "../../../capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.js";
 import { capabilityRegistry } from "../../../packages/core/kernel/src/registry/capability-command-registry.js";
 
 Object.values(productListingCommands).forEach(command => {

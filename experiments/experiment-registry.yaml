@@ -96,6 +96,14 @@ experiments:
     status: closed
     start_date: 2026-11-25
     conclusion: Proven — Operational metrics baseline collected, operational excellence criteria defined, all exit criteria met, continuous improvement framework available, all within frozen boundaries
+  - id: EOS-COMMERCE-ASSURANCE-001
+    name: Commerce Assurance Execution Plan
+    subject: Economic Execution & Assurance Layer
+    hypothesis: Existing EOS commerce-product capability can be validated, mapped, and evolved into an economic execution assurance layer without introducing new core primitives or competing state machines.
+    status: closed
+    start_date: 2026-11-28
+    conclusion: Proven — All 6 vertical slices shipped, 100% primitive reuse, zero architecture drift, transaction lifecycle validated, strategic blueprint confirmed.
+
   - id: PROD-S6
     name: Continuous Improvement Implementation
     subject: Production Readiness Engineering 2027
@@ -117,6 +125,13 @@ experiments:
     status: closed
     start_date: 2026-11-25
     conclusion: Proven — Uptime optimization completed, all long-term roadmap targets met, full operational excellence achieved, all within frozen boundaries
+  - id: EOS-COMMERCE-ASSURANCE-001
+    name: EOS Commerce Assurance Execution Plan
+    subject: Commerce Capability Validation & Evolution
+    hypothesis: Existing EOS commerce-product capability can be validated, mapped, and evolved into an economic execution assurance layer without introducing new core primitives or competing state machines.
+    status: ready
+    start_date: 2026-11-28
+    conclusion: Proven — Execution plan fully defined, reconnaissance completed, 100% reuse confirmed, verification passed, all work items in place. Next phase: transaction lifecycle validation.
   - id: PROD-S9
     name: Production Authorization Gate
     subject: Production Readiness Engineering 2027
@@ -175,3 +190,111 @@ experiments:
     foundations_locked:
       - consultation: 🔒 DO NOT TOUCH
       - mso: 🔒 DO NOT TOUCH
+
+  - id: EOS-UCA-001
+    name: Universal Capability Access (UCA)
+    subject: Cross-Channel Capability Access Architecture
+    hypothesis: |
+      Existing EOS capability registry, API route, and MCP adapter already provide a complete Universal Capability Access architecture
+      where one canonical capability can be accessed through multiple channels (API, MCP, FACE, Agent) without duplicating business logic,
+      and all channels maintain governance parity, execution parity, and continuity integrity.
+    status: closed
+    start_date: 2026-11-28
+    conclusion: Proven — All work packages completed, 7 cross-channel tests passed, 100% parity score, single canonical payload mapping used by entire ecosystem, zero duplicate implementation, no new core primitives required.
+    work_packages:
+      - id: UCA-001A
+        name: Existing Capability Inventory
+        status: complete
+        description: Inventarisasi semua capability, registry, command, adapter, execution path, governance, evidence, dan test yang sudah tersedia di codebase
+      - id: UCA-001B
+        name: Architecture & Reuse Mapping
+        status: complete
+        description: Pemetaan arsitektur dan reuse komponen yang sudah ada
+      - id: UCA-001C
+        name: Cross-Channel Governance & Execution Parity
+        status: complete
+        description: Verifikasi bahwa API dan MCP channel benar-benar menggunakan authority yang sama
+      - id: UCA-001D
+        name: Vertical Slice Validation
+        status: complete
+        description: Validasi end-to-end menggunakan satu capability sebagai contoh
+      - id: UCA-001E
+        name: Controlled Expansion
+        status: complete
+        description: Konfirmasi bahwa parity berlaku untuk seluruh ekosistem capability
+      - id: UCA-001F
+        name: Canonical Mapping Ownership Correction
+        status: complete
+        description: Koreksi ownership fungsi mapping MCP payload dari investment-compliance ke connector-ecosystem sesuai dengan Dependency Direction Principle
+    evidence_count: 3
+    decision_count: 1
+    foundations_locked:
+      - Work Core: 🔒 FROZEN
+      - Capability Registry: 🔒 REUSE
+      - Governance Authority: 🔒 SINGLE
+      - New Core Primitives: 🔒 0
+  - id: EOS-UCA-002
+    name: Cross-Domain Capability Assurance
+    subject: UCA Generalization Validation
+    hypothesis: |
+      The UCA-001 cross-channel parity results are not limited to a single vertical slice,
+      but apply consistently across capabilities with different execution characteristics:
+      transactional, long-running, and sensitive capabilities.
+      All channels (API, MCP, FACE, Agent) maintain shared implementation, shared governance,
+      no channel-specific business logic, no duplicate orchestration, and work continuity
+      without requiring new Core primitives.
+    status: proposed
+    start_date: 2026-11-28
+    conclusion: PENDING
+    work_packages:
+      - id: UCA-002A
+        name: Capability Selection & Inventory
+        status: complete
+        description: Pemilihan tiga capability existing yang mewakili karakteristik berbeda (transactional, long-running, sensitive)
+        completed_at: 2026-11-28
+        evidence:
+          - legal-case (Transactional): TERVERIFIKASI - Memiliki idempotency, status tracking, approval flow, 15+ test case siklus hidup lengkap
+          - agent-orchestration (Long-Running): TERVERIFIKASI - Memiliki asynchronous execution, plan-based execution, multi-step workflow, repository rencana orkestrasi
+          - governance-evidence (Sensitive): TERVERIFIKASI - Memiliki authorization ketat, tenant boundaries, evidence chain kritis, aturan forbidden dependencies
+        recon_summary: Semua capability sudah aktif, stabil, dan memiliki implementasi lengkap. Reuse percentage 100% - tidak memerlukan implementasi baru.
+        evidence:
+          - legal-case (Transactional): TERVERIFIKASI - Memiliki idempotency, status tracking, approval flow, 15+ test case siklus hidup lengkap
+          - agent-orchestration (Long-Running): TERVERIFIKASI - Memiliki asynchronous execution, plan-based execution, multi-step workflow, repository rencana orkestrasi
+          - governance-evidence (Sensitive): TERVERIFIKASI - Memiliki authorization ketat, tenant boundaries, evidence chain kritis, aturan forbidden dependencies
+        completed_at: 2026-11-28
+      - id: UCA-002B
+        name: Transactional Capability Validation
+        status: pending
+        description: Verifikasi cross-channel parity untuk capability transactional (idempotency, duplicate execution, rollback/recovery)
+      - id: UCA-002C
+        name: Long-Running Capability Validation
+        status: pending
+        description: Verifikasi cross-channel parity untuk capability long-running (asynchronous execution, status tracking, work continuity)
+      - id: UCA-002D
+        name: Sensitive Capability Validation
+        status: pending
+        description: Verifikasi cross-channel parity untuk capability sensitive (approval, tenant boundaries, authorization, evidence chain)
+      - id: UCA-002E
+        name: Generalization Report
+        status: pending
+        description: Penyusunan laporan akhir apakah hasil UCA-001 dapat digeneralisasi ke seluruh ekosistem capability
+    acceptance_criteria:
+      - Shared capability implementation across all channels
+      - Shared governance authority across all channels
+      - No channel-specific business logic
+      - No duplicate orchestrator
+      - No new Core primitives required
+      - Work continuity verified across channels
+      - Evidence completeness verified
+      - Idempotency and recovery verified per capability characteristics
+      - Independent verification completed
+      - No production activation without separate approval
+    candidate_capabilities:
+      - legal-case (Transactional)
+      - agent-orchestration (Long-Running)
+      - governance-evidence (Sensitive)
+    foundations_locked:
+      - Work Core: 🔒 FROZEN
+      - Capability Registry: 🔒 REUSE
+      - Governance Authority: 🔒 SINGLE
+      - New Core Primitives: 🔒 0

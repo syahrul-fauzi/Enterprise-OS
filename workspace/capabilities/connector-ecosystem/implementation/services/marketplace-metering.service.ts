@@ -2,7 +2,7 @@
 // W-008-03: Marketplace metering and billing system - implements Work execution economy
 // Reuse existing canonical primitives dari execution-observability dan API platform
 import { executeBudgetOperation, getTenantUsage } from "@repo/core-runtime";
-import { getNow } from "#core/kernel/timing/time-provider.js";
+import { getNow } from "@repo/core-kernel";
 import type { TenantCostLimits } from "@repo/core-runtime";
 import { safeRecordEvidence } from "../../../work-core/implementation/utils/evidence.utils.js";
 import type { BasePackageManifest } from "../contracts/marketplace.contracts.js";
