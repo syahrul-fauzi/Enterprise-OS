@@ -1,9 +1,0 @@
-{
-  "extends": "../../config/typescript/react-library.json",
-  "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./"
-  },
-  "include": ["index.ts", "runtime/**/*.ts", "runtime/**/*.tsx"],
-  "exclude": ["dist", "build", "node_modules"]
-}

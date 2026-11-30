@@ -1,1 +1,0 @@
-export { WorkspaceEntryPanel } from "./WorkspaceEntryPanel.js";

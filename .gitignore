@@ -11,13 +11,14 @@ Thumbs.db
 .Trash-*
 .nfs*
 
-# legecy
-workspace-legecy/
+# legacy artifact directories
+workspace-legacy/
+.eos-workspace/
 
 # ------------------------------
 # IDE and Editor files
 # ------------------------------
-.vscode/
+# .vscode/
 .idea/
 *.swp
 *.swo

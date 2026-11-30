@@ -1,1 +1,0 @@
-export { ProductPeoplePage } from "./ProductPeoplePage";
