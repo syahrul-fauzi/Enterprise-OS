@@ -130,6 +130,12 @@ target/
 *.out
 *.app
 
+# Temporary test and verification directories
+*-test/
+tmp-*/
+wsi*-*/
+clean-clone-*/
+
 # ------------------------------
 # Cache and Temporary Files
 # ------------------------------
