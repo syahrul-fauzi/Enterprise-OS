@@ -27,13 +27,13 @@
         "git_strategy": "TRACK_IN_MAIN_REPO"
       },
       "gateb_trace": [
-        "/root/Enterprise-OS/rl4-standalone-inventory.ts",
-        "/root/Enterprise-OS/run-c20-verification.ts",
-        "/root/Enterprise-OS/run-c19-verification.ts",
-        "/root/Enterprise-OS/workspace/verify-ilc-p0-t3.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/commands/verify-portfolio.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/evidence-artifact-runtime.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/capability/runtime/graph-runtime.ts"
+        "/home/ios-id/eos/rl4-standalone-inventory.ts",
+        "/home/ios-id/eos/run-c20-verification.ts",
+        "/home/ios-id/eos/run-c19-verification.ts",
+        "/home/ios-id/eos/workspace/verify-ilc-p0-t3.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/commands/verify-portfolio.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/evidence-artifact-runtime.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/capability/runtime/graph-runtime.ts"
       ],
       "gateb_writers": ["system/standalone-tools", "recon/audit-agents", "eos-verification/verification-engine", "eos-cli/command-execution"],
       "gateb_readers": ["command-center/reporting", "recon/analysis", "eos-cli/portfolio-verification", "eos-cli/graph-runtime", "governance-catalog/runtime"],
@@ -67,11 +67,11 @@
           "git_evidence": "git ls-files --stage workspace/.eos-state mengembalikan mode 160000 (Gitlink submodule terverifikasi), entri tercatat di .gitmodules. Remote repository: https://github.com/syahrul-fauzi/Enterprise-OS-State.git (name: Enterprise-OS-State, owner: syahrul-fauzi, visibility: private). Git commit hash submodule: 5e3ea5d3d2e19929b10b79dfde694f1459f53521. Semua 879 object state berhasil dimigrasikan ke repository independen."
         },
       "gateb_trace": [
-        "/root/Enterprise-OS/workspace/capabilities/atomic-composition/implementation/repository/composition.repository.ts",
-        "/root/Enterprise-OS/workspace/capabilities/failure-intelligence/implementation/repository/failure-intelligence.repository.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/commands/execution.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/gate/runtime/readers/governance-platform-reader.ts",
-        "/root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/gate/runtime/readers/projection-source-reader.ts"
+        "/home/ios-id/eos/workspace/capabilities/atomic-composition/implementation/repository/composition.repository.ts",
+        "/home/ios-id/eos/workspace/capabilities/failure-intelligence/implementation/repository/failure-intelligence.repository.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/commands/execution.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/gate/runtime/readers/governance-platform-reader.ts",
+        "/home/ios-id/eos/workspace/packages/tooling/eos-cli/src/gate/runtime/readers/projection-source-reader.ts"
       ],
       "gateb_writers": ["atomic-composition/composition-repository", "failure-intelligence/failure-repository", "eos-cli/execution-engine", "eos-verification/replay-engine"],
       "gateb_readers": ["atomic-composition/composition-service", "failure-intelligence/analysis-service", "eos-cli/governance-readers", "eos-cli/projection-source-readers"],
@@ -173,8 +173,8 @@
         "git_strategy": "TRACK_IN_MAIN_REPO"
       },
       "gateb_trace": [
-        "/root/Enterprise-OS/workspace/run-p9-experiment.ts",
-        "/root/Enterprise-OS/workspace/run-ilc-rt-004-t4-http.ts"
+        "/home/ios-id/eos/workspace/run-p9-experiment.ts",
+        "/home/ios-id/eos/workspace/run-ilc-rt-004-t4-http.ts"
       ],
       "gateb_writers": ["experimentation/engine", "command-center/batch-processor"],
       "gateb_readers": ["experimentation/runner", "command-center/execution"],
@@ -198,8 +198,8 @@
       "submodule_candidate": false,
       "action": "VERIFIED",
       "gateb_trace": [
-        "/root/Enterprise-OS/workspace/capabilities/legal-case/scripts/validate-document.py",
-        "/root/Enterprise-OS/scripts/python/fix-imports.py"
+        "/home/ios-id/eos/workspace/capabilities/legal-case/scripts/validate-document.py",
+        "/home/ios-id/eos/scripts/python/fix-imports.py"
       ],
       "gateb_writers": ["python/virtualenv", "pip/package-manager"],
       "gateb_readers": ["python/interpreter", "pip/package-manager"],

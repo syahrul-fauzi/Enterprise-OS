@@ -28,8 +28,8 @@ Mulai baseline ini, roadmap dibagi menjadi dua domain:
 Setelah `EOS-012`, pekerjaan berikutnya **bukan** membuat capability baru seperti `EOS-013`.
 Pekerjaan berikutnya diambil dari workstream paralel pada:
 
-- [ROADMAP.yaml](file:///root/Enterprise-OS/enterprise/execution/ROADMAP.yaml)
-- [PRODUCTION-QUALIFICATION-GATE.yaml](file:///root/Enterprise-OS/enterprise/execution/PRODUCTION-QUALIFICATION-GATE.yaml)
+- [ROADMAP.yaml](file:///home/ios-id/eosterprise/execution/ROADMAP.yaml)
+- [PRODUCTION-QUALIFICATION-GATE.yaml](file:///home/ios-id/eosterprise/execution/PRODUCTION-QUALIFICATION-GATE.yaml)
 
 ## Foundation Status
 
@@ -238,9 +238,9 @@ Agen tidak perlu berhenti untuk meminta persetujuan setelah setiap task, kecuali
 
 Capability dan graph eksekusi canonical dibaca dari:
 
-- [CAPABILITY-REGISTRY.yaml](file:///root/Enterprise-OS/enterprise/execution/CAPABILITY-REGISTRY.yaml)
-- [EXECUTION-STATUS.yaml](file:///root/Enterprise-OS/enterprise/execution/EXECUTION-STATUS.yaml)
-- [ROADMAP.yaml](file:///root/Enterprise-OS/enterprise/execution/ROADMAP.yaml)
+- [CAPABILITY-REGISTRY.yaml](file:///home/ios-id/eosterprise/execution/CAPABILITY-REGISTRY.yaml)
+- [EXECUTION-STATUS.yaml](file:///home/ios-id/eosterprise/execution/EXECUTION-STATUS.yaml)
+- [ROADMAP.yaml](file:///home/ios-id/eosterprise/execution/ROADMAP.yaml)
 
 Jika file tersebut tersedia, agen wajib mengambil capability prioritas tertinggi yang dependency-nya terpenuhi dan berstatus `READY` atau `READY_FOR_IMPLEMENTATION` sebelum meminta arahan baru.
 

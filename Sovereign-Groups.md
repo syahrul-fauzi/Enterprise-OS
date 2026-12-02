@@ -31,4 +31,4 @@ Sebelum domain diangkat menjadi bounded context permanen, harus memenuhi:
 
 ### Referensi Kontrak Template
 Semua domain menggunakan template kontrak yang teruji di: [.eos-state/contracts/SMACE-002-contract.yaml](file:///ios-id/eos/.eos-state/contracts/SMACE-002-contract.yaml)
-Semua kontrak domain juga wajib menjalankan validasi otomatis terhadap spesifikasi kontrak dengan menjalankan skrip di: [.eos-scripts/verify-contract.sh](file:///root/Enterprise-OS/.eos-scripts/verify-contract.sh)
+Semua kontrak domain juga wajib menjalankan validasi otomatis terhadap spesifikasi kontrak dengan menjalankan skrip di: [.eos-scripts/verify-contract.sh](file:///home/ios-id/eos/.eos-scripts/verify-contract.sh)

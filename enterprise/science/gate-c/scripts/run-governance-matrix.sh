@@ -35,7 +35,7 @@ for TEST in "${TEST_CASES[@]}"; do
   echo "  Run ID: $RUN_ID"
   echo "  Subject path: $SUBJECT_REL_PATH"
   
-  if pnpm --dir /root/Enterprise-OS/workspace eos gate-c run-case --run-id "$RUN_ID" --subject-rel-path "$SUBJECT_REL_PATH"; then
+  if pnpm --dir /home/ios-id/eos/workspace eos gate-c run-case --run-id "$RUN_ID" --subject-rel-path "$SUBJECT_REL_PATH"; then
     echo "✅ PASS: $TEST"
     ((SUCCESS_COUNT++))
   else

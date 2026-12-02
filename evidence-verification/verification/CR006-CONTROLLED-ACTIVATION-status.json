@@ -6,7 +6,7 @@
   "war_room_verdict": {
     "cr006_expansion_preflight": "CLOSED — PASS (REPORTED)",
     "cr006_rls_runtime_001": "CLOSED — PASS (ALL TESTS PASSED)",
-    "rls_verification_evidence": "/root/Enterprise-OS/.eos-state/verification/CR006-RLS-RUNTIME-001_evidence.json",
+    "rls_verification_evidence": "/home/ios-id/eos/.eos-state/verification/CR006-RLS-RUNTIME-001_evidence.json",
     "role_verification_passed": "app_user is_superuser=false, has_bypassrls=false",
     "tables_tested": ["works", "work_payments"],
     "all_isolation_tests_passed": true,
@@ -22,7 +22,7 @@
       "name": "Mock RLS Isolation Testing",
       "status": "PASSED",
       "verified_at": "2026-10-31T15:40:00.000Z",
-      "evidence_path": "/root/Enterprise-OS/workspace/verify-prod-security-001.ts",
+      "evidence_path": "/home/ios-id/eos/workspace/verify-prod-security-001.ts",
       "findings": [
         "RLS memblokir akses cross-tenant read/write",
         "Isolasi mutual terjaga (tenant-pilot-001 ↔ tenant-next-002)",
@@ -36,7 +36,7 @@
       "name": "Architecture Lock Compliance",
       "status": "PASSED",
       "verified_at": "2026-10-31T15:42:00.000Z",
-      "evidence_path": "/root/Enterprise-OS/.eos-state/verification/CR006-EXPANSION_verification.json",
+      "evidence_path": "/home/ios-id/eos/.eos-state/verification/CR006-EXPANSION_verification.json",
       "findings": [
         "Tidak ada perubahan pada direktori enterprise/core",
         "Tidak ada perubahan pada direktori governance/",
@@ -49,7 +49,7 @@
       "name": "Migration SHA256 Validation",
       "status": "PASSED",
       "verified_at": "2026-10-31T15:43:00.000Z",
-      "evidence_path": "/root/Enterprise-OS/workspace/.eos-state/verification/MIG-002-UPDATED-CHECKSUM_verification.json",
+      "evidence_path": "/home/ios-id/eos/workspace/.eos-state/verification/MIG-002-UPDATED-CHECKSUM_verification.json",
       "findings": [
         "Migrasi 023, 024, 025 terverifikasi SHA256-nya",
         "Tidak ada pola berulang pada checksum",
@@ -74,7 +74,7 @@
       "name": "CR006-RLS-RUNTIME-001 - Actual app_user Runtime RLS Testing",
       "status": "READY_TO_RUN",
       "prerequisites": ["database_connection_approval"],
-      "script_path": "/root/Enterprise-OS/workspace/verify-runtime-rls-001.ts",
+      "script_path": "/home/ios-id/eos/workspace/verify-runtime-rls-001.ts",
       "description": "Menjalankan pengujian RLS dengan koneksi app_user aktual ke database produksi (aman tanpa efek finansial)",
       "criteria_penutupan": [
         "app_user terkonfirmasi bukan superuser dan tidak memiliki BYPASSRLS",

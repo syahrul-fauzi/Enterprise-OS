@@ -6,5 +6,5 @@
   "core_chain_executed": true,
   "fail_fast_verified": true,
   "registry_initialized": true,
-  "log_source": "/root/Enterprise-OS/.eos-state/chain-verification-audit001006.log"
+  "log_source": "/home/ios-id/eos/.eos-state/chain-verification-audit001006.log"
 }

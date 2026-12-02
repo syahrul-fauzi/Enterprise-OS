@@ -4,15 +4,15 @@
   "acceptance_criteria": {
     "evidence_DIGIOP-PILOT-001-WORK-RECEIVE_intake.json": {
       "passed": true,
-      "evidence": "File exists dan JSON valid: /root/Enterprise-OS/.eos-state/intake/DIGIOP-PILOT-001-WORK-RECEIVE_intake.json"
+      "evidence": "File exists dan JSON valid: /home/ios-id/eos/.eos-state/intake/DIGIOP-PILOT-001-WORK-RECEIVE_intake.json"
     },
     "evidence_DIGIOP-PILOT-001-ANALYSIS_impact.json": {
       "passed": true,
-      "evidence": "File exists dan JSON valid: /root/Enterprise-OS/.eos-state/dependency/DIGIOP-PILOT-001-ANALYSIS_impact.json"
+      "evidence": "File exists dan JSON valid: /home/ios-id/eos/.eos-state/dependency/DIGIOP-PILOT-001-ANALYSIS_impact.json"
     },
     "evidence_DIGIOP-PILOT-001-ORCHESTRATION_manifest.json": {
       "passed": true,
-      "evidence": "File exists dan JSON valid: /root/Enterprise-OS/.eos-state/command-center/DIGIOP-PILOT-001-ORCHESTRATION_manifest.json"
+      "evidence": "File exists dan JSON valid: /home/ios-id/eos/.eos-state/command-center/DIGIOP-PILOT-001-ORCHESTRATION_manifest.json"
     },
     "architecture_locks": {
       "passed": true,

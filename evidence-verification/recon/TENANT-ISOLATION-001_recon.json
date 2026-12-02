@@ -9,13 +9,13 @@
   "existing_capabilities_found": [
     {
       "capability": "updateWork command in work-core",
-      "location": "/root/Enterprise-OS/workspace/capabilities/work-core/implementation/commands/work.commands.ts",
+      "location": "/home/ios-id/eos/workspace/capabilities/work-core/implementation/commands/work.commands.ts",
       "purpose": "permission checks before allowing mutation",
       "checks": ["owner/participant/workspace role validation", "throws permission_denied if unauthorized"]
     },
     {
       "capability": "PostgreSQL RLS policies",
-      "location": "/root/Enterprise-OS/workspace/capabilities/shared/implementation/database/migrations/migration.manager.ts",
+      "location": "/home/ios-id/eos/workspace/capabilities/shared/implementation/database/migrations/migration.manager.ts",
       "purpose": "database-level tenant isolation",
       "checks": ["tenant_id = current_setting('app.current_tenant')", "enforced at database layer for all operations"]
     },

@@ -3,7 +3,7 @@ Created: 2026-08-19T00:00:00Z
 Auditor: Commander
 
 ## Directory Accessibility Verified
-Path: `/root/Enterprise-OS/governance/observations/B4-003-20260819-001/`
+Path: `/home/ios-id/eos/governance/observations/B4-003-20260819-001/`
 
 ### Files Available for Audit:
 1. `B4-003-raw-observation-log.yaml` - Complete raw evidence package

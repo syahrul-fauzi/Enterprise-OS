@@ -51,6 +51,6 @@ LawyersHub Evidence + EXP-001 Analysis = EOS Learning Dataset
 ---
 
 ## Links
-- [EOS Research Protocol](/root/Enterprise-OS/experiments/README.md)
-- [EOS STATUS.md](/root/Enterprise-OS/STATUS.md)
-- [LawyersHub Execution Contract](/root/Enterprise-OS/workspace/products/lawyershub/execution-contract.yaml)
+- [EOS Research Protocol](/home/ios-id/eos/experiments/README.md)
+- [EOS STATUS.md](/home/ios-id/eos/STATUS.md)
+- [LawyersHub Execution Contract](/home/ios-id/eos/workspace/products/lawyershub/execution-contract.yaml)

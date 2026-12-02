@@ -20,7 +20,7 @@ work_items:
     status: READY
     blocker: none
     files_impacted:
-      - /root/Enterprise-OS/workspace/capabilities/work-core/implementation/repository/work-inmemory.repository.ts
+      - /home/ios-id/eos/workspace/capabilities/work-core/implementation/repository/work-inmemory.repository.ts
     constraints:
       - Hanya perbaiki logika pencarian, tidak ubah struktur penyimpanan (frozen architecture)
       - Jangan buat repository baru, reuse yang sudah ada
@@ -41,8 +41,8 @@ work_items:
     status: BLOCKED
     blocker: LH-TEST-001
     files_impacted:
-      - /root/Enterprise-OS/workspace/capabilities/legal-case/test/lh-case-001.test.ts
-      - /root/Enterprise-OS/workspace/capabilities/legal-case/implementation/repository/case-inmemory.repository.ts
+      - /home/ios-id/eos/workspace/capabilities/legal-case/test/lh-case-001.test.ts
+      - /home/ios-id/eos/workspace/capabilities/legal-case/implementation/repository/case-inmemory.repository.ts
 
   # Error 3: Invalid or revoked session di AI-001 test (root cause: session AI tidak disimpan)
   - work_id: LH-TEST-003
@@ -58,7 +58,7 @@ work_items:
     status: BLOCKED
     blocker: LH-TEST-002
     files_impacted:
-      - /root/Enterprise-OS/workspace/capabilities/legal-case/test/lh-case-001.test.ts
+      - /home/ios-id/eos/workspace/capabilities/legal-case/test/lh-case-001.test.ts
 
   # Error 4: Missing work-core.atomic-claim command di FULL STRESS TEST (root cause: command tidak terdaftar)
   - work_id: LH-TEST-004
@@ -75,7 +75,7 @@ work_items:
     status: BLOCKED
     blocker: LH-TEST-003
     files_impacted:
-      - /root/Enterprise-OS/workspace/capabilities/legal-case/test/lh-case-001.test.ts
+      - /home/ios-id/eos/workspace/capabilities/legal-case/test/lh-case-001.test.ts
 
 next_highest_leverage: LH-TEST-001
 dashboard_snapshot:

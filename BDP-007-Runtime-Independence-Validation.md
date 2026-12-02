@@ -29,7 +29,7 @@ Invariant runtime independence menyatakan bahwa execution provider dapat diganti
 | `PAPERCLIP` | Agent Runtime | Agent organization & execution coordination |
 | `RUFLO` | Swarm Intelligence | Intelligence & swarm execution |
 
-Definisi enum: [types.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/runtime/types.ts)
+Definisi enum: [types.ts](file:///home/ios-id/eosrkspace/products/agentic-work/runtime/types.ts)
 
 ```typescript
 export enum ExecutionProvider {
@@ -41,7 +41,7 @@ export enum ExecutionProvider {
 
 ### 2. Kebijakan Seleksi Provider
 
-Kebijakan seleksi provider berbasis rule yang dapat diaudit dan diperbarui tanpa mengubah core service: [execution-provider-selection.policy.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/runtime/execution-provider-selection.policy.ts)
+Kebijakan seleksi provider berbasis rule yang dapat diaudit dan diperbarui tanpa mengubah core service: [execution-provider-selection.policy.ts](file:///home/ios-id/eosrkspace/products/agentic-work/runtime/execution-provider-selection.policy.ts)
 
 ```typescript
 export const ProviderSelectionPolicy = {
@@ -59,7 +59,7 @@ export const ProviderSelectionPolicy = {
 
 ### 3. Layanan Seleksi Provider
 
-Layanan seleksi provider yang memilih execution provider berdasarkan kebijakan formal: [execution-provider-selection.service.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/runtime/execution-provider-selection.service.ts)
+Layanan seleksi provider yang memilih execution provider berdasarkan kebijakan formal: [execution-provider-selection.service.ts](file:///home/ios-id/eosrkspace/products/agentic-work/runtime/execution-provider-selection.service.ts)
 
 ```typescript
 export class ExecutionProviderSelectionService {
@@ -75,7 +75,7 @@ export class ExecutionProviderSelectionService {
 
 ### 1. Paperclip Adapter Replacement Test
 
-Test yang membuktikan bahwa execution dapat dilanjutkan dengan adapter baru tanpa mengubah `logicalWorkId`: [paperclip-ai-execution.test.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/tests/paperclip-ai-execution.test.ts)
+Test yang membuktikan bahwa execution dapat dilanjutkan dengan adapter baru tanpa mengubah `logicalWorkId`: [paperclip-ai-execution.test.ts](file:///home/ios-id/eosrkspace/products/agentic-work/tests/paperclip-ai-execution.test.ts)
 
 ```typescript
 class DummyFallbackAdapter {
@@ -108,7 +108,7 @@ it('Continues execution with new adapter without changing logicalWorkId', async 
 
 ### 2. Ruflo Adapter Replacement Test
 
-Test yang membuktikan bahwa Ruflo adapter dapat diganti dengan fallback adapter tanpa mengubah `logicalWorkId`: [ruflo-ai-execution.test.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/tests/ruflo-ai-execution.test.ts)
+Test yang membuktikan bahwa Ruflo adapter dapat diganti dengan fallback adapter tanpa mengubah `logicalWorkId`: [ruflo-ai-execution.test.ts](file:///home/ios-id/eosrkspace/products/agentic-work/tests/ruflo-ai-execution.test.ts)
 
 ```typescript
 it('Continues execution with fallback adapter without changing logicalWorkId', async () => {

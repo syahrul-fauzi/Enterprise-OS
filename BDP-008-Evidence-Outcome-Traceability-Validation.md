@@ -49,7 +49,7 @@ evidence_required: true
 
 ## Bukti test rantai bukti end-to-end
 
-Test rantai bukti end-to-end di [smace/tests/evidence-contract.test.ts](file:///root/Enterprise-OS/workspace/products/smace/tests/evidence-contract.test.ts) membuktikan bahwa seluruh rantai Execution → Work → Evidence Registry → Proof Ledger utuh:
+Test rantai bukti end-to-end di [smace/tests/evidence-contract.test.ts](file:///home/ios-id/eos/workspace/products/smace/tests/evidence-contract.test.ts) membuktikan bahwa seluruh rantai Execution → Work → Evidence Registry → Proof Ledger utuh:
 
 ```typescript
 describe("R07 — End-to-End Proof: Eksekusi agent dapat ditelusuri hingga Proof Ledger", () => {
@@ -82,7 +82,7 @@ describe("R07 — End-to-End Proof: Eksekusi agent dapat ditelusuri hingga Proof
 
 ## Bukti kemampuan Evidence Registry
 
-Test di [evidence-registry/tests/evidence-registry.test.ts](file:///root/Enterprise-OS/workspace/capabilities/evidence-registry/tests/evidence-registry.test.ts) membuktikan kemampuan operasional Evidence Registry:
+Test di [evidence-registry/tests/evidence-registry.test.ts](file:///home/ios-id/eos/workspace/capabilities/evidence-registry/tests/evidence-registry.test.ts) membuktikan kemampuan operasional Evidence Registry:
 
 ```typescript
 test("evidence registry indexes core science ledger artifacts", () => {
@@ -113,7 +113,7 @@ test("evidence registry can rediscover durable external delivery evidence", () =
 
 ## Bukti evidence tracking di alur E2E Human+AI Workflow
 
-Test alur E2E di [agentic-work/tests/e2e-human-ai-workflow.test.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/tests/e2e-human-ai-workflow.test.ts) menunjukkan bahwa setiap langkah eksekusi capability menghasilkan record bukti yang dapat ditelusuri:
+Test alur E2E di [agentic-work/tests/e2e-human-ai-workflow.test.ts](file:///home/ios-id/eos/workspace/products/agentic-work/tests/e2e-human-ai-workflow.test.ts) menunjukkan bahwa setiap langkah eksekusi capability menghasilkan record bukti yang dapat ditelusuri:
 
 ```typescript
 // Alur test penuh: Work Created → Requirements Defined → Composition Formed → AI+Human Execution → Economic Report → Archived

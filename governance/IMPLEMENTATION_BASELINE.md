@@ -68,11 +68,11 @@ The following work is locked out until the foundation is complete:
 
 Implementation work must stay aligned with:
 
-- `/root/Enterprise-OS/CONSTITUTION.md`
-- `/root/Enterprise-OS/enterprise/specifications/architecture-baseline-v1.yaml`
-- `/root/Enterprise-OS/governance/BASELINE_LOCK.yaml`
-- `/root/Enterprise-OS/workspace/workspace.yaml`
-- `/root/Enterprise-OS/governance/*.yaml`
+- `/home/ios-id/eos/CONSTITUTION.md`
+- `/home/ios-id/eos/enterprise/specifications/architecture-baseline-v1.yaml`
+- `/home/ios-id/eos/governance/BASELINE_LOCK.yaml`
+- `/home/ios-id/eos/workspace/workspace.yaml`
+- `/home/ios-id/eos/governance/*.yaml`
 
 ## Gate A Exit Review
 

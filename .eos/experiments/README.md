@@ -63,7 +63,7 @@ Epistemic honesty = discipline dijunjung tinggi.
 
 Jalankan experiments test:
 ```bash
-cd /root/Enterprise-OS
+cd /home/ios-id/eos
 npx tsx --test .eos/experiments/experiments.test.ts
 ```
 

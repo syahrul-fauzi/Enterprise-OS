@@ -26,7 +26,7 @@ Jika runtime eksekusi diganti dengan Paperclip, Ruflo, OpenClaw, Codex, Trae, at
 
 ## 3. Execution Provider yang Didukung
 
-Saat ini sudah ada tiga execution provider yang terdefinisi dalam [types.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/runtime/types.ts):
+Saat ini sudah ada tiga execution provider yang terdefinisi dalam [types.ts](file:///home/ios-id/eos/workspace/products/agentic-work/runtime/types.ts):
 
 ```typescript
 export enum ExecutionProvider {
@@ -48,7 +48,7 @@ export enum ExecutionProvider {
 
 ## 4. Kebijakan Seleksi Execution Provider
 
-Kebijakan seleksi provider berbasis rule yang dapat diaudit dan diperbarui tanpa mengubah core service, terdefinisi dalam [execution-provider-selection.policy.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/runtime/execution-provider-selection.policy.ts):
+Kebijakan seleksi provider berbasis rule yang dapat diaudit dan diperbarui tanpa mengubah core service, terdefinisi dalam [execution-provider-selection.policy.ts](file:///home/ios-id/eos/workspace/products/agentic-work/runtime/execution-provider-selection.policy.ts):
 
 ```typescript
 export const ProviderSelectionPolicy = {
@@ -141,7 +141,7 @@ Produk Agentic Work mendukung tiga tipe aktor dalam satu komposisi Work, semuany
 | **External Service** | Sistem eksternal yang menyediakan layanan atau data | Payment provider, connector ecosystem, external API |
 
 ### Contoh komposisi Work yang sudah tervalidasi
-Test E2E Human+AI Workflow [e2e-human-ai-workflow.test.ts](file:///root/Enterprise-OS/workspace/products/agentic-work/tests/e2e-human-ai-workflow.test.ts) memvalidasi komposisi dengan 8 aktor:
+Test E2E Human+AI Workflow [e2e-human-ai-workflow.test.ts](file:///home/ios-id/eos/workspace/products/agentic-work/tests/e2e-human-ai-workflow.test.ts) memvalidasi komposisi dengan 8 aktor:
 - 4 Human Professionals
 - 2 AI Agents
 - 2 External Services

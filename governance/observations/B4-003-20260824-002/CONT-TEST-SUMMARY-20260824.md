@@ -32,8 +32,8 @@ Status:          NOT YET MEASURED
 
 #### Arsitektur Compliance
 ✅ **Substrate freeze maintained** - tidak ada perubahan pada locked files:
-- `/root/Enterprise-OS/governance/IMPLEMENTATION_BASELINE.md`
-- `/root/Enterprise-OS/workspace/capabilities/legal-case/implementation/repository/case.repository.ts`
+- `/home/ios-id/eos/governance/IMPLEMENTATION_BASELINE.md`
+- `/home/ios-id/eos/workspace/capabilities/legal-case/implementation/repository/case.repository.ts`
 
 ### Breakdown Test AC (Acceptance Criteria)
 Semua AC pada CONT-TEST-001 **PASS 100%**:
@@ -114,8 +114,8 @@ Hanya error Redis koneksi yang konsisten di semua test:
 [ioredis] Unhandled error event: AggregateError [ECONNREFUSED]
 ```
 Tidak mempengaruhi hasil test karena in-memory repository yang digunakan untuk testing. **Sudah diperbaiki warning module type** dengan menambahkan `"type": "module"` di:
-- `/root/Enterprise-OS/workspace/products/ilc/package.json`
-- `/root/Enterprise-OS/workspace/packages/core/runtime/package.json`
+- `/home/ios-id/eos/workspace/products/ilc/package.json`
+- `/home/ios-id/eos/workspace/packages/core/runtime/package.json`
 
 ### Pekerjaan Berikutnya (Highest Leverage)
 1. **Eksekusi sisa 3 core attack vectors (CONT-TEST-005 sampai CONT-TEST-007)**

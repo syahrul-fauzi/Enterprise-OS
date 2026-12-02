@@ -1,6 +1,6 @@
 # EOS FULL UI/UX AUDIT — PHASE 0 COMPLETE
 Generated: 2026-09-11
-Repository: /root/Enterprise-OS/workspace
+Repository: /home/ios-id/eos/workspace
 
 ## EXECUTIVE SUMMARY
 **VERDICT: READY FOR REBUILD**
@@ -90,11 +90,11 @@ reuse_percentage = 90%
 ## EXPLICIT FILES TO MODIFY
 | FILE | CURRENT ROLE | PROBLEM | CHANGE | WHY | RISK | REUSE OPPORTUNITY |
 |------|--------------|---------|--------|-----|------|-------------------|
-| `/root/Enterprise-OS/workspace/apps/web/app/(eos)/work/page.tsx` | Work list page | Hardcoded navigation, no priority sorting | Import and use MyRealityLayout, add buildMyRealityModel priority sorting | Unify global shell, follow UX-SHELL-001 | Low — only changes presentation, no backend changes | Reuse createWorkspaceNavigation, MyRealityLayout header |
-| `/root/Enterprise-OS/workspace/packages/presentation/experience/src/my-reality/components/MyRealityLayout.tsx` | My reality layout | Extract header into standalone GlobalNavigation component | Split into GlobalNavigation (shared) + MyRealityLayout (page-specific) | Enable reuse across all surfaces, eliminate duplicate header code | Low — pure extraction, no logic changes | Reuse GlobalNavigation in /work, /settings, all actor pages |
-| `/root/Enterprise-OS/workspace/apps/web/app/(eos)/work/new/components/NewWorkFormClient.tsx` | New work form | No isSubmitting state to prevent duplicates | Add useTransition or useState('submitting') to disable button during submission | Prevent duplicate API calls, production-grade form behavior | Low — only adds client-side state, no API changes | Reuse existing Button loading state from @repo/presentation-ui-system |
-| `/root/Enterprise-OS/workspace/apps/web/app/(eos)/my-reality/page.tsx` | My reality home | Missing "What needs your attention" header | Add attention section header per mental model requirement | Align with Google AI Studio reference, improve user orientation | Low — only adds UI text, no logic changes | Reuse existing RealityAttention component |
-| `/root/Enterprise-OS/workspace/packages/composition/src/navigation/unified-navigation.ts` | Unified navigation | Experimental routes not filtered | Add hidden flag to /ai-tasks, /intent routes to exclude from global nav | Hide internal tools from end-users, simplify main navigation | Low — only adds filtering, no breaking changes | Reuse existing capability filtering logic |
+| `/home/ios-id/eos/workspace/apps/web/app/(eos)/work/page.tsx` | Work list page | Hardcoded navigation, no priority sorting | Import and use MyRealityLayout, add buildMyRealityModel priority sorting | Unify global shell, follow UX-SHELL-001 | Low — only changes presentation, no backend changes | Reuse createWorkspaceNavigation, MyRealityLayout header |
+| `/home/ios-id/eos/workspace/packages/presentation/experience/src/my-reality/components/MyRealityLayout.tsx` | My reality layout | Extract header into standalone GlobalNavigation component | Split into GlobalNavigation (shared) + MyRealityLayout (page-specific) | Enable reuse across all surfaces, eliminate duplicate header code | Low — pure extraction, no logic changes | Reuse GlobalNavigation in /work, /settings, all actor pages |
+| `/home/ios-id/eos/workspace/apps/web/app/(eos)/work/new/components/NewWorkFormClient.tsx` | New work form | No isSubmitting state to prevent duplicates | Add useTransition or useState('submitting') to disable button during submission | Prevent duplicate API calls, production-grade form behavior | Low — only adds client-side state, no API changes | Reuse existing Button loading state from @repo/presentation-ui-system |
+| `/home/ios-id/eos/workspace/apps/web/app/(eos)/my-reality/page.tsx` | My reality home | Missing "What needs your attention" header | Add attention section header per mental model requirement | Align with Google AI Studio reference, improve user orientation | Low — only adds UI text, no logic changes | Reuse existing RealityAttention component |
+| `/home/ios-id/eos/workspace/packages/composition/src/navigation/unified-navigation.ts` | Unified navigation | Experimental routes not filtered | Add hidden flag to /ai-tasks, /intent routes to exclude from global nav | Hide internal tools from end-users, simplify main navigation | Low — only adds filtering, no breaking changes | Reuse existing capability filtering logic |
 
 ---
 

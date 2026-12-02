@@ -50,7 +50,7 @@
   },
   "getWork_patch_status": {
     "patch_applied": true,
-    "patch_file": "/root/Enterprise-OS/workspace/capabilities/work-core/implementation/commands/work.commands.ts",
+    "patch_file": "/home/ios-id/eos/workspace/capabilities/work-core/implementation/commands/work.commands.ts",
     "patch_changes": [
       "Validasi awal trusted context SEBELUM mengakses data apapun",
       "Gunakan context.context_trace_id (bukan input) untuk audit log correlation",

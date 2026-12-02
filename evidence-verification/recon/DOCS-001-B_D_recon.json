@@ -6,8 +6,8 @@
     "package_json": "Hanya update versi dependency yang sudah ada, tidak menambah package baru"
   },
   "existing_capabilities_found": [
-    "File navigasi [navigation.tsx](file:///root/Enterprise-OS/workspace/apps/docs/app/_components/navigation.tsx) sudah ada dan berfungsi",
-    "File package.json [apps/docs/package.json](file:///root/Enterprise-OS/workspace/apps/docs/package.json) sudah ada",
+    "File navigasi [navigation.tsx](file:///home/ios-id/eosrkspace/apps/docs/app/_components/navigation.tsx) sudah ada dan berfungsi",
+    "File package.json [apps/docs/package.json](file:///home/ios-id/eosrkspace/apps/docs/package.json) sudah ada",
     "Root workspace sudah menggunakan TypeScript 6.0.3, tinggal sinkronkan di apps/docs"
   ],
   "reuse_analysis": {

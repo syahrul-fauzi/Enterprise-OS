@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const filePath = '/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts';
+const filePath = '/home/ios-id/eosrkspace/apps/edge/src/websocket-adapter.service.ts';
 const content = fs.readFileSync(filePath, 'utf8');
 
 // Buat perubahan yang diperlukan

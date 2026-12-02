@@ -1,6 +1,6 @@
 // AUDIT-001-006 G7 Evidence Binder
 // Mengikat semua bukti G1-G6 menjadi satu bundle terverifikasi sesuai EOS Evidence Schema
-// Path: /root/Enterprise-OS/.eos-state/audit/AUDIT-001-006_G7_binder.ts
+// Path: /home/ios-id/eos/.eos-state/audit/AUDIT-001-006_G7_binder.ts
 
 import fs from 'fs';
 import path from 'path';
@@ -60,9 +60,9 @@ for (const file of gateEvidenceFiles) {
 // Step 3: Buat daftar file yang diubah (dari git diff)
 // --------------------------
 const changedFiles = [
-  '/root/Enterprise-OS/workspace/capabilities/legal-case/implementation/commands/case.commands.ts',
-  '/root/Enterprise-OS/workspace/capabilities/work-core/implementation/utils/index.ts',
-  '/root/Enterprise-OS/workspace/capabilities/atomic-composition/test-g6-simple-regression.ts'
+  '/home/ios-id/eos/workspace/capabilities/legal-case/implementation/commands/case.commands.ts',
+  '/home/ios-id/eos/workspace/capabilities/work-core/implementation/utils/index.ts',
+  '/home/ios-id/eos/workspace/capabilities/atomic-composition/test-g6-simple-regression.ts'
 ];
 
 // --------------------------

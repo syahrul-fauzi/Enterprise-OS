@@ -53,7 +53,7 @@
       "Paperclip sebagai execution adapter only (tidak mengambil alih Work ownership)",
       "adapter replacement tanpa mengubah logicalWorkId (Work continuity terjaga)"
     ],
-    "test_file": "/root/Enterprise-OS/workspace/products/human-ai-collab/tests/paperclip-ai-execution.test.ts"
+    "test_file": "/home/ios-id/eos/workspace/products/human-ai-collab/tests/paperclip-ai-execution.test.ts"
   },
   "recommendations": [
     "Paperclip lulus verifikasi boundary dan real Work E2E, dapat dilanjutkan ke tahap berikutnya",

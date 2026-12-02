@@ -5,7 +5,7 @@
   "acceptance_criteria": {
     "c1_evidence_postgres_repository_exists": {
       "passed": true,
-      "evidence": "File created: /root/Enterprise-OS/workspace/capabilities/evidence-registry/implementation/repository/evidence-postgres.repository.ts"
+      "evidence": "File created: /home/ios-id/eos/workspace/capabilities/evidence-registry/implementation/repository/evidence-postgres.repository.ts"
     },
     "c2_reuses_existing_postgresrepository_base": {
       "passed": true,

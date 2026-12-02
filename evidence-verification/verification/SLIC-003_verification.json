@@ -4,7 +4,7 @@
   "acceptance_criteria": {
     "remove_deprecated_command": {
       "passed": true,
-      "evidence": "list-cases-for-tenant command successfully removed from case.commands.ts and index.ts. Only remaining references are comments in route files: /root/Enterprise-OS/workspace/apps/api/app/api/(domain)/cases/list/route.ts and /root/Enterprise-OS/workspace/apps/web/app/api/cases/list/route.ts"
+      "evidence": "list-cases-for-tenant command successfully removed from case.commands.ts and index.ts. Only remaining references are comments in route files: /home/ios-id/eos/workspace/apps/api/app/api/(domain)/cases/list/route.ts and /home/ios-id/eos/workspace/apps/web/app/api/cases/list/route.ts"
     },
     "listByWorkIds_implementation": {
       "passed": true,

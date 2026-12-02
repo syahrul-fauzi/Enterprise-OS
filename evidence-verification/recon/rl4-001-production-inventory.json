@@ -11,7 +11,7 @@
   },
   "items": [
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/capability-registry",
+      "path": "/home/ios-id/eos/workspace/packages/core/capability-registry",
       "name": "core/capability-registry",
       "realityTier": "REAL",
       "isExecutable": true,
@@ -20,7 +20,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/constitution",
+      "path": "/home/ios-id/eos/workspace/packages/core/constitution",
       "name": "core/constitution",
       "realityTier": "REAL",
       "isExecutable": true,
@@ -29,7 +29,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/eir",
+      "path": "/home/ios-id/eos/workspace/packages/core/eir",
       "name": "core/eir",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -38,7 +38,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/kernel",
+      "path": "/home/ios-id/eos/workspace/packages/core/kernel",
       "name": "core/kernel",
       "realityTier": "REAL",
       "isExecutable": true,
@@ -47,7 +47,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/platform",
+      "path": "/home/ios-id/eos/workspace/packages/core/platform",
       "name": "core/platform",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -56,7 +56,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/predicate-registry",
+      "path": "/home/ios-id/eos/workspace/packages/core/predicate-registry",
       "name": "core/predicate-registry",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -65,7 +65,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/proof-ledger",
+      "path": "/home/ios-id/eos/workspace/packages/core/proof-ledger",
       "name": "core/proof-ledger",
       "realityTier": "REAL",
       "isExecutable": true,
@@ -74,7 +74,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/realtime",
+      "path": "/home/ios-id/eos/workspace/packages/core/realtime",
       "name": "core/realtime",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -83,7 +83,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/registry-resolver",
+      "path": "/home/ios-id/eos/workspace/packages/core/registry-resolver",
       "name": "core/registry-resolver",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -92,7 +92,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/runtime",
+      "path": "/home/ios-id/eos/workspace/packages/core/runtime",
       "name": "core/runtime",
       "realityTier": "REAL",
       "isExecutable": true,
@@ -101,7 +101,7 @@
       "lastModified": "2026-09-04T01:06:29.137Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/core/transformation-registry",
+      "path": "/home/ios-id/eos/workspace/packages/core/transformation-registry",
       "name": "core/transformation-registry",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -110,7 +110,7 @@
       "lastModified": "2026-09-04T01:06:29.138Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/composition",
+      "path": "/home/ios-id/eos/workspace/packages/composition",
       "name": "composition",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -119,7 +119,7 @@
       "lastModified": "2026-09-04T01:06:29.138Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/compositions",
+      "path": "/home/ios-id/eos/workspace/packages/compositions",
       "name": "compositions",
       "realityTier": "NOT_ADMITTED",
       "isExecutable": false,
@@ -128,7 +128,7 @@
       "lastModified": "2026-09-04T01:06:29.138Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/presentation",
+      "path": "/home/ios-id/eos/workspace/packages/presentation",
       "name": "presentation",
       "realityTier": "SIMULATED",
       "isExecutable": true,
@@ -137,7 +137,7 @@
       "lastModified": "2026-09-04T01:06:29.138Z"
     },
     {
-      "path": "/root/Enterprise-OS/workspace/packages/tooling",
+      "path": "/home/ios-id/eos/workspace/packages/tooling",
       "name": "tooling",
       "realityTier": "PARTIALLY_REAL",
       "isExecutable": true,

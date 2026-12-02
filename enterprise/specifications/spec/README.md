@@ -14,7 +14,7 @@ normative RFCs and concrete runtime implementations.
 ## Rules
 1. Every `SPEC-*` MUST depend on at least one governing `RFC-*`.
 2. `SPEC-*` MUST NOT redefine constitutional vocabulary outside
-   [RFC-0001](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md).
+   [RFC-0001](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md).
 3. Runtime contracts MAY implement `SPEC-*` directly without importing RFC
    documents.
 4. `CONF-*` MAY depend on both `RFC-*` and `SPEC-*`.

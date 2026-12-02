@@ -13,12 +13,12 @@ FIXTURES=(
 )
 
 # Execute from root workspace untuk resolve semua workspace packages dengan benar
-cd /root/Enterprise-OS/workspace
+cd /home/ios-id/eos/workspace
 
 # Generate pre-execution hash untuk proof-ledger.yaml append-only verification
-cd /root/Enterprise-OS/enterprise/science/gate-c/execution
+cd /home/ios-id/eos/enterprise/science/gate-c/execution
 sha256sum proof-ledger.yaml > proof-ledger-pre-execution.hash
-cd /root/Enterprise-OS/workspace
+cd /home/ios-id/eos/workspace
 
 for fixture in "${FIXTURES[@]}"; do
   # Path relatif dari root workspace ke fixture lengkap (FIX: remove duplicate /enterprise/science/gate-c)
@@ -33,6 +33,6 @@ for fixture in "${FIXTURES[@]}"; do
 done
 
 # Verify append-only invariant setelah semua eksekusi
-cd /root/Enterprise-OS/enterprise/science/gate-c/execution
+cd /home/ios-id/eos/enterprise/science/gate-c/execution
 echo "=== VERIFYING PROOF-LEDGER.APPEND-ONLY INVARIANT ==="
 sha256sum -c proof-ledger-pre-execution.hash

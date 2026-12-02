@@ -10,33 +10,33 @@
   "existing_capabilities_found": [
     {
       "name": "work-core",
-      "path": "/root/Enterprise-OS/workspace/capabilities/work-core",
+      "path": "/home/ios-id/eos/workspace/capabilities/work-core",
       "contains_required": ["safeRecordEvidence", "checkAutonomyBoundary", "EventRepository", "WorkAggregate types", "Session types"],
       "is_canonical": true,
       "all_primitives_reusable": true
     },
     {
       "name": "evidence-registry",
-      "path": "/root/Enterprise-OS/workspace/capabilities/evidence-registry",
+      "path": "/home/ios-id/eos/workspace/capabilities/evidence-registry",
       "contains_required": ["record command", "evidence persistence", "capability registry integration"],
       "is_canonical": true,
       "all_primitives_reusable": true
     },
     {
       "name": "capability-command-registry",
-      "path": "/root/Enterprise-OS/workspace/packages/core/kernel/src/registry/capability-command-registry.ts",
+      "path": "/home/ios-id/eos/workspace/packages/core/kernel/src/registry/capability-command-registry.ts",
       "contains_required": ["register", "invoke", "listCommandKeys"],
       "runtime_verified": true
     },
     {
       "name": "work-postgres.repository",
-      "path": "/root/Enterprise-OS/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts",
+      "path": "/home/ios-id/eos/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts",
       "contains_required": ["atomic deduplication via processed_event_ids", "unique constraints", "addEvidence method"],
       "durable_storage_verified": true
     },
     {
       "name": "work-inmemory.repository",
-      "path": "/root/Enterprise-OS/workspace/capabilities/work-core/implementation/repository/work-inmemory.repository.ts",
+      "path": "/home/ios-id/eos/workspace/capabilities/work-core/implementation/repository/work-inmemory.repository.ts",
       "contains_required": ["offlineBuffer schema (maxSize:100, drop_oldest)", "processedEventIds array", "authorizedDeviceIds validation"],
       "test_environment_ready": true
     }
@@ -74,7 +74,7 @@
       "id": "GAP-SESSION-VALIDATION",
       "severity": "P0",
       "description": "validateDeviceSession di websocket-adapter.service.ts belum mengembalikan validatedActorId, masih menggunakan envelope.deviceId di 32 downstream references",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/websocket-adapter.service.ts",
       "fix_minimal": true,
       "lines_to_change": 35
     },
@@ -82,7 +82,7 @@
       "id": "GAP-MQTT-SESSION",
       "severity": "P0",
       "description": "mqtt-adapter.service.ts masih menggunakan envelope.deviceId di 9 downstream references setelah validasi",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/mqtt-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/mqtt-adapter.service.ts",
       "fix_minimal": true,
       "lines_to_change": 12
     },
@@ -90,7 +90,7 @@
       "id": "GAP-INMEMORY-DEDUPE",
       "severity": "P0",
       "description": "processedEvents Set masih ada di edge adapter sebagai fallback, belum sepenuhnya menggunakan durable processed_event_ids dari work repository",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/websocket-adapter.service.ts",
       "fix_minimal": true,
       "lines_to_change": 8
     },
@@ -98,7 +98,7 @@
       "id": "GAP-GLOBAL-STATE",
       "severity": "P0",
       "description": "currentWorkState masih merupakan variabel global di level module, bisa menyebabkan conflict antar Work",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/websocket-adapter.service.ts",
       "fix_minimal": false,
       "lines_to_change": 47,
       "requires_work_lifecycle_migration": true
@@ -107,7 +107,7 @@
       "id": "GAP-OFFLINE-BUFFER-IMPLEMENTATION",
       "severity": "P0",
       "description": "offline buffer belum diimplementasikan dengan drop_oldest policy dan persistensi lokal, schema hanya ada di inmemory repository",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/websocket-adapter.service.ts",
       "fix_minimal": false,
       "lines_to_change": 62
     },
@@ -115,7 +115,7 @@
       "id": "GAP-HW-SAFETY-INTERLOCK",
       "severity": "P1",
       "description": "checkAutonomyBoundary belum membaca sensor fisik, masih berupa boolean check",
-      "file": "/root/Enterprise-OS/workspace/capabilities/work-core/implementation/utils/boundary-checks.utils.ts",
+      "file": "/home/ios-id/eos/workspace/capabilities/work-core/implementation/utils/boundary-checks.utils.ts",
       "fix_minimal": false,
       "lines_to_change": 28
     },
@@ -123,7 +123,7 @@
       "id": "GAP-ENVELOPE-VALIDATION",
       "severity": "P0",
       "description": "envelope issuedAt/expiresAt belum divalidasi dengan pengecekan timestamp yang ketat, hanya schema check",
-      "file": "/root/Enterprise-OS/workspace/apps/edge/src/websocket-adapter.service.ts",
+      "file": "/home/ios-id/eos/workspace/apps/edge/src/websocket-adapter.service.ts",
       "fix_minimal": true,
       "lines_to_change": 15
     }

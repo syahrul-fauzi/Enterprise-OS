@@ -331,8 +331,8 @@ Prioritas implementasi setelah ADR ini diterima:
 6. `Platform Intelligence`
 
 ## Related References
-- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
-- [ADR-0010-closed-loop-decision-architecture.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
-- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/commands/gate-c.ts)
+- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///home/ios-id/eosterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
+- [ADR-0010-closed-loop-decision-architecture.md](file:///home/ios-id/eosterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
+- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/commands/gate-c.ts)

@@ -203,17 +203,17 @@ EOS FIRST LIGHT            ✅ MACHINE (RWP) + ✅ HUMAN (B4) = BOTH EVIDENCED I
 | **CommsMe (5× MSME)** | case-102 closed + doc-101 signed + sreq-102 delivered + content-103 published (4 aggregates terminal) | **7/7 PASS** — binding manifest → 6 UMKM needs browse → 3 substrate compose (NDA+NIB+SOP) → 7 lifecycle transitions → 3 terminal state → 10 CLI ledger → 4 observable outputs |
 | **TOTAL**       | 4 canonical new aggregates + 3 prior = 7 terminal states | **35/35 E2E PASS** (5 products × 7 steps) |
 
-E2E runner: [d13-real-user-journey-all-products.ts](file:///root/Enterprise-OS/workspace/scripts/d13-real-user-journey-all-products.ts)
+E2E runner: [d13-real-user-journey-all-products.ts](file:///home/ios-id/eos/workspace/scripts/d13-real-user-journey-all-products.ts)
 Evidence artifacts: `.eos/evidence/d13-real-user-journey-*.json` (5 JSON files)
 
 ### Test Foundation (TEST-001) — EXECUTABLE PROOF (30/30 PASS D1.3)
 
 | Produk       | File Test (HEAD path)                                 | Total | Pass | Fail | Runner          |
 |--------------|-------------------------------------------------------|-------|------|------|-----------------|
-| LawyersHub   | [lawyershub.test.ts](file:///root/Enterprise-OS/workspace/products/lawyershub/tests/lawyershub.test.ts) | 8     | 8    | 0    | node:test + tsx |
-| Services.ID  | [services-id.test.ts](file:///root/Enterprise-OS/workspace/products/services-id/tests/services-id.test.ts) | 8     | 8    | 0    | node:test + tsx |
-| ILC          | [ilc.test.ts](file:///root/Enterprise-OS/workspace/products/ilc/tests/ilc.test.ts)                   | 9     | 9    | 0    | node:test + tsx |
-| CommsMe(MSME)| [commsme.test.ts](file:///root/Enterprise-OS/workspace/products/commsme/tests/commsme.test.ts)         | 5     | 5    | 0    | node:test + tsx |
+| LawyersHub   | [lawyershub.test.ts](file:///home/ios-id/eos/workspace/products/lawyershub/tests/lawyershub.test.ts) | 8     | 8    | 0    | node:test + tsx |
+| Services.ID  | [services-id.test.ts](file:///home/ios-id/eos/workspace/products/services-id/tests/services-id.test.ts) | 8     | 8    | 0    | node:test + tsx |
+| ILC          | [ilc.test.ts](file:///home/ios-id/eos/workspace/products/ilc/tests/ilc.test.ts)                   | 9     | 9    | 0    | node:test + tsx |
+| CommsMe(MSME)| [commsme.test.ts](file:///home/ios-id/eos/workspace/products/commsme/tests/commsme.test.ts)         | 5     | 5    | 0    | node:test + tsx |
 | **TOTAL**    |                                                                                                       | **30**| **30**| **0**|                 |
 
 **UPGRADE NOTE (D1.3: LH 8 + SRV 8 + ILC 9 + CommsMe 5 = 30/30 vs D1.2 baseline 18/18):**
@@ -223,9 +223,9 @@ Evidence artifacts: `.eos/evidence/d13-real-user-journey-*.json` (5 JSON files)
 - CommsMe (NEW 5th product): +5 tests = STEP 1 manifest binding, STEP 2 6 UMKM jobs, STEP 3-7 3 substrates 10 CLI 4 aggregates PERSIST, HEALTH 1 substrate_mapping, HEALTH 2 5-product catalog registration (0 new capability = PURE SUBSTRATE COMPOSITION)
 
 Evidence artifacts:
-- LawyersHub: [test-execution-20260808.json](file:///root/Enterprise-OS/workspace/products/lawyershub/evidence/verification/test-execution-20260808.json) + [health-report](file:///root/Enterprise-OS/workspace/products/lawyershub/evidence/delivery-reports)
-- Services.ID: [test-execution-20260808.json](file:///root/Enterprise-OS/workspace/products/services-id/evidence/verification/test-execution-20260808.json) + [health-report](file:///root/Enterprise-OS/workspace/products/services-id/evidence/delivery-reports)
-- ILC: [test-execution-20260808.json](file:///root/Enterprise-OS/workspace/products/ilc/evidence/verification/test-execution-20260808.json) + [health-report](file:///root/Enterprise-OS/workspace/products/ilc/evidence/delivery-reports)
+- LawyersHub: [test-execution-20260808.json](file:///home/ios-id/eos/workspace/products/lawyershub/evidence/verification/test-execution-20260808.json) + [health-report](file:///home/ios-id/eos/workspace/products/lawyershub/evidence/delivery-reports)
+- Services.ID: [test-execution-20260808.json](file:///home/ios-id/eos/workspace/products/services-id/evidence/verification/test-execution-20260808.json) + [health-report](file:///home/ios-id/eos/workspace/products/services-id/evidence/delivery-reports)
+- ILC: [test-execution-20260808.json](file:///home/ios-id/eos/workspace/products/ilc/evidence/verification/test-execution-20260808.json) + [health-report](file:///home/ios-id/eos/workspace/products/ilc/evidence/delivery-reports)
 - CommsMe: 10 CommandInvocationRecords × 3 shared substrate = pure Thin App leverage (legal-case + service-directory + legal-community = 0 new capability)
 
 ### Defect Closed (D1.2.x)
@@ -312,7 +312,7 @@ E2E USER JOURNEY (35/35 ✅) ──┘  (5 prod × 7 steps: LH + SRV + ILC + Aca
 ---
 
 ## Current Status (Software v1.10.0 — Phase D1.4 PENDING B4 HUMAN BLACK-BOX: Engineering First Light 🟢, EOS Experience 🟡)
-Check [`STATUS.md`](/root/Enterprise-OS/STATUS.md) for operational control tower and details.
+Check [`STATUS.md`](/home/ios-id/eos/STATUS.md) for operational control tower and details.
 
 ### Quick Summary
 - ✅ **Three (plus one leverage) product bindings LIVE** on shared surface: LawyersHub, Services.ID, ILC + Academic community
@@ -409,7 +409,7 @@ Open `/products/lawyershub/delivery?requirementId=case-101` → renders:
 
 ### Phase D.1.3 Focus (CERTIFIED — 3× Real User Journey 21/21 PASS)
 - **7-step Canonical Pattern (shared primitive)**: `OPEN binding → DISCOVER domain → ACTION create → EXECUTE transition → STATE terminal → EVIDENCE ledger → SEE repo result`. 1 pattern extracted ke helpers `stageBanner/stageLabel/finalize/pushStep/printSummary/writeEvidenceArtifacts` → di-reuse 3 produk tanpa dupliksi core logic.
-- **Single Runner → 3 Products Executable Proof**: [d13-real-user-journey-all-products.ts](file:///root/Enterprise-OS/workspace/scripts/d13-real-user-journey-all-products.ts) meng-import repos + capabilityRegistry secara langsung (no dev server). Menghasilkan `21 steps = 7 steps × 3 products` semua PASS + 3 JSON evidence artifact files.
+- **Single Runner → 3 Products Executable Proof**: [d13-real-user-journey-all-products.ts](file:///home/ios-id/eos/workspace/scripts/d13-real-user-journey-all-products.ts) meng-import repos + capabilityRegistry secara langsung (no dev server). Menghasilkan `21 steps = 7 steps × 3 products` semua PASS + 3 JSON evidence artifact files.
 - **LawyersHub Journey (7/7)**: ProductPreview binding valid → browse repo matters (n≥1) → `case.create` → `case.assignLawyer(lawyer-eos-d13)` → `case.close(closedAt stamped)` → 3 ledger records `ok:true` → user query repo menampilkan `closedAt + lawyerId + priority + title` semua match.
 - **Services.ID Journey (7/7)**: binding valid → filter `Category.CYBERSECURITY` providers (sp-001..sp-003) → pilih `sp-003` → `createServiceRequest` → `acceptServiceRequest` → `markServiceDelivered(deliveredAt stamped)` → 3 ledger records → SEE delivered request + title+budget+requester match.
 - **ILC Journey (7/7)**: binding valid → DISCOVER topic grid + discussions + articles (semua non-empty check) → `createContentArticle(proposed, topic=Hukum Teknologi Digital)` → `publishContent(publishedAt stamped)` → repo state verified published → 2 ledger records → SEE published article dengan author+topic+title match.

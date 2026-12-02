@@ -27,35 +27,35 @@
       {
         "primitive_id": "connector-ecosystem:external-work-sync",
         "purpose": "Cross-environment work synchronization (bidirectional sync)",
-        "location": "/root/Enterprise-OS/workspace/capabilities/connector-ecosystem/implementation/services/connector-ecosystem.service.ts",
+        "location": "/home/ios-id/eos/workspace/capabilities/connector-ecosystem/implementation/services/connector-ecosystem.service.ts",
         "reuse_score": 1.0,
         "requires_minimal_fix": false
       },
       {
         "primitive_id": "communication:api_webhook-adapter",
         "purpose": "HTTP webhook communication adapter for external systems",
-        "location": "/root/Enterprise-OS/workspace/capabilities/communication/implementation/contracts/communication.contracts.ts",
+        "location": "/home/ios-id/eos/workspace/capabilities/communication/implementation/contracts/communication.contracts.ts",
         "reuse_score": 1.0,
         "requires_minimal_fix": false
       },
       {
         "primitive_id": "core-runtime:mcp-framework",
         "purpose": "Model Control Protocol execution frame for external actors/APIs",
-        "location": "/root/Enterprise-OS/workspace/packages/compositions/work-template-core/workspace.ts",
+        "location": "/home/ios-id/eos/workspace/packages/compositions/work-template-core/workspace.ts",
         "reuse_score": 1.0,
         "requires_minimal_fix": false
       },
       {
         "primitive_id": "communication:lamport-converter",
         "purpose": "Lamport clock for cross-environment time drift handling",
-        "location": "/root/Enterprise-OS/workspace/capabilities/communication/implementation/grounding/converter.ts",
+        "location": "/home/ios-id/eos/workspace/capabilities/communication/implementation/grounding/converter.ts",
         "reuse_score": 1.0,
         "requires_minimal_fix": false
       },
       {
         "primitive_id": "trust-framework:local-signature-provider",
         "purpose": "Authenticated transport signature signing/verification",
-        "location": "/root/Enterprise-OS/workspace/capabilities/trust-framework/implementation/services/trust-framework.service.ts",
+        "location": "/home/ios-id/eos/workspace/capabilities/trust-framework/implementation/services/trust-framework.service.ts",
         "reuse_score": 1.0,
         "requires_minimal_fix": false
       }

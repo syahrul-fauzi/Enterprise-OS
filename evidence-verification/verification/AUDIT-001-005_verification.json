@@ -76,7 +76,7 @@
     ]
   },
   "changed_files": [
-    "/root/Enterprise-OS/workspace/capabilities/atomic-composition/implementation/services/capability-resolver.service.ts"
+    "/home/ios-id/eos/workspace/capabilities/atomic-composition/implementation/services/capability-resolver.service.ts"
   ],
   "next_blocker": "Persiapan AUDIT-001-008: Verifikasi end-to-end legal-case journey submit→review→approve→close",
   "verdict": "AUDIT-001-005 implementation in progress. Semua dependency chain capability berhasil didaftarkan dengan urutan yang benar. Fail-fast duplikasi aktif. Arsitektur tetap terjaga frozen."

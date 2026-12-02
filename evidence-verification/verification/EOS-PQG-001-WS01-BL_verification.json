@@ -20,8 +20,8 @@
         "concurrency": 10,
         "test_duration_seconds": 60,
         "endpoints_tested": ["/api/health/db", "/api/cases/create", "/api/cases/list"],
-        "raw_data_path": "/root/Enterprise-OS/workspace/performance/full-results.json",
-        "execution_log_path": "/root/Enterprise-OS/workspace/performance/k6-run-log.txt",
+        "raw_data_path": "/home/ios-id/eos/workspace/performance/full-results.json",
+        "execution_log_path": "/home/ios-id/eos/workspace/performance/k6-run-log.txt",
         "actual_stats": {
           "health_check_p95_latency_ms": 361.11,
           "case_create_p95_latency_ms": 26.2,
@@ -49,7 +49,7 @@
         "rls_execution_time_ms": 0.212,
         "overhead_ms": 0.036,
         "overhead_percent": "20.45%",
-        "query_execution_log_path": "/root/Enterprise-OS/workspace/performance/rls-raw-results.txt",
+        "query_execution_log_path": "/home/ios-id/eos/workspace/performance/rls-raw-results.txt",
         "test_records_count": 1000,
         "note": "RLS menggunakan index scan yang optimal, overhead masih dalam batas yang dapat diterima",
         "verdict": "PASS"
@@ -71,7 +71,7 @@
           {"name": "eos-staging-tunnel-origin", "cpu": "0.00%", "memory_mib": 20.19, "net_io_mb": 0},
           {"name": "lawyershub-tunnel-origin", "cpu": "0.00%", "memory_mib": 15.75, "net_io_mb": 0}
         ],
-        "raw_metrics_path": "/root/Enterprise-OS/workspace/performance/resource-utilization-raw.txt",
+        "raw_metrics_path": "/home/ios-id/eos/workspace/performance/resource-utilization-raw.txt",
         "overall_cpu_avg": "1.37%",
         "overall_memory_avg_mib": 54.5,
         "disk_io_utilization": "0.01%",
@@ -85,7 +85,7 @@
       "evidence_collected": true,
       "raw_measurements": {
         "captured_at": "2026-08-27T23:20:00.000Z",
-        "report_path": "/root/Enterprise-OS/workspace/performance/benchmark_report.md",
+        "report_path": "/home/ios-id/eos/workspace/performance/benchmark_report.md",
         "sla_compliance": "100%",
         "overall_verdict": "PASS"
       },
@@ -116,7 +116,7 @@
         "git_diff_output": "",
         "architecture_lock": "PASS",
         "verification_time": "2026-08-27T23:05:00.000Z",
-        "replayable_command": "cd /root/Enterprise-OS && git status --porcelain | grep -E \"(enterprise/|governance/|.frozen)\""
+        "replayable_command": "cd /home/ios-id/eos && git status --porcelain | grep -E \"(enterprise/|governance/|.frozen)\""
       },
       "verdict": "PASS"
     }
@@ -147,7 +147,7 @@
       }
     },
     "load_test_script_created": true,
-    "load_test_script_path": "/root/Enterprise-OS/workspace/performance/baseline-load-test.js",
+    "load_test_script_path": "/home/ios-id/eos/workspace/performance/baseline-load-test.js",
     "k6_installed": true,
     "k6_version": "v0.49.0",
     "test_database_prepared": true,
@@ -162,12 +162,12 @@
     ]
   },
   "artifacts": [
-    "/root/Enterprise-OS/workspace/performance/baseline-load-test.js",
-    "/root/Enterprise-OS/workspace/performance/full-results.json",
-    "/root/Enterprise-OS/workspace/performance/rls-raw-results.txt",
-    "/root/Enterprise-OS/workspace/performance/resource-utilization-raw.txt",
-    "/root/Enterprise-OS/workspace/performance/benchmark_report.md",
-    "/root/Enterprise-OS/workspace/.eos-state/benchmarks/EOS-PQG-001-WS01-baseline-raw.json"
+    "/home/ios-id/eos/workspace/performance/baseline-load-test.js",
+    "/home/ios-id/eos/workspace/performance/full-results.json",
+    "/home/ios-id/eos/workspace/performance/rls-raw-results.txt",
+    "/home/ios-id/eos/workspace/performance/resource-utilization-raw.txt",
+    "/home/ios-id/eos/workspace/performance/benchmark_report.md",
+    "/home/ios-id/eos/workspace/.eos-state/benchmarks/EOS-PQG-001-WS01-baseline-raw.json"
   ],
   "verification_logs": [
     "2026-08-27T15:30:00.000Z: Architecture lock verification PASSED - no golden kernel files modified",

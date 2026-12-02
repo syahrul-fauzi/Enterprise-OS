@@ -14,7 +14,7 @@
     "G3": { "status": "PASSED", "note": "Runtime vs inventory state clearly distinguished; inventoryNote explicitly clarifies classification vs active registration" },
     "G4": { "status": "PASSED", "note": "All gaps have acceptance conditions" },
     "G5": { "status": "PASSED", "note": "Top 3 slices have clear rationale" },
-    "G6": { "status": "PASSED", "note": "Report stored in canonical audit location at /root/Enterprise-OS/.eos-state/audit/AUDIT-001-W03_final_report.json" }
+    "G6": { "status": "PASSED", "note": "Report stored in canonical audit location at /home/ios-id/eos/.eos-state/audit/AUDIT-001-W03_final_report.json" }
   },
 
   "1.executiveVerdict": {
@@ -38,7 +38,7 @@
   "2.capabilityInventory": {
     "totalCapabilities": 21,
     "actualInventoryCountFromW01": 24,
-    "inventoryNote": "All entries below are inventory findings, not runtime active registration confirmation. AUDIT-001-W01 inventoried 24 total capabilities, this report focuses on 21 core production capabilities as per mandate. W01 full inventory: /root/Enterprise-OS/workspace/.eos-state/audit/AUDIT-001-W01_inventory.json",
+    "inventoryNote": "All entries below are inventory findings, not runtime active registration confirmation. AUDIT-001-W01 inventoried 24 total capabilities, this report focuses on 21 core production capabilities as per mandate. W01 full inventory: /home/ios-id/eos/workspace/.eos-state/audit/AUDIT-001-W01_inventory.json",
     "statusBreakdown": {
       "usable": 6,
       "integratedUnverified": 11,
@@ -260,14 +260,14 @@
   },
 
   "3.runtimeTopology": {
-    "startupEntrypoint": "/root/Enterprise-OS/apps/api/server.ts",
+    "startupEntrypoint": "/home/ios-id/eos/apps/api/server.ts",
     "capabilityRegistrationOwner": "core-kernel/capability-registry",
     "boundaries": {
       "API": "/workspace/apps/api/app/api/(domain)",
       "FACE": "/workspace/apps/web",
       "edge": "Not enabled (architecture frozen)"
     },
-    "persistencePath": "/root/Enterprise-OS/.eos-state/persistence/",
+    "persistencePath": "/home/ios-id/eos/.eos-state/persistence/",
     "executionSurfaces": ["WEB (FACE only)", "CLI (internal only)"],
     "knownLimitations": ["Mobile/desktop/edge surfaces not built per mandate", "Worker processes disabled until architecture unfreeze"]
   },
@@ -377,9 +377,9 @@
 
   "9.evidenceIndex": {
     "executiveVerdict": ["this report", "AUDIT-001-004", "SLICE-002_postmortem.md"],
-    "capabilityInventory": ["/root/Enterprise-OS/workspace/.eos-state/audit/AUDIT-001-W01_inventory.json", "capability-registry/report.json"],
-    "runtimeTopology": ["/root/Enterprise-OS/workspace/.eos-state/audit/AUDIT-001-W02_cleanenv_verification.json", "apps/api/server.ts#L1", "docker-compose.yml#services"],
-    "firstUsableWork": ["/root/Enterprise-OS/workspace/products/lawyershub/evidence/verification/capability-mapping-matrix.csv", "AUDIT-001-004#legal-case-journey", "work.commands.ts#createWork"],
+    "capabilityInventory": ["/home/ios-id/eos/workspace/.eos-state/audit/AUDIT-001-W01_inventory.json", "capability-registry/report.json"],
+    "runtimeTopology": ["/home/ios-id/eos/workspace/.eos-state/audit/AUDIT-001-W02_cleanenv_verification.json", "apps/api/server.ts#L1", "docker-compose.yml#services"],
+    "firstUsableWork": ["/home/ios-id/eos/workspace/products/lawyershub/evidence/verification/capability-mapping-matrix.csv", "AUDIT-001-004#legal-case-journey", "work.commands.ts#createWork"],
     "authorization": ["work-inmemory.repository.ts#L50", "work-postgres.repository.ts#L85"],
     "gapRegister": ["gap-001-implementation.md", "war-room-2026-10-12-minutes.md"],
     "readinessVerdict": ["architecture-freeze-2026-10-05.md"],

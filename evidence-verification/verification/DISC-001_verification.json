@@ -6,7 +6,7 @@
   "gate_framework_3_state": "PASS",
   "test_suite_result": {
     "runner": "node --import tsx --test ilc.test.ts services-id.test.ts lawyershub.test.ts",
-    "run_cwd": "/root/Enterprise-OS/workspace/products/*/tests",
+    "run_cwd": "/home/ios-id/eos/workspace/products/*/tests",
     "duration_ms": 478.66,
     "ilc_suite": {
       "suites_run": 2,

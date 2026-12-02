@@ -158,7 +158,7 @@ EnterpriseControlRuntime
 - decision ledger harus append-only
 
 ## Related References
-- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
-- [ADR-0010-closed-loop-decision-architecture.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
-- [ADR-0011-platform-consolidation-runtime-layering.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0011-platform-consolidation-runtime-layering.md)
-- [runtime-contracts/index.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/runtime-contracts/index.ts)
+- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
+- [ADR-0010-closed-loop-decision-architecture.md](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
+- [ADR-0011-platform-consolidation-runtime-layering.md](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0011-platform-consolidation-runtime-layering.md)
+- [runtime-contracts/index.ts](file:///home/ios-id/eos/workspace/packages/tooling/eos-cli/src/runtime-contracts/index.ts)

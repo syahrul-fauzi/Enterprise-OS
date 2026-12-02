@@ -16,10 +16,10 @@ plane: vocabulary dasar dibekukan di `RFC-0001`, lalu kontrak implementasi
 lain dibangun di atas bahasa tersebut.
 
 ## Constitutional Baseline
-- [ADR-0009](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
-- [ADR-0010](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
-- [ADR-0011](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0011-platform-consolidation-runtime-layering.md)
-- [ADR-0012](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0012-control-plane-dependency-inversion.md)
+- [ADR-0009](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
+- [ADR-0010](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0010-closed-loop-decision-architecture.md)
+- [ADR-0011](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0011-platform-consolidation-runtime-layering.md)
+- [ADR-0012](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0012-control-plane-dependency-inversion.md)
 
 ## Governance Rules
 1. Every RFC MUST declare constitutional traceability to relevant ADR rules.
@@ -45,14 +45,14 @@ specification registry because mandatory conformance surfaces and executable
 verification evidence are now materialized.
 
 ## Active RFC Series
-- [RFC-0001](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md) — Specification Meta-Model
-- [RFC-0002](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0002-enterprise-graph-navigation-api.md) — Enterprise Graph Navigation API
-- [RFC-0003](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0003-evaluator-spi.md) — Evaluator SPI
-- [RFC-0004](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0004-decision-engine-specification.md) — Decision Engine Specification
-- [RFC-0005](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0005-decision-ledger-specification.md) — Decision Ledger Specification
-- [RFC-0006](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0006-automation-runtime-spi.md) — Automation Runtime SPI
-- [RFC-0007](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0007-evidence-artifact-model.md) — Evidence Artifact Model
-- [RFC-0010](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0010-decision-object-model.md) — Decision Object Model
+- [RFC-0001](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md) — Specification Meta-Model
+- [RFC-0002](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0002-enterprise-graph-navigation-api.md) — Enterprise Graph Navigation API
+- [RFC-0003](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0003-evaluator-spi.md) — Evaluator SPI
+- [RFC-0004](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0004-decision-engine-specification.md) — Decision Engine Specification
+- [RFC-0005](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0005-decision-ledger-specification.md) — Decision Ledger Specification
+- [RFC-0006](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0006-automation-runtime-spi.md) — Automation Runtime SPI
+- [RFC-0007](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0007-evidence-artifact-model.md) — Evidence Artifact Model
+- [RFC-0010](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0010-decision-object-model.md) — Decision Object Model
 
 ## Next RFC Backlog
 - Enterprise Query Language
@@ -61,4 +61,4 @@ verification evidence are now materialized.
 - Decision Conflict Resolution Profiles
 
 ## Authoring
-Use [RFC-TEMPLATE.md](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-TEMPLATE.md) for every new RFC.
+Use [RFC-TEMPLATE.md](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-TEMPLATE.md) for every new RFC.

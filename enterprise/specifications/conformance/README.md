@@ -32,14 +32,14 @@ Gate C / Governance Surfaces
 - `Evidence` freezes that projection as an auditable artifact with identity and digest.
 
 ## Active Conformance Series
-- [CONF-0001](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0001-specification-meta-model-conformance.md) — Specification Meta-Model Conformance
-- [CONF-0002](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0002-enterprise-graph-navigation-conformance.md) — Enterprise Graph Navigation Conformance
-- [CONF-0003](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0003-evaluator-spi-conformance.md) — Evaluator SPI Conformance
-- [CONF-0004](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0004-decision-engine-conformance.md) — Decision Engine Conformance
-- [CONF-0005](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0005-decision-ledger-conformance.md) — Decision Ledger Conformance
-- [CONF-0006](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0006-automation-runtime-conformance.md) — Automation Runtime Conformance
-- [CONF-0007](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0007-evidence-artifact-model-conformance.md) — Evidence Artifact Model Conformance
-- [CONF-0010](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONF-0010-decision-object-model-conformance.md) — Decision Object Model Conformance
+- [CONF-0001](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0001-specification-meta-model-conformance.md) — Specification Meta-Model Conformance
+- [CONF-0002](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0002-enterprise-graph-navigation-conformance.md) — Enterprise Graph Navigation Conformance
+- [CONF-0003](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0003-evaluator-spi-conformance.md) — Evaluator SPI Conformance
+- [CONF-0004](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0004-decision-engine-conformance.md) — Decision Engine Conformance
+- [CONF-0005](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0005-decision-ledger-conformance.md) — Decision Ledger Conformance
+- [CONF-0006](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0006-automation-runtime-conformance.md) — Automation Runtime Conformance
+- [CONF-0007](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0007-evidence-artifact-model-conformance.md) — Evidence Artifact Model Conformance
+- [CONF-0010](file:///home/ios-id/eos/enterprise/specifications/conformance/CONF-0010-decision-object-model-conformance.md) — Decision Object Model Conformance
 
 ## Test Taxonomy
 Conformance governance distinguishes verification layers explicitly:
@@ -51,4 +51,4 @@ Conformance governance distinguishes verification layers explicitly:
 - `tests/governance` — constitutional and architectural guardrails
 
 ## Governance
-See [CONFORMANCE-GOVERNANCE.md](file:///root/Enterprise-OS/enterprise/specifications/conformance/CONFORMANCE-GOVERNANCE.md).
+See [CONFORMANCE-GOVERNANCE.md](file:///home/ios-id/eos/enterprise/specifications/conformance/CONFORMANCE-GOVERNANCE.md).

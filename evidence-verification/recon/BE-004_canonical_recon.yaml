@@ -74,7 +74,7 @@ evidence:
   cryptographically_immutable: NOT_CLAIMED
   hash_chaining_implementation: "entry_hash = sha256(entry_content + previous_entry_hash)"
   cryptographically_hash_chained_and_tamper_evident: true
-  proof_ledger_path: /root/Enterprise-OS/enterprise/science/gate-c/execution/proof-ledger.yaml
+  proof_ledger_path: /home/ios-id/eos/enterprise/science/gate-c/execution/proof-ledger.yaml
   entries_appended: 4
   all_entries_verified: true
   denial_evidence_preserved: true

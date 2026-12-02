@@ -202,7 +202,7 @@ exception_process:
 
 # Report Generation
 reporting:
-  template: "/root/Enterprise-OS/governance/templates/production-readiness-report.md"
-  output_location: "/root/Enterprise-OS/build/evidence/production-readiness/{{commit_hash}}_report.json"
+  template: "/home/ios-id/eos/governance/templates/production-readiness-report.md"
+  output_location: "/home/ios-id/eos/build/evidence/production-readiness/{{commit_hash}}_report.json"
   ci_integration: ".github/workflows/production-gate.yml"
   blocking_promotion: true

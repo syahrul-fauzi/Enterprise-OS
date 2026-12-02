@@ -41,14 +41,14 @@ projection/evidence surfaces.
 EOS language and vocabulary MUST remain anchored in:
 
 - constitutional vocabulary under `enterprise/constitution/`
-- normative language in [RFC-0001](file:///root/Enterprise-OS/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md)
+- normative language in [RFC-0001](file:///home/ios-id/eos/enterprise/specifications/rfc/RFC-0001-specification-meta-model.md)
 
 `knowledge/`, `schema/`, and runtime implementations MAY instantiate that
 language, but they MUST NOT redefine it locally.
 
 ## SPEC Family
 Machine-readable contract specifications now live under
-[spec/](file:///root/Enterprise-OS/enterprise/specifications/spec).
+[spec/](file:///home/ios-id/eos/enterprise/specifications/spec).
 
 RFC remains normative and concise; `SPEC-*` carries payload-level contract
 detail that can grow without overwhelming RFC text.

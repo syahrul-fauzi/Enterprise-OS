@@ -239,7 +239,7 @@ Dengan demikian:
 - ADR ini tidak mengganti ADR-0009, melainkan mempertegas closed-loop semantics di atas fondasi ADR-0009
 
 ## Related References
-- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
-- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/commands/gate-c.ts)
+- [ADR-0009-enterprise-control-graph-decision-artifacts.md](file:///home/ios-id/eos/enterprise/decisions/adr/ADR-0009-enterprise-control-graph-decision-artifacts.md)
+- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///home/ios-id/eos/workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///home/ios-id/eos/workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///home/ios-id/eos/workspace/packages/tooling/eos-cli/src/commands/gate-c.ts)

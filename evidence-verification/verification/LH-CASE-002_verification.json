@@ -6,7 +6,7 @@
   "gate_framework_3_state": "PASS",
   "test_suite_result": {
     "runner": "node --import tsx --test lawyershub.test.ts (combined 3 suites)",
-    "run_cwd": "/root/Enterprise-OS/workspace/products/lawyershub/tests",
+    "run_cwd": "/home/ios-id/eos/workspace/products/lawyershub/tests",
     "duration_ms_aggregate_478": 478.66,
     "aggregate_exit_code": 0,
     "tests_aggregate": 25,

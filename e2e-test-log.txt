@@ -224,9 +224,9 @@
 [byWorkId] Ditemukan 0 baris untuk work_id test-work-payroll-001
 [SETUP-TEST] Work belum ada di in-memory repo, membuat work baru...
 ❌ Fatal error dalam pengujian: TypeError: writePool.connect is not a function
-    at WorkRepositoryPostgresImpl.createMany (/root/Enterprise-OS/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts:783:37)
-    at async setupTestData (/root/Enterprise-OS/workspace/run-e2e-idem-tests.ts:99:5)
-    at async runAllTests (/root/Enterprise-OS/workspace/run-e2e-idem-tests.ts:132:3)
+    at WorkRepositoryPostgresImpl.createMany (/home/ios-id/eos/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts:783:37)
+    at async setupTestData (/home/ios-id/eos/workspace/run-e2e-idem-tests.ts:99:5)
+    at async runAllTests (/home/ios-id/eos/workspace/run-e2e-idem-tests.ts:132:3)
 [EXECUTION STATUS] Gagal terhubung ke Redis, fallback ke in-memory (hanya untuk development)
 [workflowRegistry] Registered workflow: lh-lgl-001-legal-consultation (product: lawyershub)
 [workflowRegistry] Registered workflow: ilc-ins-001-institutional-coordination (product: ilc)
@@ -453,6 +453,6 @@
 [byWorkId] Ditemukan 0 baris untuk work_id test-work-payroll-001
 [SETUP-TEST] Work belum ada di in-memory repo, membuat work baru...
 ❌ Fatal error dalam pengujian: TypeError: writePool.connect is not a function
-    at WorkRepositoryPostgresImpl.createMany (/root/Enterprise-OS/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts:783:37)
-    at async setupTestData (/root/Enterprise-OS/workspace/run-e2e-idem-tests.ts:99:5)
-    at async runAllTests (/root/Enterprise-OS/workspace/run-e2e-idem-tests.ts:132:3)
+    at WorkRepositoryPostgresImpl.createMany (/home/ios-id/eos/workspace/capabilities/work-core/implementation/repository/work-postgres.repository.ts:783:37)
+    at async setupTestData (/home/ios-id/eos/workspace/run-e2e-idem-tests.ts:99:5)
+    at async runAllTests (/home/ios-id/eos/workspace/run-e2e-idem-tests.ts:132:3)

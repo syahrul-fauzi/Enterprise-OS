@@ -8,7 +8,7 @@
     "deal-coordinator.payment-reconciliation.execute",
     "deal-coordinator.reconciliation.execute"
   ],
-  "registration_source": "/root/Enterprise-OS/validate-w06a-gatea1.ts",
+  "registration_source": "/home/ios-id/eoslidate-w06a-gatea1.ts",
   "registration_status": "ALL_COMMANDS_REGISTERED",
   "registry_singleton_verified": true,
   "capability_registry_integration": "semua command terdaftar di instance capabilityRegistry global yang sama",

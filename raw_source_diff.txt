@@ -236,7 +236,7 @@ index 8adc8ff7..723200f4 100644
 -  },
    // Hapus hardcoded turbopack root agar Turbopack mendeteksi workspace root secara otomatis
    // turbopack: {
-   //   root: '/root/Enterprise-OS/workspace',
+   //   root: '/home/ios-id/eos/workspace',
 diff --git a/workspace/apps/docs/package.json b/workspace/apps/docs/package.json
 index 8f5f1f40..3cdbb4e0 100644
 --- a/workspace/apps/docs/package.json

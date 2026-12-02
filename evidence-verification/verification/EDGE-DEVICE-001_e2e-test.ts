@@ -185,7 +185,7 @@ async function runEdge001Tests() {
 
   // Tulis ke file verifikasi
   const fs = require('fs');
-  const outputPath = '/root/Enterprise-OS/.eos-state/verification/EDGE-DEVICE-001_verification.json';
+  const outputPath = '/home/ios-id/eos/.eos-state/verification/EDGE-DEVICE-001_verification.json';
   fs.writeFileSync(outputPath, JSON.stringify(verificationOutput, null, 2));
   console.log(`\nHasil verifikasi disimpan ke: ${outputPath}`);
 

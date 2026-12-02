@@ -199,8 +199,8 @@ Setelah ADR ini diterima, prioritas implementasi bergeser menjadi:
 6. membangun query layer di atas graph dan decision graph
 
 ## Related References
-- [enterprise/decisions/adr/ADR-0008-engine-framework-purity-rule.md](file:///root/Enterprise-OS/enterprise/decisions/adr/ADR-0008-engine-framework-purity-rule.md)
-- [enterprise/specifications/eos-architecture-closure.md](file:///root/Enterprise-OS/enterprise/specifications/eos-architecture-closure.md)
-- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
-- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///root/Enterprise-OS/workspace/packages/tooling/eos-cli/src/commands/gate-c.ts)
+- [enterprise/decisions/adr/ADR-0008-engine-framework-purity-rule.md](file:///home/ios-id/eosterprise/decisions/adr/ADR-0008-engine-framework-purity-rule.md)
+- [enterprise/specifications/eos-architecture-closure.md](file:///home/ios-id/eosterprise/specifications/eos-architecture-closure.md)
+- [workspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/enterprise-control-graph-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/enterprise-query-runtime.ts)
+- [workspace/packages/tooling/eos-cli/src/commands/gate-c.ts](file:///home/ios-id/eosrkspace/packages/tooling/eos-cli/src/commands/gate-c.ts)
