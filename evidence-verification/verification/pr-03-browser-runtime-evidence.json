@@ -50,7 +50,7 @@
   "core_fix_implemented": "Separated server-side session resolution from client-side form submission — fixed React Server Component boundary violation that prevented page render",
   "root_typecheck_passed": true,
   "non_core_subpackage_errors_backlogged": [
-    "@products/ilc tests/ilc-ins-001.test.ts TS1005: '}' expected",
+    "@product/ilc tests/ilc-ins-001.test.ts TS1005: '}' expected",
     "@capabilities/atomic-composition check-types failed with exit code 1",
     "@repo/presentation-widgets check-types failed with exit code 1 (20+ errors in product-service-requests-page files, unrelated to product spine)",
     "app/(product)/products/[productId]/requirements/[requirementId]/page.tsx:7:1 Export RequirementDetailPage doesn't exist in @repo/presentation-widgets (suggested: RequirementTracePage)",

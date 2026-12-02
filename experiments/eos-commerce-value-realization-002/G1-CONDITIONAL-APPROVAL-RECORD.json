@@ -1,0 +1,104 @@
+{
+  "gate": "G1 - Baseline Approval",
+  "status": "CONDITIONAL APPROVAL",
+  "approvalDate": "2026-11-30",
+  "decisionAuthority": "Strategic Decision Record",
+  "auditAssessment": {
+    "testExecutionCount": {
+      "area": "893 test eksekusi total",
+      "assessment": "Accepted",
+      "implication": "Catat sebagai total eksekusi, bukan jumlah test unik. Pertahankan sebagai audit trail."
+    },
+    "evidenceWorkItems": {
+      "area": "10 work item evidence signature",
+      "assessment": "Accepted",
+      "implication": "Pertahankan signature dan bukti eksekusi sebagai audit trail."
+    },
+    "performanceBaseline": {
+      "area": "1.200 TPS < 100 ms pengujian baseline",
+      "assessment": "Conditional",
+      "implication": "Valid untuk baseline pengujian yang dilaporkan; perlu validasi ulang dengan beban bisnis aktual. Angka TPS perlu dilengkapi dengan jenis workload, durasi pengujian, konfigurasi lingkungan, dan definisi latency (average/p95/p99) sebelum dapat digunakan untuk menetapkan kapasitas operasional bisnis."
+    },
+    "tenantIsolationSecurity": {
+      "area": "Tenant isolation dan security boundary",
+      "assessment": "Verified (Conditional remaining on external abuse cases)",
+      "implication": "Tenant isolation test suite PASSED 100%: (1) Setiap tenant hanya dapat melihat pipeline miliknya sendiri, (2) Akses lintas tenant diblokir sepenuhnya. External abuse cases masih menjadi acceptance criteria G2/G3."
+    },
+    "unitEconomics": {
+      "area": "Unit economics baseline",
+      "assessment": "Pending data",
+      "implication": "Kerangka pengukuran tersedia, tetapi nilai ekonomi aktual belum terbukti dan akan dikumpulkan dari sandbox dan pilot."
+    }
+  },
+  "authorizationBoundary": {
+    "authorized": [
+      "Melanjutkan desain G2 Pilot Readiness",
+      "Menjalankan inventarisasi data dan pengukuran baseline melalui sandbox",
+      "Menyelesaikan pemetaan sumber data ekonomi dan operasional",
+      "Menyiapkan kriteria evaluasi pilot"
+    ],
+    "notAuthorized": [
+      "Transaksi produksi",
+      "Ekspansi tenant atau provider ke lingkungan produksi",
+      "Klaim bahwa unit economics sudah terbukti tervalidasi",
+      "Klaim bahwa seluruh external abuse scenarios telah lolos"
+    ]
+  },
+  "g1ClosingConditions": [
+    {
+      "condition": "Measurement contract",
+      "description": "Setiap metrik mempunyai formula, satuan, sumber data, dan aturan perhitungan yang terdokumentasi."
+    },
+    {
+      "condition": "Data provenance",
+      "description": "Setiap hasil pengukuran dapat dikorelasikan dengan transaksi, tenant, provider, dan evidence chain."
+    },
+    {
+      "condition": "Baseline classification",
+      "description": "Pemisahan jelas antara measured baseline, benchmark hasil pengujian, asumsi, dan target."
+    },
+    {
+      "condition": "Security boundary",
+      "description": "External integration dan abuse-case testing menjadi acceptance criteria G2/G3, bukan dianggap sudah selesai di G1."
+    },
+    {
+      "condition": "Decision authority",
+      "description": "G1 approval tidak memberikan izin transaksi produksi. Setiap keputusan ekspansi harus memiliki evidence dan approval tersendiri."
+    }
+  ],
+  "architecturalConstraints": [
+    "EOS Core tetap menjadi satu-satunya authority untuk Work dan continuity",
+    "Existing commerce capabilities dan connector ecosystem menjadi fondasi eksekusi",
+    "100% reuse tetap menjadi target; implementasi baru hanya jika gap terbukti",
+    "Tidak ada duplicate orchestrator atau Core primitive baru",
+    ".eos-state tetap maintenance-only; evidence Phase 3 berada di experiments/",
+    "Setiap keputusan ekspansi harus memiliki evidence dan approval tersendiri"
+  ],
+  "executionSequence": [
+    {
+      "phase": "G1 Closing",
+      "action": "Tutup G1 dengan status Conditional Approval, simpan alasan dan batas otorisasi secara eksplisit di approval record"
+    },
+    {
+      "phase": "P3-WI1 - Business Value Baseline",
+      "action": "Inventarisasi data yang sudah tersedia. Jangan membangun dashboard atau capability baru."
+    },
+    {
+      "phase": "G2 - Pilot Readiness",
+      "action": "Tetapkan tenant, provider, channel, batas transaksi, rollback, monitoring, approval, dan penanganan exception."
+    },
+    {
+      "phase": "G3 - Controlled Pilot Evidence",
+      "action": "Kumpulkan data transaksi sandbox/pilot, ukur unit economics, dan jalankan external abuse-case validation."
+    },
+    {
+      "phase": "G4 - Independent Value Validation",
+      "action": "Putuskan apakah outcome ekonomi dan operasional cukup kuat untuk merekomendasikan ekspansi."
+    }
+  ],
+  "strategicDirection": "Stop proving that EOS Commerce can pass tests. Start proving that EOS Commerce creates measurable business value — without compromising EOS authority.",
+  "relatedFiles": [
+    "P3-WI1-BUSINESS-VALUE-BASELINE.json",
+    "G2-PILOT-READINESS-CRITERIA.json"
+  ]
+}

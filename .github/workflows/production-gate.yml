@@ -5,6 +5,11 @@
 name: "Production Readiness Gate (Gate F)"
 run-name: ${{ github.actor }} is validating production promotion ${{ github.sha }}
 
+permissions:
+  contents: read
+  pull-requests: write
+  checks: write
+
 on:
   pull_request:
     branches: [main]
@@ -69,7 +74,7 @@ jobs:
 
       # 4. Execute Gate F EOS CLI validation
       - name: Run Gate F validation
-        run: pnpm eos-cli gate run f
+        run: pnpm eos gate-f run
         continue-on-error: false
 
       # 5. Generate and store evidence
@@ -77,7 +82,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: production-readiness-report-${{ github.sha }}
-          path: /root/Enterprise-OS/build/evidence/production-readiness/
+          path: ${{ github.workspace }}/build/evidence/production-readiness/
           retention-days: 90
 
   exception-review:

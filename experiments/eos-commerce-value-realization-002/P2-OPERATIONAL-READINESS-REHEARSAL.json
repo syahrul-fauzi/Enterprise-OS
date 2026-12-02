@@ -1,0 +1,100 @@
+{
+  "workItem": "P2 - Operational Readiness Rehearsal",
+  "status": "IN_PROGRESS",
+  "lastUpdated": "2026-12-01T03:04:00.000Z",
+  "executionOrder": [
+    "P2-WI6 Monitoring - disiapkan sebagai cross-cutting control sebelum semua work item lain",
+    "P2-WI1 Kill Switch Rehearsal - execution",
+    "P2-WI2 Idempotency Rehearsal - execution (9 skenario)",
+    "Independent Review - verifikasi tidak ada false PASS",
+    "P2-WI3 Reconciliation Rehearsal - menunggu hasil review"
+  ],
+  "executionPriority": [
+    "P2-WI1 - Kill Switch Rehearsal",
+    "P2-WI2 - Idempotency Rehearsal",
+    "P2-WI3 - Reconciliation Rehearsal",
+    "P2-WI4 - Incident Escalation Rehearsal",
+    "P2-WI5 - Recovery Rehearsal",
+    "P2-WI6 - Monitoring dan Alerting Rehearsal"
+  ],
+  "rehearsalScope": {
+    "objective": "Memastikan semua runbook, rollback, escalation, dan kill switch telah teruji dan dapat diandalkan sebelum pilot authorization review",
+    "constraint": "Tidak ada implementasi capability baru. Semua latihan dilakukan di atas kemampuan yang sudah ada di lingkungan sandbox."
+  },
+  "rehearsalChecklist": [
+    {
+      "category": "Kill Switch",
+      "items": [
+        "Verifikasi bahwa kill switch global dapat diaktifkan dan menonaktifkan semua transaksi finansial dalam < 1 detik",
+        "Verifikasi bahwa kill switch tenant-spesifik dapat diaktifkan tanpa mempengaruhi tenant lain",
+        "Verifikasi bahwa setelah kill switch diaktifkan, tidak ada transaksi baru yang dapat diproses",
+        "Verifikasi bahwa status transaksi yang sedang berjalan tetap dapat dibaca dan direkonsiliasi"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "category": "Idempotency",
+      "items": [
+        "Verifikasi bahwa retry pada operasi finansial tidak menghasilkan duplicate financial effect",
+        "Verifikasi bahwa semua idempotency key dihasilkan secara deterministik dan konsisten",
+        "Verifikasi bahwa replay request dengan payload yang sama tidak mengubah state lebih dari satu kali"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "category": "Reconciliation",
+      "items": [
+        "Verifikasi bahwa reconciliation otomatis berjalan setiap 15 menit dan menghasilkan laporan yang dapat dibaca",
+        "Verifikasi bahwa discrepancy yang dihasilkan oleh reconciliation memiliki penjelasan yang dapat ditelusuri",
+        "Verifikasi bahwa proses reconciliation manual dapat dijalankan dan menghasilkan hasil yang konsisten dengan otomatis"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "category": "Incident Escalation",
+      "items": [
+        "Verifikasi bahwa jalur escalation untuk kategori P1 (keamanan, integritas transaksi) memiliki response time < 5 menit",
+        "Verifikasi bahwa jalur escalation untuk kategori P2 (kinerja, provider) memiliki response time < 30 menit",
+        "Verifikasi bahwa semua pihak yang terkait memiliki akses ke runbook dan contact list terbaru"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "category": "Recovery",
+      "items": [
+        "Verifikasi bahwa rollback forward dapat dijalankan untuk transaksi yang gagal tanpa menyebabkan discrepancy",
+        "Verifikasi bahwa rollback backward dapat dijalankan untuk membatalkan transaksi yang sudah tercatat dengan alasan yang sah",
+        "Verifikasi bahwa semua operasi recovery meninggalkan jejak evidence yang lengkap dan tidak dapat diubah"
+      ],
+      "status": "PENDING"
+    },
+    {
+      "category": "Monitoring dan Alerting",
+      "items": [
+        "Verifikasi bahwa alert untuk cross-tenant leakage, unauthorized transaction, dan discrepancy reconciliation dikirim secara real-time",
+        "Verifikasi bahwa dashboard menampilkan status pilot, volume transaksi, total deal value, dan error rate secara real-time",
+        "Verifikasi bahwa semua metrik memiliki baseline yang jelas dan threshold alert yang sesuai dengan batas pilot"
+      ],
+      "status": "PENDING"
+    }
+  ],
+  "rehearsalSuccessCriteria": [
+    "Semua item checklist berhasil dijalankan tanpa kegagalan",
+    "Waktu respon kill switch < 1 detik",
+    "Tidak ada duplicate financial effect selama pengujian idempotency",
+    "Reconciliation menghasilkan 0 discrepancy yang tidak terjelaskan",
+    "Semua jalur escalation dapat dihubungi dan merespon sesuai SLA",
+    "Semua operasi recovery meninggalkan jejak evidence yang lengkap"
+  ],
+  "nextSteps": [
+    "Jadwalkan sesi rehearsal untuk setiap kategori",
+    "Dokumentasikan hasil setiap pengujian",
+    "Perbaiki temuan yang muncul selama rehearsal",
+    "Ajukan hasil rehearsal untuk pilot authorization review"
+  ],
+  "relatedFiles": [
+    "PILOT-CHARTER.json",
+    "G4A-SANDBOX-EVIDENCE-REVIEW.json",
+    "G3-CONTROLLED-PILOT-EVIDENCE.json"
+  ]
+}

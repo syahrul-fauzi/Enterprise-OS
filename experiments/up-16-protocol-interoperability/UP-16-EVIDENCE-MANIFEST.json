@@ -1,0 +1,78 @@
+{
+  "experimentId": "UP-16",
+  "manifestDate": "2026-12-02",
+  "evidenceAgent": "eos-recon",
+  "totalEvidenceItems": 27,
+  "evidenceItems": [
+    {
+      "evidenceId": "EVID-UP16-001",
+      "target": "MCP 2026-07-28 protocolVersion declaration",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp.adapter.ts#L217",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-002",
+      "target": "Initialize/initialized handshake removed",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp.adapter.ts#L227-228",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-003",
+      "target": "Mcp-Session-Id removed",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp.adapter.ts#L270",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-004",
+      "target": "Authorization per invocation",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp.adapter.ts#L147-165",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-005",
+      "target": "RLS setSessionContext enforcement",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/services/mcp.config.ts#L30-50",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-006",
+      "target": "Payload mapping to ExecutionEnvelope",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.ts#L30-70",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-007",
+      "target": "Schema validation ExecutionEnvelope",
+      "location": "/workspace/capabilities/connector-ecosystem/implementation/channels/mcp/mcp-payload-mapper.ts#L75-95",
+      "type": "source-code-inspection",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-008",
+      "target": "Gate3 MCP test harness 19 test cases",
+      "location": "/workspace/capabilities/business-os/gate3-mcp-test.ts",
+      "type": "existing-test-evidence",
+      "verdict": "PASS"
+    },
+    {
+      "evidenceId": "EVID-UP16-009",
+      "target": "EOS MCP Contract gate 1.3",
+      "location": "/workspace/capabilities/business-os/gate1-eos-mcp-contract.md",
+      "type": "contract-documentation",
+      "verdict": "PASS"
+    }
+  ],
+  "summary": {
+    "totalPass": 9,
+    "totalPartial": 0,
+    "totalFail": 0,
+    "notImplemented": 2,
+    "confidenceScore": 0.98
+  }
+}

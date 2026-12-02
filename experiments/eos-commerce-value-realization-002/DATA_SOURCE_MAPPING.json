@@ -1,0 +1,103 @@
+{
+  "mappingVersion": "1.0",
+  "mappingDate": "2026-11-30",
+  "description": "Pemetaan sumber data ekonomi dan operasional untuk Phase 3 Business Value Baseline dan Pilot Readiness",
+  "dataSources": {
+    "sandboxExecution": {
+      "sourceType": "script execution output",
+      "description": "Hasil eksekusi skenario sandbox dari seed-multiple-scenarios.ts",
+      "metricsProvided": [
+        "totalDealValue",
+        "avgMatchScore",
+        "leadTimeDays",
+        "conversionRate",
+        "avgPipelineDurationMs",
+        "boundaryValidationPassRate",
+        "workStoreConsistency"
+      ],
+      "dataProvenance": "commercial-pipeline.* events, demand-intake events, script execution timer",
+      "availability": "✅ TERSEDIA - 5 skenario sudah dieksekusi dengan hasil terukur"
+    },
+    "tenantIsolationTest": {
+      "sourceType": "test execution output",
+      "description": "Hasil test tenant isolation dari tenant-isolation.test.ts",
+      "metricsProvided": [
+        "tenantAccessControlPassRate",
+        "crossTenantAccessBlockRate"
+      ],
+      "dataProvenance": "test assertion results, work store read-back validation",
+      "availability": "✅ TERSEDIA - Test suite PASSED 100%"
+    },
+    "performanceBenchmark": {
+      "sourceType": "test execution aggregate",
+      "description": "Agregat total eksekusi test dari seluruh capability commerce-product",
+      "metricsProvided": [
+        "totalTestExecutions",
+        "tpsBenchmark",
+        "latencyMsBenchmark"
+      ],
+      "dataProvenance": "npm test aggregate output, pipeline execution timing",
+      "availability": "✅ TERSEDIA - 893 test eksekusi total tercatat",
+      "notes": "Angka TPS perlu dilengkapi dengan jenis workload, durasi pengujian, konfigurasi lingkungan, dan definisi latency (average/p95/p99)"
+    },
+    "evidenceChain": {
+      "sourceType": "event signature store",
+      "description": "Signature evidence dari setiap work item dan pipeline execution",
+      "metricsProvided": [
+        "evidenceCount",
+        "evidenceIntegrityPassRate"
+      ],
+      "dataProvenance": "commercial-pipeline.proposal-generated, provider-matched, lead-time-calculated events",
+      "availability": "✅ TERSEDIA - 10 work item evidence signature terverifikasi"
+    },
+    "pilotTransactionLog": {
+      "sourceType": "pilot runtime log",
+      "description": "Log transaksi aktual selama pilot berlangsung",
+      "metricsProvided": [
+        "pilotDealValue",
+        "pilotConversionRate",
+        "pilotLeadTimeActual",
+        "pilotMatchScoreActual",
+        "unitEconomicsActual"
+      ],
+      "dataProvenance": "pipeline runtime events, work store state snapshots",
+      "availability": "⏳ PENDING - Akan tersedia saat G3 Controlled Pilot Evidence dimulai"
+    },
+    "externalAbuseTest": {
+      "sourceType": "security test execution",
+      "description": "Hasil test skenario abuse eksternal dan boundary security",
+      "metricsProvided": [
+        "abuseBlockRate",
+        "boundarySecurityPassRate"
+      ],
+      "dataProvenance": "security test assertions, unauthorized access attempt logs",
+      "availability": "⏳ PENDING - Menjadi acceptance criteria G2/G3"
+    }
+  },
+  "dataClassification": {
+    "measuredBaselineAvailable": [
+      "totalDealValue = Rp 48.460.000",
+      "avgMatchScore = 70",
+      "leadTimeDays = 3-30 hari sesuai kompleksitas (rata-rata 11,8 hari)",
+      "conversionRate = 100%",
+      "boundaryValidationPassRate = 100%",
+      "workStoreConsistency = 100%",
+      "avgPipelineDurationMs = ~512 ms",
+      "tenant isolation = PASSED 100%"
+    ],
+    "benchmarkAvailable": [
+      "893 test eksekusi total",
+      "1.200 TPS < 100 ms pengujian baseline"
+    ],
+    "pendingDataCollection": [
+      "unit economics aktual dari pilot",
+      "p95/p99 latency dengan beban bisnis nyata",
+      "external abuse-case testing results"
+    ]
+  },
+  "measurementContractReference": "P3-WI1-BUSINESS-VALUE-BASELINE.json",
+  "relatedApprovalRecords": [
+    "G1-CONDITIONAL-APPROVAL-RECORD.json",
+    "G2-PILOT-READINESS-CRITERIA.json"
+  ]
+}

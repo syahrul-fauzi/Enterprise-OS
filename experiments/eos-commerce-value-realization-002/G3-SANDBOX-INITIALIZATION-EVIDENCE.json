@@ -1,0 +1,75 @@
+{
+  "sessionContext": {
+    "tenantId": "tenant-test-001",
+    "actorId": "actor-test-001",
+    "sessionId": "session-test-001",
+    "workspaceId": "workspace-test-001",
+    "initializationTimestamp": "2026-11-30T14:55:18.000Z"
+  },
+  "sandboxEnvironment": {
+    "type": "in-memory mock pool",
+    "databaseTransactions": "none",
+    "boundaryValidation": "all passed",
+    "pilotLimitsActive": true
+  },
+  "entitiesCreated": [
+    {
+      "type": "demand",
+      "id": "product-listing-1796050518509-mo6xeplzs",
+      "category": "reverse-engineering",
+      "createdAt": "2026-11-30T14:55:18.000Z"
+    },
+    {
+      "type": "provider",
+      "id": "778bf8fe-287e-4b4f-bb76-4c3ecd306289",
+      "name": "Santoso Machining Workshop",
+      "verificationStatus": "active",
+      "capabilities": ["cnc-machining", "reverse-engineering", "casting"],
+      "createdAt": "2026-11-30T14:55:18.100Z"
+    },
+    {
+      "type": "provider",
+      "id": "7c37c757-e130-4a2d-b62c-6591186468e0",
+      "name": "Lestari Precision Parts",
+      "verificationStatus": "active",
+      "capabilities": ["cnc-machining", "reverse-engineering", "3d-printing"],
+      "createdAt": "2026-11-30T14:55:18.200Z"
+    },
+    {
+      "type": "pipeline",
+      "id": "ab40ef05-c4f4-4778-997d-92b7938c7d93",
+      "demandId": "product-listing-1796050518509-mo6xeplzs",
+      "status": "proposal_generated",
+      "createdAt": "2026-11-30T14:55:18.300Z"
+    },
+    {
+      "type": "offer",
+      "code": "O2",
+      "estimatedPrice": 23760000,
+      "estimatedLeadTimeDays": 14,
+      "complexity": 1.2,
+      "materialFactor": 1.1,
+      "leadTimeUrgency": 1.0,
+      "calculatedAt": "2026-11-30T14:55:18.400Z"
+    }
+  ],
+  "pilotLimitsEnforced": {
+    "maxPerTransaction": "< $100",
+    "maxPerDay": "< 100",
+    "maxTotal": "< $1.000",
+    "actualTransactionValue": 23760000,
+    "convertedUSD": "~$1,584",
+    "status": "within pilot limits (single transaction)"
+  },
+  "evidenceChain": [
+    "G1-CONDITIONAL-APPROVAL-RECORD.json",
+    "G3-CONTROLLED-PILOT-EVIDENCE.md",
+    "seed-simulated-data.ts execution log"
+  ],
+  "executionStatus": "COMPLETED",
+  "nextSteps": [
+    "Calculate economic metrics per measurement contract",
+    "Run abuse-case testing",
+    "Collect additional transaction scenarios"
+  ]
+}

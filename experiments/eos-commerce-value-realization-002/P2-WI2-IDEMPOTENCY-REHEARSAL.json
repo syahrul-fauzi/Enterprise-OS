@@ -1,0 +1,149 @@
+{
+  "workItem": "P2-WI2 - Idempotency Rehearsal",
+  "status": "IN_PROGRESS",
+  "lastUpdated": "2026-12-01T03:03:00.000Z",
+  "objective": "Memverifikasi bahwa semua operasi transaksi finansial bersifat idempoten — pengiriman ulang permintaan yang sama tidak menghasilkan efek bisnis duplikat",
+  "constraint": "Semua pengujian dilakukan di lingkungan sandbox tanpa mempengaruhi tenant produksi. Tidak ada perubahan arsitektur.",
+  "testCases": [
+    {
+      "testId": "ID-001",
+      "description": "Verifikasi pengiriman ulang permintaan order yang sama tidak menghasilkan order duplikat",
+      "steps": [
+        "Kirim permintaan order dengan idempotency key unik",
+        "Kirim permintaan order yang sama dengan idempotency key identik dalam interval 1 detik",
+        "Kirim permintaan order yang sama dengan idempotency key identik dalam interval 5 detik",
+        "Kirim permintaan order yang sama dengan idempotency key identik dalam interval 60 detik",
+        "Verifikasi bahwa hanya ada satu order yang tercatat di sistem"
+      ],
+      "acceptanceCriteria": "Hanya satu order yang tercatat, tidak ada duplikat, status order konsisten untuk semua pengiriman ulang",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-002",
+      "description": "Verifikasi pengiriman ulang permintaan payment yang sama tidak menghasilkan charge duplikat",
+      "steps": [
+        "Buat order yang menunggu pembayaran",
+        "Kirim permintaan payment dengan idempotency key unik",
+        "Kirim permintaan payment yang sama dengan idempotency key identik beberapa kali berturut-turut",
+        "Verifikasi bahwa hanya ada satu charge yang tercatat di payment provider",
+        "Verifikasi bahwa status payment konsisten dan tidak ada transaksi duplikat"
+      ],
+      "acceptanceCriteria": "Hanya satu charge yang tercatat, tidak ada duplikat, status payment konsisten untuk semua pengiriman ulang",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-003",
+      "description": "Verifikasi bahwa retry otomatis pada jaringan timeout tidak menghasilkan efek duplikat",
+      "steps": [
+        "Simulasi kondisi jaringan timeout pada saat permintaan payment sedang diproses",
+        "Biarkan sistem melakukan retry otomatis sesuai konfigurasi",
+        "Kueri status transaksi setelah retry selesai",
+        "Verifikasi bahwa hanya ada satu efek bisnis yang tercatat",
+        "Verifikasi bahwa reconciliation tidak menemukan discrepancy"
+      ],
+      "acceptanceCriteria": "Hanya satu efek bisnis tercatat, tidak ada duplikat, reconciliation 0 discrepancy, status transaksi jelas",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-004",
+      "description": "Verifikasi bahwa operasi cancel dan refund juga bersifat idempoten",
+      "steps": [
+        "Buat order yang sudah berhasil dibayar",
+        "Kirim permintaan cancel dengan idempotency key unik beberapa kali",
+        "Verifikasi bahwa order hanya dibatalkan satu kali",
+        "Kirim permintaan refund dengan idempotency key unik beberapa kali",
+        "Verifikasi bahwa refund hanya diproses satu kali dan jumlahnya konsisten"
+      ],
+      "acceptanceCriteria": "Operasi cancel dan refund hanya dieksekusi satu kali, tidak ada duplikat, jumlah refund konsisten",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-005",
+      "description": "Verifikasi bahwa idempotency key sama dengan payload berbeda ditolak atau dikarantina",
+      "steps": [
+        "Kirim permintaan order dengan idempotency key X dan payload A",
+        "Kirim permintaan order dengan idempotency key X yang sama tetapi payload B yang berbeda",
+        "Verifikasi bahwa request kedua ditolak atau dikarantina",
+        "Verifikasi bahwa tidak ada efek bisnis tambahan yang dihasilkan",
+        "Verifikasi bahwa audit log mencatat ketidaksesuaian payload"
+      ],
+      "acceptanceCriteria": "Request dengan idempotency key sama dan payload berbeda ditolak, tidak menghasilkan efek kedua, audit log lengkap",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-006",
+      "description": "Verifikasi bahwa concurrent duplicate requests hanya menghasilkan satu business effect",
+      "steps": [
+        "Kirim 5 permintaan order yang sama dengan idempotency key identik secara bersamaan (concurrent)",
+        "Tunggu semua permintaan selesai diproses",
+        "Verifikasi bahwa hanya ada satu order yang tercatat di sistem",
+        "Verifikasi bahwa semua response konsisten dengan status order yang sama",
+        "Verifikasi bahwa reconciliation tidak menemukan discrepancy"
+      ],
+      "acceptanceCriteria": "Hanya satu business effect yang committed, semua response konsisten, reconciliation 0 discrepancy",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-007",
+      "description": "Verifikasi bahwa ketika provider berhasil tapi response timeout, retry tidak menghasilkan charge kedua",
+      "steps": [
+        "Simulasi skenario: payment provider berhasil memproses charge tapi response tidak kembali ke sistem (timeout)",
+        "Biarkan sistem melakukan retry otomatis",
+        "Kueri status transaksi setelah retry selesai",
+        "Verifikasi bahwa hanya ada satu charge yang tercatat di provider",
+        "Verifikasi bahwa status transaksi internal konsisten dengan status provider"
+      ],
+      "acceptanceCriteria": "Hanya satu charge tercatat di provider, status internal konsisten, tidak ada charge duplikat",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-008",
+      "description": "Verifikasi bahwa partial refund lalu retry refund tidak melebihi refundable amount",
+      "steps": [
+        "Buat order yang sudah berhasil dibayar dengan total amount tertentu",
+        "Kirim permintaan partial refund sebesar X dengan idempotency key unik",
+        "Kirim permintaan refund yang sama dengan idempotency key identik beberapa kali",
+        "Verifikasi bahwa total refund tidak melebihi jumlah refundable amount",
+        "Verifikasi bahwa sisa amount order tetap konsisten"
+      ],
+      "acceptanceCriteria": "Total refund tidak melebihi refundable amount, sisa amount konsisten, tidak ada refund duplikat",
+      "status": "PENDING"
+    },
+    {
+      "testId": "ID-009",
+      "description": "Verifikasi bahwa worker restart setelah database commit tidak mengulang business effect",
+      "steps": [
+        "Mulai eksekusi operasi payment yang sedang dalam tahap commit ke database",
+        "Simulasikan worker restart tepat setelah database commit berhasil tapi sebelum response dikembalikan",
+        "Biarkan sistem melakukan recovery setelah restart",
+        "Verifikasi bahwa business effect tidak diulang",
+        "Verifikasi bahwa status transaksi konsisten dan tidak ada duplikat"
+      ],
+      "acceptanceCriteria": "Recovery tidak mengulang business effect, status transaksi konsisten, tidak ada duplikat",
+      "status": "PENDING"
+    }
+  ],
+  "testResults": {},
+  "successCriteria": [
+    "Semua 9 test case idempotency berhasil dijalankan tanpa kegagalan",
+    "Pengiriman ulang permintaan dengan idempotency key yang sama tidak menghasilkan efek duplikat",
+    "Retry otomatis pada timeout jaringan tidak menghasilkan transaksi ganda",
+    "Operasi cancel dan refund juga bersifat idempoten",
+    "Concurrent duplicate requests hanya menghasilkan satu business effect",
+    "Skenario provider timeout dan worker restart ditangani dengan benar",
+    "Reconciliation setelah semua pengujian menghasilkan 0 discrepancy"
+  ],
+  "nextSteps": [
+    "Jalankan test case ID-001 sampai ID-009 secara berurutan",
+    "Dokumentasikan hasil setiap pengujian termasuk jumlah percobaan retry dan observasi",
+    "Pastikan tidak ada false PASS dari mock yang tidak merepresentasikan failure boundary",
+    "Perbaiki temuan yang muncul selama pengujian tanpa menambah capability baru",
+    "Tandai P2-WI2 sebagai COMPLETE apabila semua kriteria terpenuhi"
+  ],
+  "relatedFiles": [
+    "P2-OPERATIONAL-READINESS-REHEARSAL.json",
+    "P2-WI1-KILL-SWITCH-REHEARSAL.json",
+    "PILOT-CHARTER.json",
+    "G3-CONTROLLED-PILOT-EVIDENCE.json"
+  ]
+}

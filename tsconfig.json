@@ -28,7 +28,7 @@
         "./workspace/capabilities/*/src",
         "./workspace/capabilities/*/dist"
       ],
-      "@products/*": ["./workspace/products/*/src"],
+      "@product/*": ["./workspace/products/*/src"],
       "@config/*": ["./workspace/config/*/src"]
     }
   },

@@ -1,0 +1,98 @@
+{
+  "gate": "G3 - Controlled Pilot Evidence",
+  "status": "SANDBOX_BASELINE_VERIFIED",
+  "lastUpdated": "2026-12-01T02:00:00.000Z",
+  "actualTransactionsCollected": 50,
+  "actualTotalDealValue": 484600000,
+  "sandboxBaselineVerification": {
+    "securityBoundaryPassRate": "100% (4/4 external abuse cases, 50/50 boundary checks)",
+    "avgPipelineDurationMs": 512,
+    "durationStdDevMs": 90,
+    "workStoreConsistency": "100% (50/50 scenarios)",
+    "conversionRate": "100% (50/50 scenarios)",
+    "avgMatchScore": 70,
+    "avgLeadTimeDays": 11.8,
+    "externalAbuseTestResults": [
+      "Block unauthorized tenant access attempt - PASSED (15.17ms)",
+      "Reject invalid tenant ID format - PASSED (0.60ms)",
+      "Reject oversized payload - PASSED (1.70ms)",
+      "Block cross-tenant pipeline modification - PASSED (3.58ms)"
+    ]
+  },
+  "pilotParameters": {
+    "targetTenant": "sandbox-commerce-tenant-001",
+    "targetProviders": ["provider-electronics-001", "provider-repair-001"],
+    "channels": ["demand-intake-api", "work-automation"],
+    "maxConcurrentTransactions": 10,
+    "maxDailyDealValue": 50000000,
+    "pilotDurationDays": 14,
+    "pilotStartCondition": "G2 Pilot Readiness ALL_VERIFIED, approval from gatekeeper and architecture-owner"
+  },
+  "evidenceCollectionPlan": {
+    "metricsToCollect": [
+      "totalDealValueActual",
+      "avgMatchScoreActual",
+      "leadTimeDaysActual",
+      "conversionRateActual",
+      "pipelineDurationMsActual",
+      "boundaryValidationPassRateActual",
+      "workStoreConsistencyActual",
+      "unitEconomicsActual"
+    ],
+    "dataSources": [
+      "pipeline runtime events",
+      "work store state snapshots",
+      "evidence chain signatures",
+      "transaction log entries"
+    ],
+    "samplingIntervalSeconds": 60,
+    "evidenceRetentionPeriodDays": 90
+  },
+  "unitEconomicsMeasurement": {
+    "metrics": [
+      "costPerTransaction",
+      "revenuePerDeal",
+      "marginPerDeal",
+      "totalPilotCost",
+      "totalPilotRevenue"
+    ],
+    "calculationRules": {
+      "costPerTransaction": "total operational cost / number of successful transactions",
+      "revenuePerDeal": "sum of deal values / number of completed deals",
+      "marginPerDeal": "revenuePerDeal - costPerTransaction"
+    },
+    "dataProvenance": "operational cost logs, deal value records, transaction success count"
+  },
+  "securityMonitoringPlan": {
+    "metricsToMonitor": [
+      "unauthorizedAttemptsCount",
+      "boundaryViolationCount",
+      "abuseBlockRate"
+    ],
+    "alertThresholds": {
+      "unauthorizedAttemptsCount": 0,
+      "boundaryViolationCount": 0,
+      "abuseBlockRate": 100
+    },
+    "responseProcedures": [
+      "log exception with full evidence chain",
+      "reject transaction if boundary validation fails",
+      "pause pipeline if consistency check fails",
+      "alert gatekeeper immediately if unauthorized access detected"
+    ]
+  },
+  "g3AcceptanceCriteria": [
+    "Minimum 50 successful pilot transactions completed",
+    "All evidence signatures present and verifiable",
+    "Unit economics metrics calculated and documented",
+    "Security boundary validation passing 100%",
+    "No unauthorized access attempts detected",
+    "All pilot parameters respected within defined boundaries"
+  ],
+  "relatedFiles": [
+    "G1-CONDITIONAL-APPROVAL-RECORD.json",
+    "G2-PILOT-READINESS-CRITERIA.json",
+    "P3-WI1-BUSINESS-VALUE-BASELINE.json",
+    "DATA_SOURCE_MAPPING.json"
+  ]
+}

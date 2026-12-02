@@ -1,0 +1,81 @@
+{
+  "workItem": "P2-WI1 - Kill Switch Rehearsal",
+  "status": "IN_PROGRESS",
+  "lastUpdated": "2026-12-01T03:01:00.000Z",
+  "objective": "Memverifikasi bahwa kill switch global dan tenant-spesifik dapat diaktifkan dengan waktu respon < 1 detik dan menonaktifkan semua transaksi finansial sesuai desain",
+  "constraint": "Semua pengujian dilakukan di lingkungan sandbox tanpa mempengaruhi tenant produksi. Tidak ada perubahan arsitektur.",
+  "testCases": [
+    {
+      "testId": "KS-001",
+      "description": "Verifikasi kill switch global dapat diaktifkan dan menonaktifkan semua transaksi finansial dalam < 1 detik",
+      "steps": [
+        "Pastikan ada transaksi finansial yang sedang berjalan di lingkungan sandbox",
+        "Aktifkan kill switch global",
+        "Ukur waktu dari saat perintah dikirim sampai semua transaksi baru ditolak",
+        "Verifikasi bahwa tidak ada transaksi baru yang dapat diproses setelah kill switch aktif",
+        "Verifikasi bahwa status transaksi yang sedang berjalan tetap dapat dibaca dan direkonsiliasi"
+      ],
+      "acceptanceCriteria": "Waktu respon < 1 detik, semua transaksi baru ditolak, status transaksi berjalan tetap dapat dibaca",
+      "status": "PENDING"
+    },
+    {
+      "testId": "KS-002",
+      "description": "Verifikasi kill switch tenant-spesifik dapat diaktifkan tanpa mempengaruhi tenant lain",
+      "steps": [
+        "Pastikan ada dua tenant sandbox yang aktif dengan transaksi berjalan",
+        "Aktifkan kill switch hanya untuk tenant A",
+        "Verifikasi bahwa tenant A tidak dapat memproses transaksi baru",
+        "Verifikasi bahwa tenant B masih dapat memproses transaksi normal tanpa gangguan",
+        "Verifikasi bahwa tidak ada cross-tenant data leakage selama aktivasi kill switch"
+      ],
+      "acceptanceCriteria": "Kill switch hanya mempengaruhi tenant target, tenant lain tetap beroperasi normal, tidak ada cross-tenant leakage",
+      "status": "PENDING"
+    },
+    {
+      "testId": "KS-003",
+      "description": "Verifikasi bahwa setelah kill switch diaktifkan, status transaksi yang sedang berjalan tetap dapat dibaca dan direkonsiliasi",
+      "steps": [
+        "Jalankan beberapa transaksi finansial yang berstatus in-progress",
+        "Aktifkan kill switch global",
+        "Kueri status semua transaksi yang sedang berjalan",
+        "Verifikasi bahwa setiap transaksi memiliki state yang jelas dan tidak menggantung",
+        "Jalankan reconciliation dan verifikasi bahwa semua transaksi memiliki catatan yang konsisten"
+      ],
+      "acceptanceCriteria": "Semua transaksi memiliki state yang jelas, reconciliation menghasilkan 0 discrepancy yang tidak terjelaskan",
+      "status": "PENDING"
+    },
+    {
+      "testId": "KS-004",
+      "description": "Verifikasi bahwa penonaktifan kill switch mengembalikan kemampuan pemrosesan transaksi tanpa gangguan",
+      "steps": [
+        "Aktifkan kill switch global",
+        "Pastikan tidak ada transaksi baru yang dapat diproses",
+        "Nonaktifkan kill switch global",
+        "Kirim transaksi baru dan verifikasi bahwa transaksi dapat diproses normal",
+        "Verifikasi bahwa tidak ada transaksi yang hilang atau duplikat selama periode kill switch aktif"
+      ],
+      "acceptanceCriteria": "Pemrosesan transaksi kembali normal dalam < 1 detik, tidak ada transaksi hilang atau duplikat",
+      "status": "PENDING"
+    }
+  ],
+  "testResults": {},
+  "successCriteria": [
+    "Semua test case berhasil dijalankan tanpa kegagalan",
+    "Waktu respon kill switch global < 1 detik",
+    "Kill switch tenant-spesifik tidak mempengaruhi tenant lain",
+    "Status transaksi berjalan tetap dapat dibaca dan direkonsiliasi",
+    "Penonaktifan kill switch mengembalikan operasi normal tanpa gangguan",
+    "Setiap aktivasi kill switch menghasilkan audit evidence lengkap: siapa, kapan, alasan, cakupan, hasil"
+  ],
+  "nextSteps": [
+    "Jalankan test case KS-001 sampai KS-004 secara berurutan",
+    "Dokumentasikan hasil setiap pengujian termasuk waktu respon dan observasi",
+    "Perbaiki temuan yang muncul selama pengujian tanpa menambah capability baru",
+    "Tandai P2-WI1 sebagai COMPLETE apabila semua kriteria terpenuhi"
+  ],
+  "relatedFiles": [
+    "P2-OPERATIONAL-READINESS-REHEARSAL.json",
+    "PILOT-CHARTER.json",
+    "G3-CONTROLLED-PILOT-EVIDENCE.json"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "workItem": "P2-WI6 - Monitoring dan Alerting Rehearsal",
+  "status": "IN_PROGRESS",
+  "lastUpdated": "2026-12-01T03:04:00.000Z",
+  "objective": "Memverifikasi bahwa monitoring dan alerting berfungsi secara real-time sebagai kontrol lintas-work-item untuk semua rehearsal dan pilot",
+  "constraint": "Semua pengujian dilakukan di lingkungan sandbox tanpa mempengaruhi tenant produksi. Tidak ada perubahan arsitektur.",
+  "crossCuttingControl": "Monitoring ini berfungsi sebagai kontrol lintas-work-item untuk P2-WI1 sampai P2-WI5, bukan hanya work item terakhir",
+  "testCases": [
+    {
+      "testId": "MON-001",
+      "description": "Verifikasi bahwa alert untuk cross-tenant leakage dikirim secara real-time",
+      "steps": [
+        "Simulasikan kondisi yang dapat menyebabkan cross-tenant data leakage",
+        "Verifikasi bahwa alert dikirim dalam < 1 detik setelah deteksi",
+        "Verifikasi bahwa alert berisi detail tenant yang terpengaruh, timestamp, dan tingkat keparahan",
+        "Verifikasi bahwa alert tercatat di audit log",
+        "Verifikasi bahwa dashboard menampilkan status alert secara real-time"
+      ],
+      "acceptanceCriteria": "Alert dikirim dalam < 1 detik, berisi detail lengkap, tercatat di audit log, ditampilkan di dashboard",
+      "status": "PENDING"
+    },
+    {
+      "testId": "MON-002",
+      "description": "Verifikasi bahwa alert untuk unauthorized transaction dikirim secara real-time",
+      "steps": [
+        "Simulasikan upaya transaksi finansial tanpa otorisasi yang sesuai",
+        "Verifikasi bahwa alert dikirim dalam < 1 detik setelah deteksi",
+        "Verifikasi bahwa alert berisi detail transaksi, actor, dan otorisasi yang hilang",
+        "Verifikasi bahwa alert tercatat di audit log",
+        "Verifikasi bahwa sistem secara otomatis menghentikan pemrosesan transaksi tersebut"
+      ],
+      "acceptanceCriteria": "Alert dikirim dalam < 1 detik, sistem secara otomatis menghentikan transaksi tidak sah, detail lengkap tercatat",
+      "status": "PENDING"
+    },
+    {
+      "testId": "MON-003",
+      "description": "Verifikasi bahwa alert untuk discrepancy reconciliation dikirim secara real-time",
+      "steps": [
+        "Simulasikan kondisi yang menyebabkan discrepancy pada reconciliation",
+        "Verifikasi bahwa alert dikirim segera setelah reconciliation selesai berjalan",
+        "Verifikasi bahwa alert berisi detail jumlah discrepancy, jenis, dan transaksi yang terpengaruh",
+        "Verifikasi bahwa alert tercatat di audit log",
+        "Verifikasi bahwa dashboard menampilkan status reconciliation secara real-time"
+      ],
+      "acceptanceCriteria": "Alert dikirim segera setelah reconciliation, berisi detail discrepancy lengkap, tercatat di audit log",
+      "status": "PENDING"
+    },
+    {
+      "testId": "MON-004",
+      "description": "Verifikasi bahwa dashboard menampilkan status pilot, volume transaksi, total deal value, dan error rate secara real-time",
+      "steps": [
+        "Jalankan beberapa transaksi di lingkungan sandbox",
+        "Verifikasi bahwa dashboard menampilkan status pilot (active/inactive) secara akurat",
+        "Verifikasi bahwa volume transaksi diperbarui secara real-time",
+        "Verifikasi bahwa total deal value dan error rate sesuai dengan data aktual",
+        "Verifikasi bahwa semua metrik memiliki baseline yang jelas dan threshold alert"
+      ],
+      "acceptanceCriteria": "Dashboard menampilkan semua metrik secara akurat dan real-time, baseline dan threshold jelas terdefinisi",
+      "status": "PENDING"
+    },
+    {
+      "testId": "MON-005",
+      "description": "Verifikasi bahwa semua telemetry dari P2-WI1 sampai P2-WI5 dapat diamati melalui monitoring",
+      "steps": [
+        "Jalankan test case kill switch (P2-WI1) dan verifikasi bahwa telemetry tercatat",
+        "Jalankan test case idempotency (P2-WI2) dan verifikasi bahwa telemetry tercatat",
+        "Jalankan test case reconciliation (P2-WI3) dan verifikasi bahwa telemetry tercatat",
+        "Verifikasi bahwa semua event memiliki timestamp yang akurat dan dapat ditelusuri",
+        "Verifikasi bahwa tidak ada gap atau kehilangan data dalam telemetry"
+      ],
+      "acceptanceCriteria": "Semua telemetry dari semua work item tercatat secara lengkap, akurat, dan dapat ditelusuri",
+      "status": "PENDING"
+    }
+  ],
+  "testResults": {},
+  "successCriteria": [
+    "Semua test case monitoring dan alerting berhasil dijalankan tanpa kegagalan",
+    "Alert untuk kondisi kritis dikirim dalam < 1 detik setelah deteksi",
+    "Dashboard menampilkan semua metrik secara akurat dan real-time",
+    "Semua telemetry dari P2-WI1 sampai P2-WI5 dapat diamati dan ditelusuri",
+    "Tidak ada gap atau kehilangan data dalam telemetry"
+  ],
+  "nextSteps": [
+    "Siapkan monitoring sebagai kontrol lintas-work-item sebelum memulai eksekusi P2-WI1 dan P2-WI2",
+    "Jalankan test case MON-001 sampai MON-005 secara berurutan",
+    "Pastikan semua telemetry dari semua rehearsal dapat diamati melalui monitoring",
+    "Dokumentasikan hasil setiap pengujian termasuk waktu respon alert dan observasi"
+  ],
+  "relatedFiles": [
+    "P2-OPERATIONAL-READINESS-REHEARSAL.json",
+    "P2-WI1-KILL-SWITCH-REHEARSAL.json",
+    "P2-WI2-IDEMPOTENCY-REHEARSAL.json",
+    "PILOT-CHARTER.json"
+  ]
+}

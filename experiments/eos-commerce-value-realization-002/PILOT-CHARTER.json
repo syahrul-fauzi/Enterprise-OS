@@ -1,0 +1,101 @@
+{
+  "document": "EOS Commerce Controlled Pilot Charter",
+  "status": "FINAL",
+  "lastUpdated": "2026-12-01T02:45:00.000Z",
+  "pilotDecision": "PROCEED - PILOT PREPARATION",
+  "authorizationScope": {
+    "authorized": [
+      "Persiapan operasional pilot",
+      "Pilot charter dan penetapan risk boundary",
+      "Monitoring dan pengumpulan evidence",
+      "Finalisasi acceptance criteria pilot"
+    ],
+    "notAuthorized": [
+      "Transaksi produksi",
+      "Ekspansi tenant/produk ke lingkungan produksi",
+      "Klaim unit economics telah terbukti",
+      "Klaim seluruh external abuse scenarios telah selesai"
+    ]
+  },
+  "pilotBoundary": {
+    "businessScope": "Satu journey bisnis lengkap dari order sampai reconciliation",
+    "integrationScope": {
+      "tenant": "sandbox-commerce-tenant-001",
+      "channels": ["demand-intake-api", "work-automation"],
+      "providers": ["provider-electronics-001", "provider-repair-001"],
+      "fulfillmentPath": "Satu fulfillment path terkontrol"
+    },
+    "executionBoundary": {
+      "maxConcurrentTransactions": 10,
+      "maxDailyDealValue": 50000000,
+      "pilotDurationDays": 14,
+      "approvalPolicy": "Manual approval untuk aktivitas finansial dan exception berisiko tinggi"
+    },
+    "traceabilityChain": "Work → Order → Payment → Fulfillment → Reconciliation → Evidence",
+    "architecturalConstraint": "Tidak ada transaction orchestrator baru. Gunakan kemampuan yang sudah ada, Work tetap sebagai satu-satunya authority."
+  },
+  "acceptanceCriteria": {
+    "businessOutcome": ["Conversion rate", "Order completion rate", "Revenue realization"],
+    "economicOutcome": ["Contribution margin", "Cost per successful order"],
+    "transactionIntegrity": ["Tidak ada duplicate business effect yang tidak sah"],
+    "security": ["Tidak ada cross-tenant leakage", "Tidak ada unauthorized transaction"],
+    "reliability": ["SLO terpenuhi", "Recovery criteria terpenuhi"],
+    "agenticLeverage": ["Penurunan intervensi manual tanpa pelanggaran authority"],
+    "evidence": ["Setiap transaksi dapat ditelusuri dan direkonsiliasi"]
+  },
+  "stopConditions": [
+    "Ada indikasi cross-tenant data leakage",
+    "Ada transaksi finansial tanpa otorisasi",
+    "Terjadi duplicate financial effect yang tidak dapat dikendalikan",
+    "Reconciliation menghasilkan discrepancy yang tidak terjelaskan",
+    "Provider mengalami kegagalan yang melampaui recovery policy",
+    "SLO atau error budget yang telah disepakati terlampaui",
+    "Evidence tidak lagi dapat direproduksi"
+  ],
+  "operationalReadiness": {
+    "killSwitch": "Harus teruji sebelum pilot dimulai",
+    "idempotency": "Harus terverifikasi untuk semua operasi finansial",
+    "reconciliation": "Proses reconciliation otomatis dan manual harus tersedia",
+    "incidentEscalation": "Jalur escalation yang jelas dan teruji",
+    "recovery": "Rollback/forward recovery harus dipraktikkan sebelum aktivasi"
+  },
+  "executionPriority": [
+    {
+      "priority": "P0",
+      "activity": "G4-A independent evidence review",
+      "outcome": "Sandbox evidence diterima atau dikembalikan untuk perbaikan"
+    },
+    {
+      "priority": "P1",
+      "activity": "Pilot charter dan risk boundary finalization",
+      "outcome": "Batas bisnis dan otorisasi eksplisit disetujui"
+    },
+    {
+      "priority": "P2",
+      "activity": "Operational readiness rehearsal",
+      "outcome": "Runbook, rollback, escalation, dan kill switch teruji"
+    },
+    {
+      "priority": "P3",
+      "activity": "Pilot authorization review",
+      "outcome": "Keputusan formal untuk memulai pilot"
+    },
+    {
+      "priority": "P4",
+      "activity": "Controlled pilot execution",
+      "outcome": "Bukti outcome bisnis nyata terkumpul"
+    },
+    {
+      "priority": "P5",
+      "activity": "G4-B value validation",
+      "outcome": "Keputusan continue, expand, atau hold"
+    }
+  ],
+  "strategicDirection": "Stop proving that EOS Commerce can pass tests. Start proving that EOS Commerce creates measurable business value — without compromising EOS authority.",
+  "relatedFiles": [
+    "G1-CONDITIONAL-APPROVAL-RECORD.json",
+    "G2-PILOT-READINESS-CRITERIA.json",
+    "G3-CONTROLLED-PILOT-EVIDENCE.json",
+    "G4A-SANDBOX-EVIDENCE-REVIEW.json"
+  ]
+}
